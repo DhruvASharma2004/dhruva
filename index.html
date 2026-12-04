@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-inl5bQNJM4/xElxX9hNfFcqvTU+U3MTah30fnYi3iaQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zcsqFBPp/5c0xBaFUw3EFT7+vNCrGVrjmFe3pM4zDbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dhruva — Free, open-source tools for life science</title>
 <meta name="description" content="Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://dhruvasharma2004.github.io/dhruva/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A spiral galaxy beside the words: Building tools for life science and giving them away.">
+<meta property="og:image:alt" content="A star named Dhruva with six project planets in orbit around it.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Dhruva", "url": "https://dhruvasharma2004.github.io/dhruva/", "email": "dhruva.bioin@gmail.com", "founder": {"@type": "Person", "name": "Dhruv Akhilesh Sharma"}, "description": "Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.", "sameAs": ["https://github.com/DhruvASharma2004"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,199 +28,156 @@
 <style>
 *{box-sizing:border-box}
 html{background:#020308}
-body{margin:0;background:#020308;color:#EDEFF7;font:16px/1.6 Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#fff}a:hover{color:#C9D6FF}
-:focus-visible{outline:2px solid #9DB4FF;outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:8px;background:#fff;color:#020308;padding:8px 14px;border-radius:8px;z-index:20}
-.hero{position:relative;min-height:100svh;overflow:hidden}
-#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,3,8,.92) 0%,rgba(2,3,8,.55) 40%,rgba(2,3,8,0) 64%)}
-.wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 40px;min-height:100svh;display:flex;flex-direction:column;pointer-events:none}
-.bar,.lead,.foot{pointer-events:auto}.lead{align-self:flex-start}
-.hint{margin:22px 0 0;font-size:13px;color:#A3A9BF}
-.tip{position:absolute;top:0;left:0;z-index:3;width:250px;padding:12px 14px;border-radius:12px;background:rgba(10,12,22,.92);border:1px solid #2A2F45;pointer-events:none;opacity:0;transition:opacity .2s}
-.tip p{margin:0}.tn{font-size:15px;font-weight:500;color:#fff}.tl{margin-top:2px!important;font-size:13px;color:#C4C9DA;line-height:1.45}.tm{margin-top:8px!important;font-size:12px;color:#9DB4FF}
-.bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:26px 0}
-.logo{font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:30px;font-size:14px}nav a{color:#A3A9BF;text-decoration:none}nav a:hover{color:#fff}nav a.c{color:#fff;font-weight:500}
-.lead{margin:auto 0;padding:32px 0 48px;max-width:620px}
-h1{margin:0;font-weight:500;font-size:clamp(42px,5.4vw,76px);line-height:.98;letter-spacing:-.045em;color:#fff}
-.sub{margin:24px 0 0;max-width:30em;font-size:18px;font-weight:300;color:#A3A9BF}
-.pick{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #1E2232}
-.pick li{border-bottom:1px solid #1E2232}
-.pick a{display:flex;flex-direction:column;padding:14px 16px 14px 0;text-decoration:none;transition:padding .25s}
-.pick a:hover,.pick a:focus-visible{padding-left:10px}
-.pn{font-size:17px;font-weight:500;color:#fff}.pc{font-size:13px;color:#A3A9BF}
-.foot{margin-top:auto;padding:18px 0 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:#A3A9BF}
-.foot a{color:#A3A9BF}
-.panel{position:fixed;top:0;right:0;z-index:10;width:min(580px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;padding:0 40px 56px;background:rgba(6,8,18,.97);border-left:1px solid #1E2232;box-shadow:-40px 0 80px rgba(0,0,0,.5);transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
-.panel:target{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.pbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;margin:0 -40px 28px;padding:18px 40px;background:rgba(6,8,18,.97);border-bottom:1px solid #1E2232;font-size:14px}
-.x{color:#A3A9BF;text-decoration:none}.nx{color:#fff;text-decoration:none;font-weight:500}
-.panel img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #1E2232;margin-bottom:24px}
-.panel h2{margin:4px 0 16px;font-weight:500;font-size:40px;line-height:1.05;letter-spacing:-.035em;color:#fff}
-.panel h3{margin:40px 0 8px;font-size:18px;font-weight:500;color:#fff}
-.pd{margin:0 0 16px;font-size:17px;font-weight:300;color:#C4C9DA}
-.metric{margin:24px 0;padding:20px 0;border-top:1px solid #1E2232;border-bottom:1px solid #1E2232;color:#A3A9BF;font-size:15px}
-.metric p{margin:0}.mv{font-size:44px!important;font-weight:500;letter-spacing:-.04em;line-height:1;color:#fff;margin-bottom:8px!important}
-.pl{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.b1,.b3{padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
-.b1{background:#fff;color:#020308}.b1:hover{background:#E6ECFF;color:#020308}
-.b3{border:1px solid #2E3347;color:#fff}.b3:hover{border-color:#A3A9BF;color:#fff}
-.sig{margin:24px 0 0;font-size:14px;color:#A3A9BF}.sig b{color:#fff;font-weight:500}
-.how,.rc{list-style:none;margin:0;padding:0}.how li{padding:12px 0;border-bottom:1px solid #1E2232;color:#A3A9BF;font-size:15px}.how b{color:#fff;font-weight:500}
-.rc{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}.rc a{color:#C4C9DA}
-.fq{border-top:1px solid #1E2232}details{border-bottom:1px solid #1E2232}
-summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-size:16px;font-weight:500;color:#fff;position:relative}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:22px;font-weight:300;color:#A3A9BF}
-details[open] summary::after{content:"\2212"}details p{margin:0 0 18px;color:#C4C9DA}
-.shade{position:fixed;inset:0;z-index:9;background:transparent;opacity:0;visibility:hidden;transition:opacity .4s}
-main:has(.panel:target) .shade{opacity:1;visibility:visible}
-body:has(.panel:target) .lead{opacity:0;visibility:hidden}
-.lead{transition:opacity .4s,visibility .4s}
-.shade{display:block}
-@media(max-width:1023px){.scrim{background:linear-gradient(0deg,#020308 20%,rgba(2,3,8,.7) 55%,rgba(2,3,8,.1) 85%)}.lead{margin-top:52vh}}
-@media(max-width:760px){.wrap{padding:0 22px}.scrim{background:linear-gradient(0deg,#020308 20%,rgba(2,3,8,.7) 55%,rgba(2,3,8,.1) 85%)}.pick{grid-template-columns:minmax(0,1fr)}.panel{padding:0 22px 48px}.pbar{margin:0 -22px 22px;padding:16px 22px}.panel h2{font-size:32px}nav{gap:18px}.lead{margin-top:52vh}}
-@media(prefers-reduced-motion:reduce){.panel,.panel:target,.pick a,.shade{transition:none}}
-
-/* luxe */
-body{font-weight:300;letter-spacing:.005em}
-.logo{font-size:13px;font-weight:500;letter-spacing:.42em}
-nav{gap:40px}nav a{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase}
-h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(44px,min(5.7vw,9.4vh),88px);line-height:.93;letter-spacing:-.025em}
-h1 em{font-style:italic;color:#E9DFC9}
-.sub{font-size:16px;line-height:1.65;max-width:31em;margin-top:24px}
-.lead{max-width:600px}
-.lead>*{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}.lead>.sub{animation-delay:.25s}.lead>.pick{animation-delay:.45s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.pick{grid-template-columns:minmax(0,1fr);max-width:440px;margin-top:32px;border-top:1px solid rgba(233,223,201,.16)}
-.pick li{border-bottom:1px solid rgba(233,223,201,.1)}
-.pick a{flex-direction:row;align-items:baseline;gap:18px;padding:9px 0}
-.pick a:hover,.pick a:focus-visible{padding-left:0}
-.no{font-size:11px;letter-spacing:.16em;color:#8C8577;width:22px}
-.pn{font-family:'Instrument Serif',Georgia,serif;font-size:20px;font-weight:400;letter-spacing:0;transition:color .3s}
-.pc{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8E94AA}
-.pick a:hover .pn{color:#E9DFC9}
-.foot{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
-.foot .hint{margin:0;font-size:10.5px}
-.lead{padding:12px 0 24px}.foot{padding:12px 0 18px}
-@media(max-height:820px){.pick a{padding:7px 0}.sub{margin-top:18px}.pick{margin-top:24px}}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 62% 50%,transparent 45%,rgba(0,0,0,.55) 100%)}
+body{margin:0;background:#020308;color:#EDEFF7;font:300 16px/1.6 Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:#fff}a:hover{color:#FFE7B8}
+:focus-visible{outline:2px solid #FFE7B8;outline-offset:3px;border-radius:4px}
+.panel:focus,.panel:focus-visible{outline:none}
+.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:8px;background:#fff;color:#020308;padding:8px 14px;z-index:50}
+.hero{position:relative;height:100svh;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 50%,rgba(0,0,0,.6) 100%)}
+.wrap{position:relative;height:100%;padding:0 40px;display:flex;flex-direction:column;pointer-events:none}
+.bar,.base,.pick a{pointer-events:auto}
+.bar{display:flex;justify-content:flex-end;padding:28px 0}
+nav.top{display:flex;gap:40px}nav.top a{font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#C9CEDF;text-decoration:none}nav.top a:hover{color:#FFE7B8}
+.base{margin-top:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px;padding:0 0 28px}
+h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:22px;line-height:1.25;letter-spacing:-.005em;color:#F3EEE3;max-width:16em}
+h1 em{color:#FFE7B8}
+.pick{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px}
+.pick a{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#C9CEDF;text-decoration:none;padding:6px 0}
+.pick a:hover{color:#fff}
+.dot{width:7px;height:7px;border-radius:50%}
+.hint{margin:0;justify-self:end;text-align:right;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8E94AA;max-width:24em;line-height:1.8}
 .grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.tip{width:270px;padding:16px 18px;border-radius:2px;background:rgba(12,13,20,.62);border:1px solid rgba(233,223,201,.16);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
-.tn{font-family:'Instrument Serif',Georgia,serif;font-size:24px!important;font-weight:400!important;line-height:1.1}
-.tl{font-size:13px!important}.tm{font-size:10.5px!important;letter-spacing:.2em;text-transform:uppercase;color:#E9DFC9!important;margin-top:12px!important}
-.panel{background:rgba(8,9,15,.7);-webkit-backdrop-filter:blur(28px) saturate(1.25);backdrop-filter:blur(28px) saturate(1.25);border-left:1px solid rgba(233,223,201,.12);padding:0 48px 64px}
-.pbar{background:transparent;border-bottom:1px solid rgba(233,223,201,.1);margin:0 -48px 36px;padding:22px 48px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
-.panel img{border-radius:2px;border-color:rgba(233,223,201,.12)}
-.panel h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:56px;letter-spacing:-.02em;line-height:1}
-.panel .pc{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8E94AA;margin:0}
-.panel h3{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#E9DFC9;margin-top:48px}
-.pd{font-size:16px;line-height:1.75}
-.metric{border-color:rgba(233,223,201,.12)}
-.mv{font-family:'Instrument Serif',Georgia,serif;font-weight:400!important;font-size:72px!important;letter-spacing:-.02em!important;color:#E9DFC9!important}
-.b1,.b3{border-radius:0;padding:14px 22px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
-.b3{border-color:rgba(233,223,201,.28)}
-summary{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:22px}
-.cur{position:fixed;top:0;left:0;z-index:40;width:28px;height:28px;margin:-14px 0 0 -14px;border:1px solid rgba(233,223,201,.7);border-radius:50%;pointer-events:none;opacity:0;transition:width .3s,height .3s,margin .3s,opacity .3s,background .3s}
-.cur.on{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(233,223,201,.08)}
-.cur.vis{opacity:1}
-@media(max-width:1023px){.pc{display:none}.pick{max-width:none}}
-@media(max-width:760px){.pbar{margin:0 -22px 26px;padding:18px 22px}.panel{padding:0 22px 48px}.panel h2{font-size:42px}.foot .hint{display:none}}
-@media(prefers-reduced-motion:reduce){.lead>*{animation:none}}
-
+.tip{position:absolute;top:0;left:0;z-index:3;width:270px;padding:16px 18px;border-radius:2px;background:rgba(12,13,20,.62);border:1px solid rgba(255,231,184,.18);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);pointer-events:none;opacity:0;transition:opacity .2s}
+.tip p{margin:0}.tn{font-family:'Instrument Serif',Georgia,serif;font-size:24px;line-height:1.1;color:#fff}.tl{margin-top:4px!important;font-size:13px;color:#C4C9DA;line-height:1.45}.tm{margin-top:12px!important;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#FFE7B8}
+.cur{position:fixed;top:0;left:0;z-index:40;width:28px;height:28px;margin:-14px 0 0 -14px;border:1px solid rgba(255,231,184,.75);border-radius:50%;pointer-events:none;opacity:0;transition:width .3s,height .3s,margin .3s,opacity .3s,background .3s}
+.cur.on{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,231,184,.08)}.cur.vis{opacity:1}
+.panel{position:fixed;top:0;right:0;z-index:10;width:min(600px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;padding:0 52px 64px;color:#EDEFF7;border-left:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);transform:translateX(100%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.panel:target{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;margin:0 -52px 44px;padding:24px 52px;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;background:linear-gradient(180deg,rgba(6,7,12,.55),rgba(6,7,12,0))}
+.x{color:#C9CEDF;text-decoration:none}.nx{color:#fff;text-decoration:none}
+.panel .pc{margin:0 0 14px;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--a)}
+.panel h2{margin:0 0 32px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:.95;letter-spacing:-.02em;color:#fff}
+.panel img{display:block;width:100%;height:auto;border-radius:2px;border:1px solid rgba(255,255,255,.1);margin-bottom:32px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.pd{margin:0 0 18px;font-size:16px;line-height:1.75;color:#D5D9E6}
+.metric{margin:32px 0;padding:24px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);font-size:14.5px;color:#C4C9DA}
+.metric p{margin:0}.metric a{color:#fff}
+.mv{font-family:'Instrument Serif',Georgia,serif;font-size:84px!important;line-height:.95;letter-spacing:-.02em;color:var(--a);margin-bottom:10px!important}
+.pl{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.b1,.b3{padding:14px 22px;text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.b1{background:#fff;color:#020308}.b1:hover{background:var(--a);color:#020308}
+.b3{border:1px solid rgba(255,255,255,.3);color:#fff}.b3:hover{border-color:#fff;color:#fff}
+.sig{margin:28px 0 0;font-size:14px;color:#C4C9DA}.sig b{color:#fff;font-weight:500}
+.panel h3{margin:48px 0 10px;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--a)}
+.how,.rc{list-style:none;margin:0;padding:0}.how li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#C4C9DA}.how b{color:#fff;font-weight:500}
+.rc{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}.rc a{color:#D5D9E6}
+.fq{border-top:1px solid rgba(255,255,255,.12)}details{border-bottom:1px solid rgba(255,255,255,.12)}
+summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-family:'Instrument Serif',Georgia,serif;font-size:23px;color:#fff;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:Geist,sans-serif;font-size:20px;font-weight:300;color:var(--a)}
+details[open] summary::after{content:"\2212"}details p{margin:0 0 20px;color:#D5D9E6}
+.shade{position:fixed;inset:0;z-index:9;visibility:hidden}
+main:has(.panel:target) .shade{visibility:visible}
+body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opacity .4s,visibility .4s}
+#genedesk{--a:#9BE39A;background:radial-gradient(120% 55% at 90% 0%,rgba(29,90,51,.85),rgba(29,90,51,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(155,227,154,.10),rgba(155,227,154,0) 70%),linear-gradient(180deg,rgba(29,90,51,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+.pick a[data-body="genedesk"] .dot{background:#9BE39A;box-shadow:0 0 10px #9BE39A}
+#protocollint{--a:#7FE0D2;background:radial-gradient(120% 55% at 90% 0%,rgba(15,92,87,.85),rgba(15,92,87,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(127,224,210,.10),rgba(127,224,210,0) 70%),linear-gradient(180deg,rgba(15,92,87,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+.pick a[data-body="protocollint"] .dot{background:#7FE0D2;box-shadow:0 0 10px #7FE0D2}
+#tppgen{--a:#FF9A6B;background:radial-gradient(120% 55% at 90% 0%,rgba(110,31,16,.85),rgba(110,31,16,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(255,154,107,.10),rgba(255,154,107,0) 70%),linear-gradient(180deg,rgba(110,31,16,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+.pick a[data-body="tppgen"] .dot{background:#FF9A6B;box-shadow:0 0 10px #FF9A6B}
+#fa-trial-planner{--a:#BFE6FF;background:radial-gradient(120% 55% at 90% 0%,rgba(30,78,134,.85),rgba(30,78,134,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(191,230,255,.10),rgba(191,230,255,0) 70%),linear-gradient(180deg,rgba(30,78,134,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+.pick a[data-body="fa-trial-planner"] .dot{background:#BFE6FF;box-shadow:0 0 10px #BFE6FF}
+#pv-slm{--a:#C3A6FF;background:radial-gradient(120% 55% at 90% 0%,rgba(58,35,128,.85),rgba(58,35,128,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(195,166,255,.10),rgba(195,166,255,0) 70%),linear-gradient(180deg,rgba(58,35,128,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+.pick a[data-body="pv-slm"] .dot{background:#C3A6FF;box-shadow:0 0 10px #C3A6FF}
+#rareaccess{--a:#F4D38C;background:radial-gradient(120% 55% at 90% 0%,rgba(107,74,18,.85),rgba(107,74,18,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(244,211,140,.10),rgba(244,211,140,0) 70%),linear-gradient(180deg,rgba(107,74,18,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+.pick a[data-body="rareaccess"] .dot{background:#F4D38C;box-shadow:0 0 10px #F4D38C}
+#about{--a:#FFE7B8;background:radial-gradient(120% 55% at 90% 0%,rgba(138,75,18,.85),rgba(138,75,18,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(255,231,184,.10),rgba(255,231,184,0) 70%),linear-gradient(180deg,rgba(138,75,18,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+#faq{--a:#FFE7B8;background:radial-gradient(120% 55% at 90% 0%,rgba(59,42,20,.85),rgba(59,42,20,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(255,231,184,.10),rgba(255,231,184,0) 70%),linear-gradient(180deg,rgba(59,42,20,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+#contact{--a:#FFE7B8;background:radial-gradient(120% 55% at 90% 0%,rgba(59,42,20,.85),rgba(59,42,20,0) 70%),radial-gradient(90% 40% at 0% 100%,rgba(255,231,184,.10),rgba(255,231,184,0) 70%),linear-gradient(180deg,rgba(59,42,20,.45) 0%,rgba(6,7,12,.92) 48%),rgba(6,7,12,.9)}
+@media(max-width:1023px){.base{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px}.hint{display:none}h1{font-size:19px}.wrap{padding:0 20px}.panel{padding:0 24px 56px}.pbar{margin:0 -24px 30px;padding:18px 24px}}
+@media(prefers-reduced-motion:reduce){.panel,.panel:target,.base{transition:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#tools">Skip to the tools</a>
+<a class="skip" href="#projects">Skip to the projects</a>
 <header class="hero" id="top">
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="scrim" aria-hidden="true"></div>
+  <canvas id="sky" aria-label="A star called Dhruva with six project planets in orbit. Drag to turn it; click a planet to open it." role="img"></canvas>
   <div class="vig" aria-hidden="true"></div>
   <div id="tip" class="tip" aria-hidden="true"><p class="tn"></p><p class="tl"></p><p class="tm"></p></div>
   <div class="wrap">
-    <div class="bar">
-      <a class="logo" href="#top">DHRUVA</a>
-      <nav aria-label="Main"><a href="#about">About</a><a href="#faq">Questions</a><a class="c" href="#contact">Contact</a></nav>
-    </div>
-    <div class="lead">
+    <div class="bar"><nav class="top" aria-label="Main"><a href="#about">About</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav></div>
+    <div class="base">
       <h1>Building tools for life science and <em>giving them away.</em></h1>
-      <p class="sub">Free, open-source software for lab automation, drug development and genomics. Each world in this galaxy is one tool. Choose one to see what it does and how it was tested.</p>
-      <ul class="pick" id="tools">
-        <li><a href="#protocollint" data-body="protocollint"><span class="no">01</span><span class="pn">ProtocolLint</span><span class="pc">Lab automation</span></a></li>
-<li><a href="#tppgen" data-body="tppgen"><span class="no">02</span><span class="pn">tppgen</span><span class="pc">Pharma intelligence</span></a></li>
-<li><a href="#pv-slm" data-body="pv-slm"><span class="no">03</span><span class="pn">PV-SLM</span><span class="pc">Drug safety</span></a></li>
-<li><a href="#fa-trial-planner" data-body="fa-trial-planner"><span class="no">04</span><span class="pn">FA Trial Planner</span><span class="pc">Clinical trial design</span></a></li>
-<li><a href="#rareaccess" data-body="rareaccess"><span class="no">05</span><span class="pn">RareAccess</span><span class="pc">Market access</span></a></li>
-<li><a href="#genedesk" data-body="genedesk"><span class="no">06</span><span class="pn">GeneDesk</span><span class="pc">Research access</span></a></li>
-      </ul>
+      <nav aria-label="Projects" id="projects"><ul class="pick"><li><a href="#genedesk" data-body="genedesk"><span class="dot"></span>GeneDesk</a></li><li><a href="#protocollint" data-body="protocollint"><span class="dot"></span>ProtocolLint</a></li><li><a href="#tppgen" data-body="tppgen"><span class="dot"></span>tppgen</a></li><li><a href="#fa-trial-planner" data-body="fa-trial-planner"><span class="dot"></span>FA Trial Planner</a></li><li><a href="#pv-slm" data-body="pv-slm"><span class="dot"></span>PV-SLM</a></li><li><a href="#rareaccess" data-body="rareaccess"><span class="dot"></span>RareAccess</a></li></ul></nav>
+      <p class="hint">Drag to orbit · Scroll to zoom<br>Click a planet or press 1–6</p>
     </div>
-    <div class="foot"><span>© 2026 Dhruva · <a href="https://github.com/DhruvASharma2004">GitHub</a></span><span class="hint">Drag to explore · Scroll to zoom · Press 1–6 to travel</span></div>
   </div>
 </header>
 <div class="grain" aria-hidden="true"></div>
 <div id="cur" class="cur" aria-hidden="true"></div>
 <main>
 <a class="shade" href="#top" tabindex="-1" aria-hidden="true"></a>
+<section class="panel" id="genedesk" aria-labelledby="genedesk-h">
+  <div class="pbar"><a class="x" href="#top" aria-label="Close GeneDesk">Close</a><a class="nx" href="#protocollint">Next: ProtocolLint →</a></div>
+  <p class="pc">Planet 01 · Research access · Prototype</p>
+  <h2 id="genedesk-h">GeneDesk</h2>
+  <img src="img/genedesk.jpg" width="800" height="600" alt="Screenshot of GeneDesk" loading="lazy" decoding="async">
+  <p class="pd">Type any human gene or disease and get a plain-English summary pulled live from public databases, with links to its page on UCSC, GenBank, GTEx and other major platforms. Nothing is stored.</p>
+  <div class="metric"><p>Stores nothing. Every lookup goes live to NCBI, Ensembl, UniProt and Open Targets.</p></div>
+  <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/genedesk/">Open GeneDesk</a><a class="b3" href="https://github.com/DhruvASharma2004/genedesk">Code</a></div>
+</section>
 <section class="panel" id="protocollint" aria-labelledby="protocollint-h">
   <div class="pbar"><a class="x" href="#top" aria-label="Close ProtocolLint">Close</a><a class="nx" href="#tppgen">Next: tppgen →</a></div>
-  <img src="img/protocollint.jpg" width="800" height="600" alt="Screenshot of ProtocolLint" loading="lazy" decoding="async">
-  <p class="pc">Lab automation · Beta</p>
+  <p class="pc">Planet 02 · Lab automation · Beta</p>
   <h2 id="protocollint-h">ProtocolLint</h2>
+  <img src="img/protocollint.jpg" width="800" height="600" alt="Screenshot of ProtocolLint" loading="lazy" decoding="async">
   <p class="pd">ProtocolLint replays an Opentrons Flex protocol step by step, tracking the volume in every well and every tip in every rack. It flags a reservoir drawn below its dead volume, an overflowing well, too few tips or a deck clash, and gives the exact microlitre fix. A protocol that passes is compiled into a ready-to-run Opentrons script. It runs in the browser, so protocols never leave your computer.</p>
   <div class="metric"><p class="mv">20/20</p><p>assays match Opentrons’ simulator. <a href="https://github.com/DhruvASharma2004/protocollint#how-it-is-validated">Read the benchmark report</a></p></div>
   <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/protocollint/">Open ProtocolLint</a><a class="b3" href="https://github.com/DhruvASharma2004/protocollint">Code</a><a class="b3" href="https://pypi.org/project/protocollint/">PyPI</a></div>
 </section>
 <section class="panel" id="tppgen" aria-labelledby="tppgen-h">
-  <div class="pbar"><a class="x" href="#top" aria-label="Close tppgen">Close</a><a class="nx" href="#pv-slm">Next: PV-SLM →</a></div>
-  <img src="img/tppgen.jpg" width="800" height="600" alt="Screenshot of tppgen" loading="lazy" decoding="async">
-  <p class="pc">Pharma intelligence · Live</p>
+  <div class="pbar"><a class="x" href="#top" aria-label="Close tppgen">Close</a><a class="nx" href="#fa-trial-planner">Next: FA Trial Planner →</a></div>
+  <p class="pc">Planet 03 · Pharma intelligence · Live</p>
   <h2 id="tppgen-h">tppgen</h2>
+  <img src="img/tppgen.jpg" width="800" height="600" alt="Screenshot of tppgen" loading="lazy" decoding="async">
   <p class="pd">A Target Product Profile says what a new drug has to achieve to be worth developing. About two-thirds of it is public. tppgen drafts that part for any disease from FDA labels, ClinicalTrials.gov, Open Targets and FDA orphan designations, with a source on every field. What only a company could know, such as pricing, it leaves blank and says why.</p>
   <div class="metric"><p class="mv">87%</p><p>accurate on 20 rare diseases it had never seen. <a href="https://github.com/DhruvASharma2004/tppgen/blob/main/benchmark/REPORT.md">Read the benchmark report</a></p></div>
   <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/tppgen/">Open tppgen</a><a class="b3" href="https://github.com/DhruvASharma2004/tppgen">Code</a></div>
 </section>
-<section class="panel" id="pv-slm" aria-labelledby="pv-slm-h">
-  <div class="pbar"><a class="x" href="#top" aria-label="Close PV-SLM">Close</a><a class="nx" href="#fa-trial-planner">Next: FA Trial Planner →</a></div>
-  <img src="img/pvslm.jpg" width="800" height="600" alt="Screenshot of PV-SLM" loading="lazy" decoding="async">
-  <p class="pc">Drug safety · Prototype</p>
-  <h2 id="pv-slm-h">PV-SLM</h2>
-  <p class="pd">Drug-safety teams turn free-text adverse event reports into coded, assessed cases. PV-SLM does the first pass with two small trained models and a transparent rule layer. It quotes the sentence behind every answer and routes the cases it is unsure about to a person.</p>
-  <div class="metric"><p class="mv">0.89</p><p>F1 finding adverse events in 4,183 unseen sentences. <a href="https://github.com/DhruvASharma2004/pvslm/blob/main/benchmark/REPORT.md">Read the benchmark report</a></p></div>
-  <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/pvslm/">Open PV-SLM</a><a class="b3" href="https://github.com/DhruvASharma2004/pvslm">Code</a></div>
-</section>
 <section class="panel" id="fa-trial-planner" aria-labelledby="fa-trial-planner-h">
-  <div class="pbar"><a class="x" href="#top" aria-label="Close FA Trial Planner">Close</a><a class="nx" href="#rareaccess">Next: RareAccess →</a></div>
-  <img src="img/fa-trial-planner.jpg" width="800" height="600" alt="Screenshot of FA Trial Planner" loading="lazy" decoding="async">
-  <p class="pc">Clinical trial design · Beta</p>
+  <div class="pbar"><a class="x" href="#top" aria-label="Close FA Trial Planner">Close</a><a class="nx" href="#pv-slm">Next: PV-SLM →</a></div>
+  <p class="pc">Planet 04 · Clinical trial design · Beta</p>
   <h2 id="fa-trial-planner-h">FA Trial Planner</h2>
+  <img src="img/fa-trial-planner.jpg" width="800" height="600" alt="Screenshot of FA Trial Planner" loading="lazy" decoding="async">
   <p class="pd">A trial-design simulator for Friedreich’s ataxia. It estimates power and sample size for mFARS trials from published natural-history data, and shows how external controls could bias results. It is a tool for exploring assumptions, not for regulatory or clinical decisions.</p>
   <div class="metric"><p>Built on a published natural-history cohort. For exploring trial assumptions, not for regulatory decisions.</p></div>
   <div class="pl"><a class="b1" href="https://fa-trial-planner.pages.dev/">Open FA Trial Planner</a></div>
 </section>
+<section class="panel" id="pv-slm" aria-labelledby="pv-slm-h">
+  <div class="pbar"><a class="x" href="#top" aria-label="Close PV-SLM">Close</a><a class="nx" href="#rareaccess">Next: RareAccess →</a></div>
+  <p class="pc">Planet 05 · Drug safety · Prototype</p>
+  <h2 id="pv-slm-h">PV-SLM</h2>
+  <img src="img/pvslm.jpg" width="800" height="600" alt="Screenshot of PV-SLM" loading="lazy" decoding="async">
+  <p class="pd">Drug-safety teams turn free-text adverse event reports into coded, assessed cases. PV-SLM does the first pass with two small trained models and a transparent rule layer. It quotes the sentence behind every answer and routes the cases it is unsure about to a person.</p>
+  <div class="metric"><p class="mv">0.89</p><p>F1 finding adverse events in 4,183 unseen sentences. <a href="https://github.com/DhruvASharma2004/pvslm/blob/main/benchmark/REPORT.md">Read the benchmark report</a></p></div>
+  <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/pvslm/">Open PV-SLM</a><a class="b3" href="https://github.com/DhruvASharma2004/pvslm">Code</a></div>
+</section>
 <section class="panel" id="rareaccess" aria-labelledby="rareaccess-h">
   <div class="pbar"><a class="x" href="#top" aria-label="Close RareAccess">Close</a><a class="nx" href="#genedesk">Next: GeneDesk →</a></div>
-  <img src="img/rareaccess.jpg" width="800" height="600" alt="Screenshot of RareAccess" loading="lazy" decoding="async">
-  <p class="pc">Market access · Live</p>
+  <p class="pc">Planet 06 · Market access · Live</p>
   <h2 id="rareaccess-h">RareAccess</h2>
+  <img src="img/rareaccess.jpg" width="800" height="600" alt="Screenshot of RareAccess" loading="lazy" decoding="async">
   <p class="pd">Market-access evidence reports for Gaucher, Fabry and Pompe disease. Each report shows what labels, trials and insurer policies document about cost, and which amounts are still unknown.</p>
   <div class="metric"><p>Built from FDA labels, trial registries and published coverage criteria. Independent review pending.</p></div>
   <div class="pl"><a class="b1" href="https://rareaccess.pages.dev/">Open RareAccess</a><a class="b3" href="https://github.com/DhruvASharma2004/rareaccess">Code</a></div>
 </section>
-<section class="panel" id="genedesk" aria-labelledby="genedesk-h">
-  <div class="pbar"><a class="x" href="#top" aria-label="Close GeneDesk">Close</a><a class="nx" href="#protocollint">Next: ProtocolLint →</a></div>
-  <img src="img/genedesk.jpg" width="800" height="600" alt="Screenshot of GeneDesk" loading="lazy" decoding="async">
-  <p class="pc">Research access · Prototype</p>
-  <h2 id="genedesk-h">GeneDesk</h2>
-  <p class="pd">Type any human gene or disease and get a plain-English summary pulled live from public databases, with links to its page on UCSC, GenBank, GTEx and other major platforms. Nothing is stored.</p>
-  <div class="metric"><p>Stores nothing. Every lookup goes live to NCBI, Ensembl, UniProt and Open Targets.</p></div>
-  <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/genedesk/">Open GeneDesk</a><a class="b3" href="https://github.com/DhruvASharma2004/genedesk">Code</a></div>
-</section>
 <section class="panel" id="about" aria-labelledby="about-h">
   <div class="pbar"><a class="x" href="#top" aria-label="Close About">Close</a><a class="nx" href="#faq">Questions →</a></div>
-  <h2 id="about-h">Named for the North Star.</h2>
-  <p class="pd">Dhruva is the Sanskrit name for Polaris, the one star that holds still while the whole sky turns around it. For centuries, people navigated by it.</p>
-  <p class="pd">That’s the idea here: one fixed standard, and a growing set of tools around it. I’m a biologist, not a software engineer. I build the tools I wished existed at the bench, and I would rather earn real users than charge for something that hasn’t proved itself.</p>
+  <p class="pc">The star</p>
+  <h2 id="about-h">Dhruva</h2>
+  <p class="pd">In Sanskrit, <i>dhruva</i> means fixed and steady. It is the name of the North Star, the one point in the sky that holds still while everything turns around it.</p>
+  <p class="pd">Here it is the star at the centre: one fixed standard, with every tool in orbit around it. Public data only. Results measured on data the tool has never seen. Failures published next to successes. Everything free.</p>
+  <p class="pd">I’m a biologist, not a software engineer. I build the tools I wished existed at the bench, and I would rather earn real users than charge for something that hasn’t proved itself.</p>
   <p class="sig"><b>Dhruv Sharma</b> · Founder · MS Biotechnology, Johns Hopkins University</p>
   <h3>How every tool is built</h3>
   <ul class="how"><li><b>Public data only.</b> No private or institutional data goes in. Ever.</li><li><b>Rubric before results.</b> Scoring rules are published before a benchmark runs.</li><li><b>Blank beats invented.</b> When public data can’t answer, the tool says so.</li><li><b>Free and open.</b> Free to use. Code public. No account wall.</li><li><b>One tool, one problem.</b> If it needs a manual, it isn’t done.</li><li><b>Built from the bench.</b> Problems come from the lab and the clinic.</li></ul>
@@ -229,7 +186,8 @@ summary{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:2
 </section>
 <section class="panel" id="faq" aria-labelledby="faq-h">
   <div class="pbar"><a class="x" href="#top" aria-label="Close Questions">Close</a><a class="nx" href="#contact">Contact →</a></div>
-  <h2 id="faq-h">Questions, answered.</h2>
+  <p class="pc">Questions</p>
+  <h2 id="faq-h">Asked and answered</h2>
   <div class="fq"><details><summary>Is it really free?</summary><p>Yes. Every tool is free to use and open source. There’s nothing to buy and no account to create.</p></details>
 <details><summary>Who is behind Dhruva?</summary><p>Dhruv Sharma, a biotechnology graduate student and researcher. Dhruva is a one-person studio for now.</p></details>
 <details><summary>What do Live, Beta and Prototype mean?</summary><p>Live tools are stable and in use. Beta tools work but are still being tested against real data or hardware. Prototypes show the idea and are open for feedback.</p></details>
@@ -239,7 +197,8 @@ summary{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:2
 </section>
 <section class="panel" id="contact" aria-labelledby="contact-h">
   <div class="pbar"><a class="x" href="#top" aria-label="Close Contact">Close</a><a class="nx" href="#about">About →</a></div>
-  <h2 id="contact-h">Got a problem worth a tool?</h2>
+  <p class="pc">Contact</p>
+  <h2 id="contact-h">Got a problem worth a planet?</h2>
   <p class="pd">Email the workflow that’s slow, painful or wrong in your lab or team. Every message gets a reply.</p>
   <div class="pl"><a class="b1" href="mailto:dhruva.bioin@gmail.com">dhruva.bioin@gmail.com</a><a class="b3" href="https://github.com/DhruvASharma2004">GitHub</a></div>
 </section>
@@ -249,197 +208,176 @@ summary{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:2
   var cv = document.getElementById('sky'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePtr = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  var cur = finePtr ? document.getElementById('cur') : null, tip = document.getElementById('tip');
   function gauss() { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
-  var COLORS = ['255,214,172', '255,246,236', '182,202,255', '128,156,255', '255,138,190'], ALPHA = [0.28, 0.55, 0.9];
   var BODIES = [
-    { id: 'protocollint', line: 'Catches Opentrons Flex protocol errors before the run.', met: '20/20 assays match the simulator', name: 'ProtocolLint', sub: 'Lab automation', kind: 'ringed', r: 4.6, orbit: 48, ang: 0.2, y: 5, c1: '#7FE0D2', c2: '#0F5C57' },
-    { id: 'tppgen', line: 'Drafts the public half of a drug’s Target Product Profile.', met: '87% on 20 unseen rare diseases', name: 'tppgen', sub: 'Pharma intelligence', kind: 'rocky', r: 3.8, orbit: 66, ang: 1.35, y: -4, c1: '#FF9A6B', c2: '#6E1F10' },
-    { id: 'pv-slm', line: 'Adverse event triage that hands hard cases to a person.', met: 'F1 0.89 on unseen reports', name: 'PV-SLM', sub: 'Drug safety', kind: 'gas', r: 5.6, orbit: 82, ang: 2.45, y: 6, c1: '#C3A6FF', c2: '#3A2380' },
-    { id: 'fa-trial-planner', line: 'Power and sample size for Friedreich’s ataxia trials.', met: 'Beta · for exploring assumptions', name: 'FA Trial Planner', sub: 'Clinical trial design', kind: 'ice', r: 3.4, orbit: 56, ang: 3.55, y: -6, c1: '#BFE6FF', c2: '#1E4E86' },
-    { id: 'rareaccess', line: 'Cost evidence for Gaucher, Fabry and Pompe disease.', met: 'Public sources · review pending', name: 'RareAccess', sub: 'Market access', kind: 'star', r: 3.2, orbit: 90, ang: 4.6, y: 3, c1: '#FFF1C2', c2: '#FFB13D' },
-    { id: 'genedesk', line: 'Any gene or disease, explained in plain English.', met: 'Live lookups · stores nothing', name: 'GeneDesk', sub: 'Research access', kind: 'moon', r: 3.6, orbit: 36, ang: 5.5, y: -3, c1: '#9BE39A', c2: '#1D5A33' }
+    { id: 'genedesk', name: 'GeneDesk', sub: 'Research access', line: 'Any gene or disease, explained in plain English.', met: 'Live lookups · stores nothing', kind: 'moon', r: 3.2, orbit: 30, inc: 0.06, ang: 0.4, c1: '#9BE39A', c2: '#1D5A33' },
+    { id: 'protocollint', name: 'ProtocolLint', sub: 'Lab automation', line: 'Catches Opentrons Flex protocol errors before the run.', met: '20/20 assays match the simulator', kind: 'ringed', r: 4.2, orbit: 44, inc: -0.05, ang: 2.1, c1: '#7FE0D2', c2: '#0F5C57' },
+    { id: 'tppgen', name: 'tppgen', sub: 'Pharma intelligence', line: 'Drafts the public half of a drug’s Target Product Profile.', met: '87% on 20 unseen rare diseases', kind: 'rocky', r: 3.6, orbit: 58, inc: 0.08, ang: 4.0, c1: '#FF9A6B', c2: '#6E1F10' },
+    { id: 'fa-trial-planner', name: 'FA Trial Planner', sub: 'Clinical trial design', line: 'Power and sample size for Friedreich’s ataxia trials.', met: 'Beta · for exploring assumptions', kind: 'ice', r: 3.3, orbit: 71, inc: -0.04, ang: 5.4, c1: '#BFE6FF', c2: '#1E4E86' },
+    { id: 'pv-slm', name: 'PV-SLM', sub: 'Drug safety', line: 'Adverse event triage that hands hard cases to a person.', met: 'F1 0.89 on unseen reports', kind: 'gas', r: 5.6, orbit: 86, inc: 0.05, ang: 1.0, c1: '#C3A6FF', c2: '#3A2380' },
+    { id: 'rareaccess', name: 'RareAccess', sub: 'Market access', line: 'Cost evidence for Gaucher, Fabry and Pompe disease.', met: 'Public sources · review pending', kind: 'dusty', r: 4.0, orbit: 101, inc: -0.07, ang: 3.2, c1: '#F4D38C', c2: '#6B4A12' }
   ];
-  var POLARIS = { id: 'about', line: 'The fixed point every tool is built around.', met: 'Click to read the story', name: 'Dhruva', sub: 'The North Star', kind: 'polaris', r: 2.4, pos: [0, 92, -30] };
-  var W = 0, H = 0, P = null, buckets = [], field = null, F = 0, narrow = false;
-  var cam = { yaw: 0.6, pitch: 0.62, dist: 235, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
-  var goal = { yaw: null, pitch: 0.62, dist: 235, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
-  var cur = (window.matchMedia && window.matchMedia('(pointer: fine)').matches) ? document.getElementById('cur') : null;
-  var HZ = null, hover = null, focus = null, vyaw = 0, shoot = [], nextShoot = 4000, pts = {}, pinch = 0, tip = document.getElementById('tip'), first = true, dragging = false, moved = 0, lx = 0, ly = 0, idle = 0, screen = [];
+  var SUN = { id: 'about', name: 'DHRUVA', sub: '', line: 'The star every tool orbits. Free, open, measured.', met: 'Click to read the story', kind: 'sun', r: 9 };
+  for (var q = 0; q < BODIES.length; q++) BODIES[q].w = 0.00009 * Math.pow(30 / BODIES[q].orbit, 1.5);
+  var W = 0, H = 0, F = 0, narrow = false, gal = null, field = null;
+  var cam = { yaw: 0.5, pitch: 0.5, dist: 240, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 }, goal = { pitch: 0.5, dist: 240, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
+  var hover = null, focus = null, dragging = false, moved = 0, lx = 0, ly = 0, vyaw = 0, idle = 0, screen = [], pts = {}, pinch = 0, first = true, shoot = [], nextShoot = 4000;
+  function galaxy() {
+    var gw = Math.round(W * 1.5), gh = Math.round(H * 1.5), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var c = document.createElement('canvas'); c.width = gw * dpr; c.height = gh * dpr; var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var R = Math.min(gw, gh) * 0.5, cx = gw * 0.5, cy = gh * 0.5, TILT = 0.42, PHI = -0.5, cP = Math.cos(PHI), sP = Math.sin(PHI);
+    g.globalCompositeOperation = 'lighter';
+    var COL = ['255,214,172', '255,246,236', '182,202,255', '128,156,255', '255,138,190'];
+    var N = narrow ? 9000 : 20000;
+    for (var i = 0; i < N; i++) {
+      var r, th, ci;
+      if (i < N * 0.22) { r = R * 0.2 * Math.pow(Math.random(), 1.8); th = Math.random() * 6.283; ci = Math.random() < 0.7 ? 0 : 1; }
+      else { var arm = Math.random() < 0.85 ? (i % 2) : (i % 2) + 0.5; r = R * (0.07 + 0.93 * Math.pow(Math.random(), 0.95)); var f = r / R; th = arm * Math.PI + Math.log(f * 10 + 1) * 2.55 + gauss() * (0.25 - 0.1 * f) + (Math.random() < 0.25 ? gauss() * 0.5 : 0); var qq = Math.random(); ci = f < 0.28 ? (qq < 0.55 ? 0 : 1) : (qq < 0.03 ? 4 : qq < 0.2 ? 1 : qq < 0.66 ? 2 : 3); }
+      var x = r * Math.cos(th), y = r * Math.sin(th) * TILT, s = Math.random() < 0.05 ? 1.4 : Math.random() < 0.4 ? 0.9 : 0.6;
+      g.fillStyle = 'rgba(' + COL[ci] + ',' + (0.25 + Math.random() * 0.6).toFixed(2) + ')'; g.fillRect(cx + x * cP - y * sP, cy + x * sP + y * cP, s, s);
+    }
+    for (var h = 0; h < (narrow ? 500 : 1100); h++) { var ff = 0.1 + 0.9 * Math.random(), rr = ff * R, tt = (h % 2) * Math.PI + Math.log(ff * 10 + 1) * 2.55 + gauss() * 0.16, xx = rr * Math.cos(tt), yy = rr * Math.sin(tt) * TILT, px = cx + xx * cP - yy * sP, py = cy + xx * sP + yy * cP, sz = 10 + Math.random() * 26, rgb = ff < 0.3 ? '255,200,150' : '120,145,255', gr = g.createRadialGradient(px, py, 0, px, py, sz); gr.addColorStop(0, 'rgba(' + rgb + ',.07)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); g.fillStyle = gr; g.fillRect(px - sz, py - sz, sz * 2, sz * 2); }
+    var cg = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.28); cg.addColorStop(0, 'rgba(255,235,210,.9)'); cg.addColorStop(0.15, 'rgba(255,214,170,.35)'); cg.addColorStop(1, 'rgba(255,190,140,0)');
+    g.save(); g.translate(cx, cy); g.rotate(PHI); g.scale(1, 0.5); g.fillStyle = cg; g.beginPath(); g.arc(0, 0, R * 0.28, 0, 6.283); g.fill(); g.restore();
+    return c;
+  }
   function build() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return false;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    narrow = W < 1024; F = Math.min(W, H) * (narrow ? 1.25 : 1.05);
-    var N = narrow ? 7000 : 15000, R = 100;
-    P = { r: new Float32Array(N), th: new Float32Array(N), y: new Float32Array(N), w: new Float32Array(N), s: new Float32Array(N) };
-    buckets = []; for (var b = 0; b < 15; b++) buckets.push([]);
-    for (var i = 0; i < N; i++) {
-      var r, th, c;
-      if (i < N * 0.24) { r = R * 0.22 * Math.pow(Math.random(), 1.8); th = Math.random() * 6.283; c = Math.random() < 0.72 ? 0 : 1; }
-      else {
-        var arm = Math.random() < 0.85 ? (i % 2) : (i % 2) + 0.5;
-        r = R * (0.07 + 0.93 * Math.pow(Math.random(), 0.95)); var f = r / R;
-        th = arm * Math.PI + Math.log(f * 10 + 1) * 2.55 + gauss() * (0.25 - 0.1 * f) + (Math.random() < 0.25 ? gauss() * 0.5 : 0);
-        var q = Math.random(); c = f < 0.28 ? (q < 0.55 ? 0 : 1) : (q < 0.03 ? 4 : q < 0.2 ? 1 : q < 0.66 ? 2 : 3);
-      }
-      P.r[i] = r; P.th[i] = th; P.y[i] = i < N * 0.24 ? gauss() * r * 0.45 : gauss() * 1.3 * (1.2 - r / R);
-      P.w[i] = 0.000024 * (R / (r + R * 0.18)); P.s[i] = Math.random() < 0.05 ? 1.5 : Math.random() < 0.4 ? 0.95 : 0.6;
-      var a = Math.random(); buckets[c * 3 + (a < 0.45 ? 0 : a < 0.85 ? 1 : 2)].push(i);
-    }
-    var mk = function (rgb) { var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(0.35, 'rgba(' + rgb + ',.35)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c; };
-    if (!HZ) HZ = { spr: [mk('255,200,150'), mk('140,165,255'), mk('110,120,230'), mk('255,120,180')] };
-    var NQ = narrow ? 600 : 1300; HZ.r = new Float32Array(NQ); HZ.th = new Float32Array(NQ); HZ.s = new Float32Array(NQ); HZ.k = new Uint8Array(NQ); HZ.a = new Float32Array(NQ); HZ.w = new Float32Array(NQ);
-    for (var h = 0; h < NQ; h++) { var ff = 0.1 + 0.9 * Math.pow(Math.random(), 1.1), rr = ff * R, pink = Math.random() < 0.06; HZ.r[h] = rr; HZ.th[h] = (h % 2) * Math.PI + Math.log(ff * 10 + 1) * 2.55 + gauss() * 0.16; HZ.w[h] = 0.000024 * (R / (rr + R * 0.18)); HZ.k[h] = pink ? 3 : ff < 0.3 ? 0 : (Math.random() < 0.6 ? 1 : 2); HZ.s[h] = pink ? 1.2 + Math.random() * 1.5 : 4 + Math.random() * 7; HZ.a[h] = pink ? 0.5 : 0.045 + Math.random() * 0.045; }
+    narrow = W < 1024; F = Math.min(W, H) * (narrow ? 1.2 : 1.0);
+    gal = galaxy();
     field = document.createElement('canvas'); field.width = cv.width; field.height = cv.height;
     var fc = field.getContext('2d'); fc.setTransform(dpr, 0, 0, dpr, 0, 0);
-    for (var k = 0; k < (narrow ? 300 : 800); k++) { var bb = Math.random(); fc.fillStyle = 'rgba(' + (bb > 0.92 ? '200,215,255' : '255,255,255') + ',' + (0.1 + bb * 0.5).toFixed(2) + ')'; var ss = bb > 0.985 ? 1.6 : bb > 0.85 ? 1.05 : 0.6; fc.fillRect(Math.random() * W, Math.random() * H, ss, ss); }
-    layout(); cam.cx = goal.cx; cam.cy = goal.cy; if (first && !reduce) { cam.dist = 900; cam.pitch = 1.15; cam.yaw = -0.9; first = false; }
+    for (var k = 0; k < (narrow ? 350 : 900); k++) { var bb = Math.random(); fc.fillStyle = 'rgba(' + (bb > 0.92 ? '200,215,255' : '255,255,255') + ',' + (0.1 + bb * 0.55).toFixed(2) + ')'; var ss = bb > 0.985 ? 1.6 : bb > 0.85 ? 1.05 : 0.6; fc.fillRect(Math.random() * W, Math.random() * H, ss, ss); }
+    layout(); cam.cx = goal.cx; cam.cy = goal.cy;
+    if (first && !reduce) { cam.dist = 900; cam.pitch = 1.2; cam.yaw = -1; first = false; }
     return true;
   }
+  function bodyPos(b) { if (b === SUN) return [0, 0, 0]; var x = b.orbit * Math.cos(b.ang), z = b.orbit * Math.sin(b.ang); return [x, z * Math.sin(b.inc), z * Math.cos(b.inc)]; }
   function layout() {
-    var open = focus && document.getElementById(focus.id);
-    if (open) { var b = focus.id === 'about' ? POLARIS.pos : bodyPos(focus); goal.tx = b[0]; goal.ty = b[1]; goal.tz = b[2]; goal.dist = focus.id === 'about' ? 120 : 46; goal.cx = narrow ? W * 0.5 : Math.max(W - 580, W * 0.4) / 2; goal.cy = narrow ? H * 0.3 : H * 0.5; }
-    else { goal.tx = goal.ty = goal.tz = 0; goal.dist = narrow ? 340 : 250; goal.cx = narrow ? W * 0.5 : W * 0.7; goal.cy = narrow ? H * 0.27 : H * 0.5; }
+    if (focus) { var p = bodyPos(focus); goal.tx = p[0]; goal.ty = p[1]; goal.tz = p[2]; goal.dist = focus === SUN ? 80 : 34; goal.cx = narrow ? W * 0.5 : Math.max(W - 580, W * 0.4) / 2; goal.cy = narrow ? H * 0.28 : H * 0.5; }
+    else { goal.tx = goal.ty = goal.tz = 0; goal.dist = narrow ? 290 : 250; goal.cx = W * 0.5; goal.cy = narrow ? H * 0.42 : H * 0.48; }
   }
-  function bodyPos(b) { return [b.orbit * Math.cos(b.ang), b.y, b.orbit * Math.sin(b.ang)]; }
-  var basis = null;
+  var B = null;
   function setCam() {
-    var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), cyw = Math.cos(cam.yaw), syw = Math.sin(cam.yaw);
-    var ex = cam.tx + cam.dist * cp * syw, ey = cam.ty + cam.dist * sp, ez = cam.tz + cam.dist * cp * cyw;
+    var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    var ex = cam.tx + cam.dist * cp * sy, ey = cam.ty + cam.dist * sp, ez = cam.tz + cam.dist * cp * cy;
     var fx = cam.tx - ex, fy = cam.ty - ey, fz = cam.tz - ez, fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
     var rx = -fz, rz = fx, rl = Math.hypot(rx, rz); rx /= rl; rz /= rl;
-    var ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
-    basis = [ex, ey, ez, rx, rz, ux, uy, uz, fx, fy, fz];
+    B = [ex, ey, ez, rx, rz, -rz * fy, rz * fx - rx * fz, rx * fy, fx, fy, fz];
   }
-  function proj(x, y, z) {
-    var B = basis, dx = x - B[0], dy = y - B[1], dz = z - B[2];
-    var zc = dx * B[8] + dy * B[9] + dz * B[10]; if (zc < 1) return null;
-    var xc = dx * B[3] + dz * B[4], yc = dx * B[5] + dy * B[6] + dz * B[7], s = F / zc;
-    return [cam.cx + xc * s, cam.cy - yc * s, s, zc];
-  }
-  function sphere(x, y, pr, c1, c2, lx, ly) {
-    var g = ctx.createRadialGradient(x + lx * pr * 0.45, y + ly * pr * 0.45, pr * 0.05, x, y, pr);
-    g.addColorStop(0, c1); g.addColorStop(0.55, c2); g.addColorStop(1, '#020308');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.fill();
-  }
+  function proj(x, y, z) { var dx = x - B[0], dy = y - B[1], dz = z - B[2], zc = dx * B[8] + dy * B[9] + dz * B[10]; if (zc < 1) return null; var s = F / zc; return [cam.cx + (dx * B[3] + dz * B[4]) * s, cam.cy - (dx * B[5] + dy * B[6] + dz * B[7]) * s, s, zc]; }
   function glow(x, y, rad, rgb, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); }
-  function spikes(x, y, len, a) {
-    for (var k = 0; k < 4; k++) { var an = k * Math.PI / 2 + 0.12, L = len * (k % 2 ? 0.6 : 1), gx = Math.cos(an) * L, gy = Math.sin(an) * L, lg = ctx.createLinearGradient(x - gx, y - gy, x + gx, y + gy); lg.addColorStop(0, 'rgba(200,215,255,0)'); lg.addColorStop(0.5, 'rgba(240,244,255,' + a + ')'); lg.addColorStop(1, 'rgba(200,215,255,0)'); ctx.strokeStyle = lg; ctx.lineWidth = k % 2 ? 0.7 : 1.1; ctx.beginPath(); ctx.moveTo(x - gx, y - gy); ctx.lineTo(x + gx, y + gy); ctx.stroke(); }
+  function sphere(x, y, pr, c1, c2, lx, ly) { var g = ctx.createRadialGradient(x + lx * pr * 0.5, y + ly * pr * 0.5, pr * 0.05, x, y, pr * 1.02); g.addColorStop(0, c1); g.addColorStop(0.5, c2); g.addColorStop(1, '#010206'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.fill(); }
+  function rays(x, y, len, a, now) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(reduce ? 0 : now / 60000);
+    for (var k = 0; k < 4; k++) { var an = k * Math.PI / 2, L = len * (k % 2 ? 0.7 : 1), gx = Math.cos(an) * L, gy = Math.sin(an) * L, lg = ctx.createLinearGradient(-gx, -gy, gx, gy); lg.addColorStop(0, 'rgba(255,220,170,0)'); lg.addColorStop(0.5, 'rgba(255,245,225,' + a + ')'); lg.addColorStop(1, 'rgba(255,220,170,0)'); ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-gx, -gy); ctx.lineTo(gx, gy); ctx.stroke(); }
+    ctx.restore();
   }
-  function drawBody(b, p, now) {
-    var x = p[0], y = p[1], pr = Math.max(b.r * p[2], 3), on = hover === b;
-    var c = proj(0, 0, 0), lxv = 0, lyv = -1;
-    if (c) { var dx = c[0] - x, dy = c[1] - y, dl = Math.hypot(dx, dy) || 1; lxv = dx / dl; lyv = dy / dl; }
-    ctx.globalCompositeOperation = 'lighter';
-    if (b.kind === 'star') { glow(x, y, pr * 5, '255,200,120', 0.5); glow(x, y, pr * 1.6, '255,240,210', 0.95); spikes(x, y, pr * 6, 0.8); }
-    else if (b.kind === 'polaris') { var tw = reduce ? 0.9 : 0.8 + 0.2 * Math.sin(now / 900); glow(x, y, pr * 6, '200,215,255', 0.45 * tw); glow(x, y, pr * 1.6, '255,255,255', 0.95); spikes(x, y, Math.max(40, pr * 14), 0.9 * tw); }
-    else glow(x, y, pr * 2.2, b.kind === 'gas' ? '170,140,255' : '160,190,255', on ? 0.32 : 0.16);
-    ctx.globalCompositeOperation = 'source-over';
+  function label(b, x, y, on) {
+    ctx.textAlign = 'center';
+    if (b === SUN) { ctx.font = '500 12px Geist, Inter, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '7px'; ctx.fillStyle = on ? '#FFF4DC' : 'rgba(255,244,220,.92)'; ctx.fillText(b.name, x + 3.5, y); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; return; }
+    ctx.font = (on ? 'italic ' : '') + (narrow ? '14px' : '17px') + ' "Instrument Serif", Georgia, serif'; ctx.fillStyle = on ? '#FFFFFF' : 'rgba(255,255,255,.86)'; ctx.fillText(b.name, x, y);
+    if (!narrow || on) { ctx.font = '500 9.5px Geist, Inter, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '2px'; ctx.fillStyle = on ? 'rgba(230,232,245,.95)' : 'rgba(163,169,191,.8)'; ctx.fillText(b.sub.toUpperCase(), x, y + 15); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; }
+  }
+  function drawBody(b, p, now, sun) {
+    var x = p[0], y = p[1], pr = Math.max(b.r * p[2], b === SUN ? 10 : 3), on = hover === b;
+    if (b === SUN) {
+      ctx.globalCompositeOperation = 'lighter';
+      var pulse = reduce ? 1 : 1 + 0.04 * Math.sin(now / 1400);
+      glow(x, y, pr * 9 * pulse, '255,170,90', 0.18); glow(x, y, pr * 4.2, '255,200,130', 0.42); glow(x, y, pr * 2, '255,236,200', 0.85);
+      rays(x, y, pr * 4.5, 0.28, now);
+      ctx.globalCompositeOperation = 'source-over';
+      var g = ctx.createRadialGradient(x - pr * 0.2, y - pr * 0.2, 0, x, y, pr); g.addColorStop(0, '#FFFDF6'); g.addColorStop(0.6, '#FFE7B8'); g.addColorStop(1, '#FFB766'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.fill();
+      sunLabel = [x, y - pr * 3.4 - 6, on]; screen.push({ b: b, x: x, y: y, r: pr * 1.8 }); return;
+    }
+    var lxv = 0, lyv = -1; if (sun) { var dx = sun[0] - x, dy = sun[1] - y, dl = Math.hypot(dx, dy) || 1; lxv = dx / dl; lyv = dy / dl; }
+    ctx.globalCompositeOperation = 'lighter'; glow(x, y, pr * 2.4, '200,210,255', on ? 0.28 : 0.1); ctx.globalCompositeOperation = 'source-over';
     if (b.kind === 'ringed') {
       var tilt = Math.max(0.18, Math.abs(Math.sin(cam.pitch)) * 0.55);
-      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.35); ctx.strokeStyle = 'rgba(190,240,230,.55)'; ctx.lineWidth = Math.max(1, pr * 0.28);
-      ctx.beginPath(); ctx.ellipse(0, 0, pr * 2.1, pr * 2.1 * tilt, 0, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.35); ctx.strokeStyle = 'rgba(190,240,230,.5)'; ctx.lineWidth = Math.max(1, pr * 0.26); ctx.beginPath(); ctx.ellipse(0, 0, pr * 2.1, pr * 2.1 * tilt, 0, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.restore();
       sphere(x, y, pr, b.c1, b.c2, lxv, lyv);
-      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.35); ctx.strokeStyle = 'rgba(190,240,230,.7)'; ctx.lineWidth = Math.max(1, pr * 0.28);
-      ctx.beginPath(); ctx.ellipse(0, 0, pr * 2.1, pr * 2.1 * tilt, 0, 0, Math.PI); ctx.stroke(); ctx.restore();
-    } else if (b.kind === 'gas') {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.35); ctx.strokeStyle = 'rgba(190,240,230,.72)'; ctx.lineWidth = Math.max(1, pr * 0.26); ctx.beginPath(); ctx.ellipse(0, 0, pr * 2.1, pr * 2.1 * tilt, 0, 0, Math.PI); ctx.stroke(); ctx.restore();
+    } else {
       sphere(x, y, pr, b.c1, b.c2, lxv, lyv);
-      ctx.save(); ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.clip(); ctx.globalAlpha = 0.22;
-      for (var k = -3; k <= 3; k++) { ctx.fillStyle = k % 2 ? '#F0E6FF' : '#2A1760'; ctx.fillRect(x - pr, y + k * pr * 0.28 - pr * 0.07, pr * 2, pr * 0.14); }
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.clip();
+      if (b.kind === 'gas' || b.kind === 'dusty') { var bgd = ctx.createLinearGradient(x, y - pr, x, y + pr), dk = b.kind === 'gas' ? '42,23,96' : '58,37,8'; for (var k = 0; k <= 10; k++) bgd.addColorStop(k / 10, k % 2 ? 'rgba(255,246,230,.13)' : 'rgba(' + dk + ',.22)'); ctx.fillStyle = bgd; ctx.fillRect(x - pr, y - pr, pr * 2, pr * 2); }
+      else if (b.kind === 'ice') { ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(x, y - pr * 0.85, pr * 0.55, pr * 0.18, 0, 0, 6.283); ctx.fill(); }
+      else if (b.kind === 'rocky') { ctx.fillStyle = 'rgba(60,15,8,.35)'; ctx.beginPath(); ctx.arc(x - pr * 0.3, y + pr * 0.15, pr * 0.22, 0, 6.283); ctx.arc(x + pr * 0.25, y - pr * 0.3, pr * 0.14, 0, 6.283); ctx.fill(); }
       ctx.restore(); ctx.globalAlpha = 1;
-    } else if (b.kind === 'moon') {
-      sphere(x, y, pr, b.c1, b.c2, lxv, lyv);
-      var ma = now / 2400, mp = proj(bodyPos(b)[0] + Math.cos(ma) * b.r * 2.4, b.y + Math.sin(ma) * 1.5, bodyPos(b)[2] + Math.sin(ma) * b.r * 2.4);
-      if (mp) sphere(mp[0], mp[1], Math.max(1.5, b.r * 0.32 * mp[2]), '#E6E8EE', '#4A4E5C', lxv, lyv);
-    } else if (b.kind === 'rocky' || b.kind === 'ice') {
-      sphere(x, y, pr, b.c1, b.c2, lxv, lyv);
-      if (b.kind === 'ice') { ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(x, y - pr * 0.82, pr * 0.5, pr * 0.16, 0, 0, 6.283); ctx.fill(); }
-      else { ctx.fillStyle = 'rgba(60,15,8,.35)'; ctx.beginPath(); ctx.arc(x - pr * 0.3, y + pr * 0.15, pr * 0.22, 0, 6.283); ctx.arc(x + pr * 0.25, y - pr * 0.3, pr * 0.14, 0, 6.283); ctx.fill(); }
+      if (b.kind === 'moon') { var ma = now / 2400, bp = bodyPos(b), mp = proj(bp[0] + Math.cos(ma) * b.r * 2.4, bp[1] + Math.sin(ma) * 1.2, bp[2] + Math.sin(ma) * b.r * 2.4); if (mp) sphere(mp[0], mp[1], Math.max(1.5, b.r * 0.3 * mp[2]), '#E6E8EE', '#4A4E5C', lxv, lyv); }
     }
-    if (on) { ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, pr * (b.kind === 'ringed' ? 2.4 : 1.7) + 6, 0, 6.283); ctx.stroke(); }
-    var ly2 = y + pr * (b.kind === 'ringed' ? 1.6 : b.kind === 'polaris' ? 2.6 : 1.4) + 16;
-    ctx.textAlign = 'center'; ctx.font = (on ? 'italic ' : '') + '17px "Instrument Serif", Georgia, serif'; ctx.fillStyle = on ? '#E9DFC9' : 'rgba(255,255,255,.88)'; ctx.fillText(b.name, x, ly2);
-    if (!narrow || on) { ctx.font = '500 9.5px Geist, Inter, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '2px'; ctx.fillStyle = on ? 'rgba(220,226,245,.95)' : 'rgba(163,169,191,.8)'; ctx.fillText(b.sub.toUpperCase(), x, ly2 + 16); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; }
-    screen.push({ b: b, x: x, y: y, r: Math.max(pr * (b.kind === 'ringed' ? 2.1 : 1.3), 16) });
+    label(b, x, y + pr * (b.kind === 'ringed' ? 1.6 : 1.4) + 16, on);
+    screen.push({ b: b, x: x, y: y, r: Math.max(pr * (b.kind === 'ringed' ? 2.1 : 1.35), 16) });
   }
-  var last = performance.now();
+  var last = performance.now(), sunLabel = null;
   function frame(now) {
-    if (!P && !build()) { requestAnimationFrame(frame); return; }
+    if (!gal && !build()) { requestAnimationFrame(frame); return; }
     var dt = Math.min(now - last, 50); last = now; idle += dt;
-    if (!reduce && !dragging && !focus && idle > 1200) goal.yaw = null;
     if (!dragging && Math.abs(vyaw) > 0.00001) { cam.yaw += vyaw * dt; vyaw *= Math.pow(0.94, dt / 16); }
-    else if (!reduce && !dragging && goal.yaw === null && !focus) cam.yaw += dt * 0.00004;
-    var k = reduce ? 1 : 0.06;
-    cam.tx += (goal.tx - cam.tx) * k; cam.ty += (goal.ty - cam.ty) * k; cam.tz += (goal.tz - cam.tz) * k;
-    cam.dist += (goal.dist - cam.dist) * k * 0.55; cam.cx += (goal.cx - cam.cx) * k; cam.cy += (goal.cy - cam.cy) * k;
-    if (focus) cam.pitch += (0.42 - cam.pitch) * k; else if (!dragging) cam.pitch += (goal.pitch - cam.pitch) * k * 0.5;
+    else if (!reduce && !dragging && !focus && idle > 1500) cam.yaw += dt * 0.00003;
+    var k = reduce ? 1 : 0.055;
+    cam.tx += (goal.tx - cam.tx) * k; cam.ty += (goal.ty - cam.ty) * k; cam.tz += (goal.tz - cam.tz) * k; cam.dist += (goal.dist - cam.dist) * k * 0.6;
+    cam.cx += (goal.cx - cam.cx) * k; cam.cy += (goal.cy - cam.cy) * k;
+    if (!dragging) cam.pitch += ((focus ? 0.32 : goal.pitch) - cam.pitch) * k * 0.6;
     setCam();
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#020308'; ctx.fillRect(0, 0, W, H);
+    var par = ((cam.yaw % 6.283) + 6.283) % 6.283;
     ctx.drawImage(field, 0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-    var dts = reduce ? 0 : dt;
-    for (var h = 0; h < HZ.r.length; h++) { HZ.th[h] += HZ.w[h] * dts; var hp = proj(HZ.r[h] * Math.cos(HZ.th[h]), 0, HZ.r[h] * Math.sin(HZ.th[h])); if (!hp) continue; var hs = Math.min(400, HZ.s[h] * hp[2]); ctx.globalAlpha = HZ.a[h]; ctx.drawImage(HZ.spr[HZ.k[h]], hp[0] - hs / 2, hp[1] - hs / 2, hs, hs); }
+    ctx.globalAlpha = focus ? 0.22 : 0.42; ctx.globalCompositeOperation = 'lighter';
+    var gs = narrow ? 0.9 : 0.62, gw2 = W * 1.5 * gs, gh2 = H * 1.5 * gs, gx = (narrow ? W * 0.55 : W * 0.86) - gw2 / 2 - Math.sin(cam.yaw) * W * 0.04, gy = (narrow ? H * 0.12 : H * 0.18) - gh2 / 2 + (cam.pitch - 0.5) * H * 0.12;
+    ctx.drawImage(gal, gx, gy, gw2, gh2);
     ctx.globalAlpha = 1;
-    for (var b = 0; b < 15; b++) {
-      var L = buckets[b]; ctx.fillStyle = 'rgba(' + COLORS[(b / 3) | 0] + ',' + ALPHA[b % 3] + ')';
-      for (var j = 0; j < L.length; j++) {
-        var i = L[j]; P.th[i] += P.w[i] * dts;
-        var p = proj(P.r[i] * Math.cos(P.th[i]), P.y[i], P.r[i] * Math.sin(P.th[i])); if (!p) continue;
-        var s = P.s[i] * Math.min(1.7, Math.max(0.6, p[2] * 0.22)); ctx.fillRect(p[0], p[1], s, s);
-      }
-    }
-    var c = proj(0, 0, 0);
-    if (c) { var cr = Math.min(520, 30 * c[2]); var g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], cr); g.addColorStop(0, 'rgba(255,240,220,1)'); g.addColorStop(0.12, 'rgba(255,222,180,.6)'); g.addColorStop(0.5, 'rgba(255,190,140,.12)'); g.addColorStop(1, 'rgba(255,180,130,0)');
-      ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.sin(cam.pitch))); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, cr, 0, 6.283); ctx.fill(); ctx.restore(); }
-    ctx.lineWidth = 1;
-    for (var o = 0; o < BODIES.length; o++) { var ob = BODIES[o], hot = hover === ob || focus === ob; ctx.strokeStyle = hot ? 'rgba(200,215,255,.32)' : 'rgba(160,180,255,.07)'; ctx.beginPath(); var st = false;
-      for (var a2 = 0; a2 <= 72; a2++) { var an = a2 / 72 * 6.283, op = proj(ob.orbit * Math.cos(an), ob.y, ob.orbit * Math.sin(an)); if (!op) { st = false; continue; } if (!st) { ctx.moveTo(op[0], op[1]); st = true; } else ctx.lineTo(op[0], op[1]); }
+    for (var o = 0; o < BODIES.length; o++) { var ob = BODIES[o], hot = hover === ob || focus === ob; ctx.strokeStyle = hot ? 'rgba(255,236,200,.38)' : 'rgba(255,236,200,.09)'; ctx.lineWidth = hot ? 1.2 : 1; ctx.beginPath(); var st = false;
+      for (var a2 = 0; a2 <= 96; a2++) { var an = a2 / 96 * 6.283, x0 = ob.orbit * Math.cos(an), z0 = ob.orbit * Math.sin(an), op = proj(x0, z0 * Math.sin(ob.inc), z0 * Math.cos(ob.inc)); if (!op) { st = false; continue; } if (!st) { ctx.moveTo(op[0], op[1]); st = true; } else ctx.lineTo(op[0], op[1]); }
       ctx.stroke(); }
-    if (hover && hover !== POLARIS) { var hp1 = proj(POLARIS.pos[0], POLARIS.pos[1], POLARIS.pos[2]), hb = bodyPos(hover), hp2 = proj(hb[0], hb[1], hb[2]);
-      if (hp1 && hp2) { var bg = ctx.createLinearGradient(hp1[0], hp1[1], hp2[0], hp2[1]); bg.addColorStop(0, 'rgba(255,255,255,.45)'); bg.addColorStop(1, 'rgba(160,190,255,.05)'); ctx.strokeStyle = bg; ctx.setLineDash([2, 6]); ctx.beginPath(); ctx.moveTo(hp1[0], hp1[1]); ctx.lineTo(hp2[0], hp2[1]); ctx.stroke(); ctx.setLineDash([]); } }
-    if (!reduce) { nextShoot -= dt; if (nextShoot < 0) { nextShoot = 5000 + Math.random() * 7000; shoot.push({ x: W * (0.4 + Math.random() * 0.6), y: Math.random() * H * 0.45, vx: -0.6 - Math.random() * 0.5, vy: 0.25 + Math.random() * 0.2, t: 0 }); } }
-    for (var si = shoot.length - 1; si >= 0; si--) { var sh = shoot[si]; sh.t += dt; if (sh.t > 1100) { shoot.splice(si, 1); continue; } var hx = sh.x + sh.vx * sh.t, hy = sh.y + sh.vy * sh.t, al = Math.sin(sh.t / 1100 * Math.PI), tg = ctx.createLinearGradient(hx, hy, hx - sh.vx * 140, hy - sh.vy * 140); tg.addColorStop(0, 'rgba(255,255,255,' + al + ')'); tg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = tg; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - sh.vx * 140, hy - sh.vy * 140); ctx.stroke(); }
-    screen = []; var list = [];
-    for (var n = 0; n < BODIES.length; n++) { var bd = BODIES[n]; if (!reduce) bd.ang += dt * 0.000006; var bp = bodyPos(bd), pp = proj(bp[0], bp[1], bp[2]); if (pp) list.push([bd, pp]); }
-    var pp2 = proj(POLARIS.pos[0], POLARIS.pos[1], POLARIS.pos[2]); if (pp2) list.push([POLARIS, pp2]);
-    list.sort(function (a, b) { return b[1][3] - a[1][3]; });
-    for (var m = 0; m < list.length; m++) drawBody(list[m][0], list[m][1], now);
     ctx.globalCompositeOperation = 'source-over';
-    if (tip) { var hs2 = null; for (var ti = 0; ti < screen.length; ti++) if (screen[ti].b === hover) hs2 = screen[ti];
-      if (hs2 && !focus && !dragging) { if (tip.getAttribute('data-id') !== hover.id) { tip.setAttribute('data-id', hover.id); tip.children[0].textContent = hover.name; tip.children[1].textContent = hover.line; tip.children[2].textContent = hover.met; }
-        var tx = hs2.x + hs2.r + 264 < W ? hs2.x + hs2.r + 14 : Math.max(10, hs2.x - hs2.r - 264), ty = Math.max(10, Math.min(H - 110, hs2.y - 40)); tip.style.transform = 'translate(' + tx + 'px,' + ty + 'px)'; tip.style.opacity = '1'; }
+    if (!reduce) { nextShoot -= dt; if (nextShoot < 0) { nextShoot = 6000 + Math.random() * 8000; shoot.push({ x: W * (0.3 + Math.random() * 0.7), y: Math.random() * H * 0.4, vx: -0.6 - Math.random() * 0.5, vy: 0.25 + Math.random() * 0.2, t: 0 }); } }
+    for (var si = shoot.length - 1; si >= 0; si--) { var sh = shoot[si]; sh.t += dt; if (sh.t > 1100) { shoot.splice(si, 1); continue; } var hx = sh.x + sh.vx * sh.t, hy = sh.y + sh.vy * sh.t, al = Math.sin(sh.t / 1100 * Math.PI), tg = ctx.createLinearGradient(hx, hy, hx - sh.vx * 140, hy - sh.vy * 140); tg.addColorStop(0, 'rgba(255,255,255,' + al + ')'); tg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = tg; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - sh.vx * 140, hy - sh.vy * 140); ctx.stroke(); }
+    screen = []; var list = [], sun = proj(0, 0, 0);
+    for (var n = 0; n < BODIES.length; n++) { var bd = BODIES[n]; if (!reduce) bd.ang += bd.w * dt; var bp = bodyPos(bd), pp = proj(bp[0], bp[1], bp[2]); if (pp) list.push([bd, pp]); }
+    if (sun) list.push([SUN, sun]);
+    list.sort(function (a, b) { return b[1][3] - a[1][3]; });
+    sunLabel = null; for (var m = 0; m < list.length; m++) drawBody(list[m][0], list[m][1], now, sun);
+    if (sunLabel) label(SUN, sunLabel[0], sunLabel[1], sunLabel[2]);
+    if (tip) { var hs = null; for (var ti = 0; ti < screen.length; ti++) if (screen[ti].b === hover) hs = screen[ti];
+      if (hs && !focus && !dragging) { if (tip.getAttribute('data-id') !== hover.id) { tip.setAttribute('data-id', hover.id); tip.children[0].textContent = hover === SUN ? 'Dhruva' : hover.name; tip.children[1].textContent = hover.line; tip.children[2].textContent = hover.met; }
+        var tx = hs.x + hs.r + 284 < W ? hs.x + hs.r + 14 : Math.max(10, hs.x - hs.r - 284), ty = Math.max(10, Math.min(H - 130, hs.y - 40)); tip.style.transform = 'translate(' + tx + 'px,' + ty + 'px)'; tip.style.opacity = '1'; }
       else tip.style.opacity = '0'; }
     if (focus && !document.getElementById(focus.id).matches(':target')) setFocus(null);
     requestAnimationFrame(frame);
   }
   function hit(x, y) { var best = null, bd = 1e9; for (var i = 0; i < screen.length; i++) { var s = screen[i], d = Math.hypot(s.x - x, s.y - y); if (d < s.r && d < bd) { best = s.b; bd = d; } } return best; }
   function setFocus(b) { focus = b; layout(); }
-  function fromHash() { var h = location.hash.slice(1), b = null; for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === h) b = BODIES[i]; if (h === 'about') b = POLARIS; setFocus(b); }
+  function fromHash() { var h = location.hash.slice(1), b = null; for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === h) b = BODIES[i]; if (h === 'about') b = SUN; setFocus(b); }
   cv.addEventListener('pointerdown', function (e) { pts[e.pointerId] = [e.clientX, e.clientY]; if (Object.keys(pts).length === 2) { var v = Object.values(pts); pinch = Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); } dragging = true; moved = 0; vyaw = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function (e) {
-    var r = cv.getBoundingClientRect();
-    if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
-    if (Object.keys(pts).length === 2 && pinch) { var v2 = Object.values(pts), d2 = Math.hypot(v2[0][0] - v2[1][0], v2[0][1] - v2[1][1]); if (!focus) goal.dist = Math.min(420, Math.max(110, goal.dist * pinch / d2)); pinch = d2; moved = 99; return; }
-    if (dragging) { var dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; vyaw = -dx * 0.005 / 16; cam.yaw -= dx * 0.005; cam.pitch = Math.min(1.25, Math.max(0.08, cam.pitch + dy * 0.004)); goal.pitch = cam.pitch; goal.yaw = cam.yaw; idle = 0; }
-    hover = hit(e.clientX - r.left, e.clientY - r.top); if (cur) { cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; cur.classList.add('vis'); cur.classList.toggle('on', !!hover); cv.style.cursor = 'none'; } else cv.style.cursor = hover ? 'pointer' : (dragging ? 'grabbing' : 'grab');
+    var r = cv.getBoundingClientRect(); if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
+    if (Object.keys(pts).length === 2 && pinch) { var v2 = Object.values(pts), d2 = Math.hypot(v2[0][0] - v2[1][0], v2[0][1] - v2[1][1]); if (!focus) goal.dist = Math.min(460, Math.max(120, goal.dist * pinch / d2)); pinch = d2; moved = 99; return; }
+    if (dragging) { var dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; vyaw = -dx * 0.005 / 16; cam.yaw -= dx * 0.005; cam.pitch = Math.min(1.3, Math.max(0.06, cam.pitch + dy * 0.004)); goal.pitch = cam.pitch; idle = 0; }
+    hover = hit(e.clientX - r.left, e.clientY - r.top);
+    if (cur) { cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; cur.classList.add('vis'); cur.classList.toggle('on', !!hover); cv.style.cursor = 'none'; } else cv.style.cursor = hover ? 'pointer' : 'grab';
   });
   function up(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = 0; if (!dragging) return; dragging = false; if (moved < 6) { vyaw = 0; var r = cv.getBoundingClientRect(), b = hit(e.clientX - r.left, e.clientY - r.top); if (b) location.hash = b.id; else if (!reduce) shoot.push({ x: e.clientX - r.left, y: e.clientY - r.top, vx: -0.7, vy: 0.3, t: 0 }); } }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  cv.addEventListener('dblclick', function () { vyaw = 0; goal.dist = narrow ? 340 : 250; goal.pitch = 0.62; goal.yaw = null; });
   cv.addEventListener('pointerleave', function () { hover = null; if (cur) cur.classList.remove('vis'); });
-  cv.addEventListener('wheel', function (e) { if (focus) return; e.preventDefault(); goal.dist = Math.min(420, Math.max(110, goal.dist + e.deltaY * 0.2)); idle = 0; }, { passive: false });
+  cv.addEventListener('dblclick', function () { vyaw = 0; goal.dist = narrow ? 330 : 250; goal.pitch = 0.5; });
+  cv.addEventListener('wheel', function (e) { if (focus) return; e.preventDefault(); goal.dist = Math.min(460, Math.max(120, goal.dist + e.deltaY * 0.2)); idle = 0; }, { passive: false });
   window.addEventListener('keydown', function (e) {
     var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape' && location.hash && location.hash !== '#top') { location.hash = 'top'; return; }
     if (focus) return;
     var n = parseInt(e.key, 10); if (n >= 1 && n <= BODIES.length) { location.hash = BODIES[n - 1].id; return; }
-    if (e.key === 'ArrowLeft') { vyaw = 0.0012; idle = 0; } else if (e.key === 'ArrowRight') { vyaw = -0.0012; idle = 0; }
-    else if (e.key === 'ArrowUp') { goal.pitch = Math.min(1.25, goal.pitch + 0.1); } else if (e.key === 'ArrowDown') { goal.pitch = Math.max(0.1, goal.pitch - 0.1); }
+    if (e.key === 'ArrowLeft') vyaw = 0.0012; else if (e.key === 'ArrowRight') vyaw = -0.0012;
+    else if (e.key === 'ArrowUp') goal.pitch = Math.min(1.3, goal.pitch + 0.1); else if (e.key === 'ArrowDown') goal.pitch = Math.max(0.08, goal.pitch - 0.1);
   });
   var links = document.querySelectorAll('[data-body]');
-  for (var q = 0; q < links.length; q++) { (function (a) { var id = a.getAttribute('data-body'); a.addEventListener('mouseenter', function () { for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === id) hover = BODIES[i]; }); a.addEventListener('mouseleave', function () { hover = null; }); })(links[q]); }
+  for (var li = 0; li < links.length; li++) { (function (a) { var id = a.getAttribute('data-body'); a.addEventListener('mouseenter', function () { for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === id) hover = BODIES[i]; }); a.addEventListener('mouseleave', function () { hover = null; }); })(links[li]); }
   window.addEventListener('hashchange', fromHash);
-  if (window.ResizeObserver) new ResizeObserver(function () { P = null; }).observe(cv);
+  if (window.ResizeObserver) new ResizeObserver(function () { gal = null; }).observe(cv);
   fromHash(); requestAnimationFrame(frame);
 })();
 </script>
