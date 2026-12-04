@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YTqd8OobWqnz8NwUyqZLDd+ne4tlerRSwFk/I6nz8ro='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1KRZ5+06RnNS9Ye1FSii7BJvbO3NvGSshdcBOmlnXwI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dhruva — Free, open-source tools for life science</title>
 <meta name="description" content="Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.">
@@ -38,6 +38,8 @@ a{color:#fff}a:hover{color:#C9D6FF}
 .wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 40px;min-height:100svh;display:flex;flex-direction:column;pointer-events:none}
 .bar,.lead,.foot{pointer-events:auto}.lead{align-self:flex-start}
 .hint{margin:22px 0 0;font-size:13px;color:#A3A9BF}
+.tip{position:absolute;top:0;left:0;z-index:3;width:250px;padding:12px 14px;border-radius:12px;background:rgba(10,12,22,.92);border:1px solid #2A2F45;pointer-events:none;opacity:0;transition:opacity .2s}
+.tip p{margin:0}.tn{font-size:15px;font-weight:500;color:#fff}.tl{margin-top:2px!important;font-size:13px;color:#C4C9DA;line-height:1.45}.tm{margin-top:8px!important;font-size:12px;color:#9DB4FF}
 .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:26px 0}
 .logo{font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:30px;font-size:14px}nav a{color:#A3A9BF;text-decoration:none}nav a:hover{color:#fff}nav a.c{color:#fff;font-weight:500}
@@ -87,6 +89,7 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
 <header class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="scrim" aria-hidden="true"></div>
+  <div id="tip" class="tip" aria-hidden="true"><p class="tn"></p><p class="tl"></p><p class="tm"></p></div>
   <div class="wrap">
     <div class="bar">
       <a class="logo" href="#top">Dhruva</a>
@@ -103,7 +106,7 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
 <li><a href="#rareaccess" data-body="rareaccess"><span class="pn">RareAccess</span><span class="pc">Market access</span></a></li>
 <li><a href="#genedesk" data-body="genedesk"><span class="pn">GeneDesk</span><span class="pc">Research access</span></a></li>
       </ul>
-      <p class="hint">Drag the galaxy to turn it. Click the North Star to read why it’s called Dhruva.</p>
+      <p class="hint">Drag to turn the galaxy, scroll to zoom, double-click to reset. Hover a world for a preview, click to open it, or press 1–6. Click the North Star for the story.</p>
     </div>
     <div class="foot"><span>© 2026 Dhruva · <a href="https://github.com/DhruvASharma2004">GitHub</a></span><span>Independent. Not affiliated with Johns Hopkins University.</span></div>
   </div>
@@ -200,18 +203,18 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
   function gauss() { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
   var COLORS = ['255,214,172', '255,246,236', '182,202,255', '128,156,255', '255,138,190'], ALPHA = [0.28, 0.55, 0.9];
   var BODIES = [
-    { id: 'protocollint', name: 'ProtocolLint', sub: 'Lab automation', kind: 'ringed', r: 4.6, orbit: 48, ang: 0.2, y: 5, c1: '#7FE0D2', c2: '#0F5C57' },
-    { id: 'tppgen', name: 'tppgen', sub: 'Pharma intelligence', kind: 'rocky', r: 3.8, orbit: 66, ang: 1.35, y: -4, c1: '#FF9A6B', c2: '#6E1F10' },
-    { id: 'pv-slm', name: 'PV-SLM', sub: 'Drug safety', kind: 'gas', r: 5.6, orbit: 82, ang: 2.45, y: 6, c1: '#C3A6FF', c2: '#3A2380' },
-    { id: 'fa-trial-planner', name: 'FA Trial Planner', sub: 'Clinical trial design', kind: 'ice', r: 3.4, orbit: 56, ang: 3.55, y: -6, c1: '#BFE6FF', c2: '#1E4E86' },
-    { id: 'rareaccess', name: 'RareAccess', sub: 'Market access', kind: 'star', r: 3.2, orbit: 90, ang: 4.6, y: 3, c1: '#FFF1C2', c2: '#FFB13D' },
-    { id: 'genedesk', name: 'GeneDesk', sub: 'Research access', kind: 'moon', r: 3.6, orbit: 36, ang: 5.5, y: -3, c1: '#9BE39A', c2: '#1D5A33' }
+    { id: 'protocollint', line: 'Catches Opentrons Flex protocol errors before the run.', met: '20/20 assays match the simulator', name: 'ProtocolLint', sub: 'Lab automation', kind: 'ringed', r: 4.6, orbit: 48, ang: 0.2, y: 5, c1: '#7FE0D2', c2: '#0F5C57' },
+    { id: 'tppgen', line: 'Drafts the public half of a drug’s Target Product Profile.', met: '87% on 20 unseen rare diseases', name: 'tppgen', sub: 'Pharma intelligence', kind: 'rocky', r: 3.8, orbit: 66, ang: 1.35, y: -4, c1: '#FF9A6B', c2: '#6E1F10' },
+    { id: 'pv-slm', line: 'Adverse event triage that hands hard cases to a person.', met: 'F1 0.89 on unseen reports', name: 'PV-SLM', sub: 'Drug safety', kind: 'gas', r: 5.6, orbit: 82, ang: 2.45, y: 6, c1: '#C3A6FF', c2: '#3A2380' },
+    { id: 'fa-trial-planner', line: 'Power and sample size for Friedreich’s ataxia trials.', met: 'Beta · for exploring assumptions', name: 'FA Trial Planner', sub: 'Clinical trial design', kind: 'ice', r: 3.4, orbit: 56, ang: 3.55, y: -6, c1: '#BFE6FF', c2: '#1E4E86' },
+    { id: 'rareaccess', line: 'Cost evidence for Gaucher, Fabry and Pompe disease.', met: 'Public sources · review pending', name: 'RareAccess', sub: 'Market access', kind: 'star', r: 3.2, orbit: 90, ang: 4.6, y: 3, c1: '#FFF1C2', c2: '#FFB13D' },
+    { id: 'genedesk', line: 'Any gene or disease, explained in plain English.', met: 'Live lookups · stores nothing', name: 'GeneDesk', sub: 'Research access', kind: 'moon', r: 3.6, orbit: 36, ang: 5.5, y: -3, c1: '#9BE39A', c2: '#1D5A33' }
   ];
-  var POLARIS = { id: 'about', name: 'Dhruva', sub: 'The North Star', kind: 'polaris', r: 2.4, pos: [0, 92, -30] };
+  var POLARIS = { id: 'about', line: 'The fixed point every tool is built around.', met: 'Click to read the story', name: 'Dhruva', sub: 'The North Star', kind: 'polaris', r: 2.4, pos: [0, 92, -30] };
   var W = 0, H = 0, P = null, buckets = [], field = null, F = 0, narrow = false;
   var cam = { yaw: 0.6, pitch: 0.62, dist: 235, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
   var goal = { yaw: null, pitch: 0.62, dist: 235, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
-  var HZ = null, hover = null, focus = null, dragging = false, moved = 0, lx = 0, ly = 0, idle = 0, screen = [];
+  var HZ = null, hover = null, focus = null, vyaw = 0, shoot = [], nextShoot = 4000, pts = {}, pinch = 0, tip = document.getElementById('tip'), first = true, dragging = false, moved = 0, lx = 0, ly = 0, idle = 0, screen = [];
   function build() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return false;
@@ -240,7 +243,7 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
     field = document.createElement('canvas'); field.width = cv.width; field.height = cv.height;
     var fc = field.getContext('2d'); fc.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (var k = 0; k < (narrow ? 300 : 800); k++) { var bb = Math.random(); fc.fillStyle = 'rgba(' + (bb > 0.92 ? '200,215,255' : '255,255,255') + ',' + (0.1 + bb * 0.5).toFixed(2) + ')'; var ss = bb > 0.985 ? 1.6 : bb > 0.85 ? 1.05 : 0.6; fc.fillRect(Math.random() * W, Math.random() * H, ss, ss); }
-    layout(); cam.cx = goal.cx; cam.cy = goal.cy;
+    layout(); cam.cx = goal.cx; cam.cy = goal.cy; if (first && !reduce) { cam.dist = 900; cam.pitch = 1.15; cam.yaw = -0.9; first = false; }
     return true;
   }
   function layout() {
@@ -314,11 +317,12 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
     if (!P && !build()) { requestAnimationFrame(frame); return; }
     var dt = Math.min(now - last, 50); last = now; idle += dt;
     if (!reduce && !dragging && !focus && idle > 1200) goal.yaw = null;
-    if (!reduce && !dragging && goal.yaw === null && !focus) cam.yaw += dt * 0.00004;
+    if (!dragging && Math.abs(vyaw) > 0.00001) { cam.yaw += vyaw * dt; vyaw *= Math.pow(0.94, dt / 16); }
+    else if (!reduce && !dragging && goal.yaw === null && !focus) cam.yaw += dt * 0.00004;
     var k = reduce ? 1 : 0.06;
     cam.tx += (goal.tx - cam.tx) * k; cam.ty += (goal.ty - cam.ty) * k; cam.tz += (goal.tz - cam.tz) * k;
-    cam.dist += (goal.dist - cam.dist) * k; cam.cx += (goal.cx - cam.cx) * k; cam.cy += (goal.cy - cam.cy) * k;
-    if (focus) cam.pitch += (0.42 - cam.pitch) * k;
+    cam.dist += (goal.dist - cam.dist) * k * 0.55; cam.cx += (goal.cx - cam.cx) * k; cam.cy += (goal.cy - cam.cy) * k;
+    if (focus) cam.pitch += (0.42 - cam.pitch) * k; else if (!dragging) cam.pitch += (goal.pitch - cam.pitch) * k * 0.5;
     setCam();
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#020308'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(field, 0, 0, W, H);
@@ -337,27 +341,51 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
     var c = proj(0, 0, 0);
     if (c) { var cr = Math.min(520, 30 * c[2]); var g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], cr); g.addColorStop(0, 'rgba(255,240,220,1)'); g.addColorStop(0.12, 'rgba(255,222,180,.6)'); g.addColorStop(0.5, 'rgba(255,190,140,.12)'); g.addColorStop(1, 'rgba(255,180,130,0)');
       ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.sin(cam.pitch))); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, cr, 0, 6.283); ctx.fill(); ctx.restore(); }
+    ctx.lineWidth = 1;
+    for (var o = 0; o < BODIES.length; o++) { var ob = BODIES[o], hot = hover === ob || focus === ob; ctx.strokeStyle = hot ? 'rgba(200,215,255,.32)' : 'rgba(160,180,255,.07)'; ctx.beginPath(); var st = false;
+      for (var a2 = 0; a2 <= 72; a2++) { var an = a2 / 72 * 6.283, op = proj(ob.orbit * Math.cos(an), ob.y, ob.orbit * Math.sin(an)); if (!op) { st = false; continue; } if (!st) { ctx.moveTo(op[0], op[1]); st = true; } else ctx.lineTo(op[0], op[1]); }
+      ctx.stroke(); }
+    if (hover && hover !== POLARIS) { var hp1 = proj(POLARIS.pos[0], POLARIS.pos[1], POLARIS.pos[2]), hb = bodyPos(hover), hp2 = proj(hb[0], hb[1], hb[2]);
+      if (hp1 && hp2) { var bg = ctx.createLinearGradient(hp1[0], hp1[1], hp2[0], hp2[1]); bg.addColorStop(0, 'rgba(255,255,255,.45)'); bg.addColorStop(1, 'rgba(160,190,255,.05)'); ctx.strokeStyle = bg; ctx.setLineDash([2, 6]); ctx.beginPath(); ctx.moveTo(hp1[0], hp1[1]); ctx.lineTo(hp2[0], hp2[1]); ctx.stroke(); ctx.setLineDash([]); } }
+    if (!reduce) { nextShoot -= dt; if (nextShoot < 0) { nextShoot = 5000 + Math.random() * 7000; shoot.push({ x: W * (0.4 + Math.random() * 0.6), y: Math.random() * H * 0.45, vx: -0.6 - Math.random() * 0.5, vy: 0.25 + Math.random() * 0.2, t: 0 }); } }
+    for (var si = shoot.length - 1; si >= 0; si--) { var sh = shoot[si]; sh.t += dt; if (sh.t > 1100) { shoot.splice(si, 1); continue; } var hx = sh.x + sh.vx * sh.t, hy = sh.y + sh.vy * sh.t, al = Math.sin(sh.t / 1100 * Math.PI), tg = ctx.createLinearGradient(hx, hy, hx - sh.vx * 140, hy - sh.vy * 140); tg.addColorStop(0, 'rgba(255,255,255,' + al + ')'); tg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = tg; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - sh.vx * 140, hy - sh.vy * 140); ctx.stroke(); }
     screen = []; var list = [];
     for (var n = 0; n < BODIES.length; n++) { var bd = BODIES[n]; if (!reduce) bd.ang += dt * 0.000006; var bp = bodyPos(bd), pp = proj(bp[0], bp[1], bp[2]); if (pp) list.push([bd, pp]); }
     var pp2 = proj(POLARIS.pos[0], POLARIS.pos[1], POLARIS.pos[2]); if (pp2) list.push([POLARIS, pp2]);
     list.sort(function (a, b) { return b[1][3] - a[1][3]; });
     for (var m = 0; m < list.length; m++) drawBody(list[m][0], list[m][1], now);
     ctx.globalCompositeOperation = 'source-over';
+    if (tip) { var hs2 = null; for (var ti = 0; ti < screen.length; ti++) if (screen[ti].b === hover) hs2 = screen[ti];
+      if (hs2 && !focus && !dragging) { if (tip.getAttribute('data-id') !== hover.id) { tip.setAttribute('data-id', hover.id); tip.children[0].textContent = hover.name; tip.children[1].textContent = hover.line; tip.children[2].textContent = hover.met; }
+        var tx = hs2.x + hs2.r + 264 < W ? hs2.x + hs2.r + 14 : Math.max(10, hs2.x - hs2.r - 264), ty = Math.max(10, Math.min(H - 110, hs2.y - 40)); tip.style.transform = 'translate(' + tx + 'px,' + ty + 'px)'; tip.style.opacity = '1'; }
+      else tip.style.opacity = '0'; }
     if (focus && !document.getElementById(focus.id).matches(':target')) setFocus(null);
     requestAnimationFrame(frame);
   }
   function hit(x, y) { var best = null, bd = 1e9; for (var i = 0; i < screen.length; i++) { var s = screen[i], d = Math.hypot(s.x - x, s.y - y); if (d < s.r && d < bd) { best = s.b; bd = d; } } return best; }
   function setFocus(b) { focus = b; layout(); }
   function fromHash() { var h = location.hash.slice(1), b = null; for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === h) b = BODIES[i]; if (h === 'about') b = POLARIS; setFocus(b); }
-  cv.addEventListener('pointerdown', function (e) { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointerdown', function (e) { pts[e.pointerId] = [e.clientX, e.clientY]; if (Object.keys(pts).length === 2) { var v = Object.values(pts); pinch = Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); } dragging = true; moved = 0; vyaw = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function (e) {
     var r = cv.getBoundingClientRect();
-    if (dragging) { var dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; cam.yaw -= dx * 0.005; cam.pitch = Math.min(1.25, Math.max(0.08, cam.pitch + dy * 0.004)); goal.yaw = cam.yaw; idle = 0; }
+    if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
+    if (Object.keys(pts).length === 2 && pinch) { var v2 = Object.values(pts), d2 = Math.hypot(v2[0][0] - v2[1][0], v2[0][1] - v2[1][1]); if (!focus) goal.dist = Math.min(420, Math.max(110, goal.dist * pinch / d2)); pinch = d2; moved = 99; return; }
+    if (dragging) { var dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; vyaw = -dx * 0.005 / 16; cam.yaw -= dx * 0.005; cam.pitch = Math.min(1.25, Math.max(0.08, cam.pitch + dy * 0.004)); goal.pitch = cam.pitch; goal.yaw = cam.yaw; idle = 0; }
     hover = hit(e.clientX - r.left, e.clientY - r.top); cv.style.cursor = hover ? 'pointer' : (dragging ? 'grabbing' : 'grab');
   });
-  cv.addEventListener('pointerup', function (e) { dragging = false; if (moved < 6) { var r = cv.getBoundingClientRect(), b = hit(e.clientX - r.left, e.clientY - r.top); if (b) location.hash = b.id; } });
+  function up(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = 0; if (!dragging) return; dragging = false; if (moved < 6) { vyaw = 0; var r = cv.getBoundingClientRect(), b = hit(e.clientX - r.left, e.clientY - r.top); if (b) location.hash = b.id; else if (!reduce) shoot.push({ x: e.clientX - r.left, y: e.clientY - r.top, vx: -0.7, vy: 0.3, t: 0 }); } }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('dblclick', function () { vyaw = 0; goal.dist = narrow ? 340 : 250; goal.pitch = 0.62; goal.yaw = null; });
   cv.addEventListener('pointerleave', function () { hover = null; });
-  cv.addEventListener('wheel', function (e) { if (focus) return; e.preventDefault(); goal.dist = Math.min(380, Math.max(120, goal.dist + e.deltaY * 0.2)); idle = 0; }, { passive: false });
+  cv.addEventListener('wheel', function (e) { if (focus) return; e.preventDefault(); goal.dist = Math.min(420, Math.max(110, goal.dist + e.deltaY * 0.2)); idle = 0; }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape' && location.hash && location.hash !== '#top') { location.hash = 'top'; return; }
+    if (focus) return;
+    var n = parseInt(e.key, 10); if (n >= 1 && n <= BODIES.length) { location.hash = BODIES[n - 1].id; return; }
+    if (e.key === 'ArrowLeft') { vyaw = 0.0012; idle = 0; } else if (e.key === 'ArrowRight') { vyaw = -0.0012; idle = 0; }
+    else if (e.key === 'ArrowUp') { goal.pitch = Math.min(1.25, goal.pitch + 0.1); } else if (e.key === 'ArrowDown') { goal.pitch = Math.max(0.1, goal.pitch - 0.1); }
+  });
   var links = document.querySelectorAll('[data-body]');
   for (var q = 0; q < links.length; q++) { (function (a) { var id = a.getAttribute('data-body'); a.addEventListener('mouseenter', function () { for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === id) hover = BODIES[i]; }); a.addEventListener('mouseleave', function () { hover = null; }); })(links[q]); }
   window.addEventListener('hashchange', fromHash);
