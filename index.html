@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PoxZRxWgKt6cxdos96xbkftq7W+0JnasMD73uRfwdeU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YTqd8OobWqnz8NwUyqZLDd+ne4tlerRSwFk/I6nz8ro='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dhruva — Free, open-source tools for life science</title>
 <meta name="description" content="Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.">
@@ -77,6 +77,7 @@ main:has(.panel:target) .shade{opacity:1;visibility:visible}
 body:has(.panel:target) .lead{opacity:0;visibility:hidden}
 .lead{transition:opacity .4s,visibility .4s}
 .shade{display:block}
+@media(max-width:1023px){.scrim{background:linear-gradient(0deg,#020308 20%,rgba(2,3,8,.7) 55%,rgba(2,3,8,.1) 85%)}.lead{margin-top:52vh}}
 @media(max-width:760px){.wrap{padding:0 22px}.scrim{background:linear-gradient(0deg,#020308 20%,rgba(2,3,8,.7) 55%,rgba(2,3,8,.1) 85%)}.pick{grid-template-columns:minmax(0,1fr)}.panel{padding:0 22px 48px}.pbar{margin:0 -22px 22px;padding:16px 22px}.panel h2{font-size:32px}nav{gap:18px}.lead{margin-top:52vh}}
 @media(prefers-reduced-motion:reduce){.panel,.panel:target,.pick a,.shade{transition:none}}
 </style>
@@ -215,7 +216,7 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return false;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    narrow = W < 760; F = Math.min(W, H) * (narrow ? 1.25 : 1.05);
+    narrow = W < 1024; F = Math.min(W, H) * (narrow ? 1.25 : 1.05);
     var N = narrow ? 7000 : 15000, R = 100;
     P = { r: new Float32Array(N), th: new Float32Array(N), y: new Float32Array(N), w: new Float32Array(N), s: new Float32Array(N) };
     buckets = []; for (var b = 0; b < 15; b++) buckets.push([]);
