@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dhruvasharma2004.github.io/dhruva/sitemap.xml

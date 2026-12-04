@@ -2,11 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JW3dvvHicx2vSuIgwEnpliLJjM6t6ot73FkhR0TF4Pw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zzprOqhCUhEQtaJx/QlccaZUTViL/p3klNFVx3TkHPQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dhruva — Life Science Tools</title>
-<meta name="description" content="Dhruva is a life-science studio by Dhruv Sharma. Free, open-source tools for researchers and drug developers.">
+<meta name="description" content="Free, open-source software for life science: pharma intelligence, drug safety, trial design, lab automation and genomics tools by Dhruva.">
+<link rel="canonical" href="https://dhruvasharma2004.github.io/dhruva/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-11 2.8-2.8 11 0 2.8 2.8 0 11-2.8 2.8-11 0-2.8-2.8Z' fill='%23ff5fa2'/%3E%3C/svg%3E" type="image/svg+xml">
+<meta name="theme-color" content="#0a0b12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dhruva">
+<meta property="og:title" content="Dhruva — Building tools for life science and giving them away">
+<meta property="og:description" content="Free, open-source software for life science: pharma intelligence, drug safety, trial design, lab automation and genomics tools by Dhruva.">
+<meta property="og:url" content="https://dhruvasharma2004.github.io/dhruva/">
+<meta property="og:image" content="https://dhruvasharma2004.github.io/dhruva/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dhruva: Building tools for life science and giving them away.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Dhruva", "url": "https://dhruvasharma2004.github.io/dhruva/", "email": "dhruva.bioin@gmail.com", "founder": {"@type": "Person", "name": "Dhruv Akhilesh Sharma"}, "description": "Free, open-source software for life science: pharma intelligence, drug safety, trial design, lab automation and genomics tools by Dhruva.", "sameAs": ["https://github.com/DhruvASharma2004"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800;112,900&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -75,6 +89,7 @@ nav .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:12
 .list .go{display:flex;gap:18px;white-space:nowrap}
 .list .go a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:1px}
 .list .go a:hover{color:var(--pink)}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:var(--onc);vertical-align:1px}.t-live{background:var(--yellow)}.t-beta{background:var(--orange)}.t-prototype{background:var(--pink)}
 .list .soon{color:var(--soft);font-size:15px}
 .sub{margin-top:64px}
 
@@ -134,7 +149,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <h1 id="hl">Building tools for life science and <em>giving them away.</em></h1>
     <p class="lede">Dhruva is a studio that builds software for researchers and drug developers. Every project lives here, and every one is free and open source.</p>
   </div>
-  <div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+  <div class="strip" aria-hidden="true"><div class="track"><span>tppgen</span><span>PV-SLM</span><span>RareAccess</span><span>FA Trial Planner</span><span>ProtocolLint</span><span>GeneDesk</span><span>SurvivalAudit</span><span>PlasmidQC Studio</span><span>sphingomap</span><span>sphingomap-CNS</span><span>rnaseq-de-benchmark</span><span>tppgen</span><span>PV-SLM</span><span>RareAccess</span><span>FA Trial Planner</span><span>ProtocolLint</span><span>GeneDesk</span><span>SurvivalAudit</span><span>PlasmidQC Studio</span><span>sphingomap</span><span>sphingomap-CNS</span><span>rnaseq-de-benchmark</span></div></div>
   <div class="wrap">
     <div class="stats">
       <div class="stat"><b>6</b><span>tools you can use</span></div>
@@ -166,10 +181,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <h2>The tools</h2>
     <p class="lede">Each one solves one problem, runs on public data, and is free and open source.</p>
-    <ul class="list" id="vlist"></ul>
+    <ul class="list">
+      <li><b>tppgen<small>Pharma intelligence <span class="tag t-live">Live</span></small></b><p>Target product profiles and competitive landscapes in minutes, plus a drug-repurposing screen.</p><span class="go"><a href="https://dhruvasharma2004.github.io/tppgen/">Website</a><a href="https://github.com/DhruvASharma2004/tppgen">Code</a></span></li>
+      <li><b>PV-SLM<small>Drug safety <span class="tag t-prototype">Prototype</span></small></b><p>Triage for adverse-event cases, so safety teams see the serious ones first.</p><span class="go"><a href="https://dhruvasharma2004.github.io/pvslm/">Website</a><a href="https://github.com/DhruvASharma2004/pvslm">Code</a></span></li>
+      <li><b>RareAccess<small>Market access <span class="tag t-live">Live</span></small></b><p>Rare-disease market-access evidence, gathered in one place.</p><span class="go"><a href="https://rareaccess.pages.dev/">Website</a><a href="https://github.com/DhruvASharma2004/rareaccess">Code</a></span></li>
+      <li><b>FA Trial Planner<small>Clinical trial design <span class="tag t-beta">Beta</span></small></b><p>Trial-design simulator for Friedreich&#x27;s ataxia. Estimates power and sample size for mFARS trials from published natural-history data, and tests how external controls could bias results. For exploring assumptions, not regulatory or clinical decisions.</p><span class="go"><a href="https://fa-trial-planner.pages.dev/">Website</a></span></li>
+      <li><b>ProtocolLint<small>Lab automation <span class="tag t-beta">Beta</span></small></b><p>Catches errors in Opentrons Flex protocols before a run wastes tips, reagents and a day. Tested in the Opentrons simulator; validation runs on a real Flex are planned. Runs in the browser or via pip install protocollint.</p><span class="go"><a href="https://dhruvasharma2004.github.io/protocollint/">Website</a><a href="https://github.com/DhruvASharma2004/protocollint">Code</a><a href="https://pypi.org/project/protocollint/">PyPI</a></span></li>
+      <li><b>GeneDesk<small>Research access <span class="tag t-prototype">Prototype</span></small></b><p>Look up any human gene or disease and get a plain-language summary, pulled live from public databases, with links to every major platform.</p><span class="go"><a href="https://dhruvasharma2004.github.io/genedesk/">Website</a><a href="https://github.com/DhruvASharma2004/genedesk">Code</a></span></li>
+    </ul>
     <h2 class="sub" id="open-source">Research code</h2>
     <p class="lede">Analysis pipelines and audits, for researchers who want to check the work rather than trust it.</p>
-    <ul class="list" id="olist"></ul>
+    <ul class="list">
+      <li><b>SurvivalAudit<small>Model QC</small></b><p>Checks prognostic survival models for overfitting, leakage, broken assumptions and cherry-picked cutpoints.</p><span class="go"><a href="https://github.com/DhruvASharma2004/SurvivalAudit">Code</a></span></li>
+      <li><b>PlasmidQC Studio<small>Molecular biology</small></b><p>Plasmid annotation, restriction-digest QC and primer design in one toolkit.</p><span class="go"><a href="https://github.com/DhruvASharma2004/PlasmidQC-Studio">Code</a></span></li>
+      <li><b>sphingomap<small>Cancer genomics</small></b><p>Sphingolipid pathway analysis across TCGA liver, breast, kidney and lung cancer: tumor vs normal, pathway scores and clinical outcome.</p><span class="go"><a href="https://github.com/DhruvASharma2004/sphingomap">Code</a></span></li>
+      <li><b>sphingomap-CNS<small>Neurodegeneration</small></b><p>A sphingolipid pathway atlas across public ALS, FTD and Alzheimer&#x27;s transcriptomes, ready to run on new cohort data.</p><span class="go"><a href="https://github.com/DhruvASharma2004/sphingomap-cns">Code</a></span></li>
+      <li><b>rnaseq-de-benchmark<small>Genomics</small></b><p>Benchmarks RNA-seq differential-expression methods against simulated ground truth.</p><span class="go"><a href="https://github.com/DhruvASharma2004/rnaseq-de-benchmark">Code</a></span></li>
+    </ul>
   </div>
 </section>
 
@@ -189,7 +217,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band" id="how">
   <div class="wrap">
     <h2>How we work</h2>
-    <div class="rules" id="rules"></div>
+    <div class="rules">
+      <div class="rule"><div class="dot pink"></div><h3>Public data only</h3><p>No private or institutional data goes into any Dhruva tool. Ever.</p></div>
+      <div class="rule"><div class="dot yellow"></div><h3>Free and open</h3><p>Every tool is free to use and its code is public.</p></div>
+      <div class="rule"><div class="dot orange"></div><h3>Show the evidence</h3><p>Every tool states what it was tested on and where it can be wrong.</p></div>
+      <div class="rule"><div class="dot orange"></div><h3>Built by a biologist</h3><p>Tools start from the bench and the clinic, not from a pitch deck.</p></div>
+      <div class="rule"><div class="dot pink"></div><h3>Small and sharp</h3><p>One tool, one problem. If it needs a manual, it is not done.</p></div>
+      <div class="rule"><div class="dot yellow"></div><h3>Open by default</h3><p>Code is public unless there is a real reason it can&#x27;t be.</p></div>
+    </div>
     <div class="time">
       <div class="t now"><small>Now</small><h3>Free</h3><p>Every tool, every feature, no account wall.</p></div>
       <div class="t"><small>Next</small><h3>Proven</h3><p>Real users and feedback decide which tools grow.</p></div>
@@ -202,7 +237,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band nt" id="faq">
   <div class="wrap faq">
     <h2>Questions, answered</h2>
-    <div id="faqs"></div>
+    <div>
+      <details><summary>Is it really free?</summary><p>Yes. Every tool is free to use and open source. There is nothing to buy and no account to create.</p></details>
+      <details><summary>Who is behind Dhruva?</summary><p>Dhruv Akhilesh Sharma, a biotechnology graduate student and researcher. Dhruva is a solo studio for now.</p></details>
+      <details><summary>What do Live, Beta and Prototype mean?</summary><p>Live tools are stable and in use. Beta tools work but are still being tested against real data or hardware. Prototypes show the idea and are open for feedback before they are relied on.</p></details>
+      <details><summary>What happens to data I put in?</summary><p>The tools are built to run on public data. Don&#x27;t upload anything confidential, patient-identifiable or owned by your employer.</p></details>
+      <details><summary>How do I cite a tool?</summary><p>Each repository has a CITATION.cff file. On GitHub, use the &quot;Cite this repository&quot; button on the repo page to get APA or BibTeX.</p></details>
+      <details><summary>Can I suggest a tool?</summary><p>Please do. Email a short description of the problem, who has it and how it is handled today.</p></details>
+      <details><summary>Is Dhruva part of Johns Hopkins?</summary><p>No. Dhruva is independent and is not affiliated with or endorsed by Johns Hopkins University.</p></details>
+    </div>
   </div>
 </section>
 
@@ -223,45 +266,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 {
-const GH='https://github.com/DhruvASharma2004/';
-const V=[
- ['tppgen','Pharma intelligence','Target product profiles and competitive landscapes in minutes, plus a drug-repurposing screen.',[['Website','https://dhruvasharma2004.github.io/tppgen/'],['Code',GH+'tppgen']]],
- ['PV-SLM','Drug safety','Triage for adverse-event cases, so safety teams see the serious ones first.',[['Website','https://dhruvasharma2004.github.io/pvslm/'],['Code',GH+'pvslm']]],
- ['RareAccess','Market access','Rare-disease market-access evidence, gathered in one place.',[['Website','https://rareaccess.pages.dev/'],['Code',GH+'rareaccess']]],
- ['FA Trial Planner','Clinical trial design','Beta trial-design simulator for Friedreich\'s ataxia. Estimates power and sample size for mFARS trials from published natural-history data, and tests how external controls could bias results. For exploring assumptions, not regulatory or clinical decisions.',[['Website','https://fa-trial-planner.pages.dev/']]],
- ['ProtocolLint','Lab automation','Catches errors in Opentrons Flex protocols before a run wastes tips, reagents and a day. Runs in the browser or via pip install protocollint.',[['Website','https://dhruvasharma2004.github.io/protocollint/'],['Code',GH+'protocollint']]],
- ['GeneDesk','Research access','Look up any human gene or disease and get a plain-language summary, pulled live from public databases, with links to every major platform.',[['Website','https://dhruvasharma2004.github.io/genedesk/'],['Code',GH+'genedesk']]]
-];
-const O=[
- ['SurvivalAudit','Model QC','Checks prognostic survival models for overfitting, leakage, broken assumptions and cherry-picked cutpoints.',[['Code',GH+'SurvivalAudit']]],
- ['PlasmidQC Studio','Molecular biology','Plasmid annotation, restriction-digest QC and primer design in one toolkit.',[['Code',GH+'PlasmidQC-Studio']]],
- ['sphingomap','Cancer genomics','Sphingolipid pathway analysis across TCGA liver, breast, kidney and lung cancer: tumor vs normal, pathway scores and clinical outcome.',[['Code',GH+'sphingomap']]],
- ['sphingomap-CNS','Neurodegeneration','A sphingolipid pathway atlas across public ALS, FTD and Alzheimer\'s transcriptomes, ready to run on new cohort data.',[['Code',GH+'sphingomap-cns']]],
- ['rnaseq-de-benchmark','Genomics','Benchmarks RNA-seq differential-expression methods against simulated ground truth.',[['Code',GH+'rnaseq-de-benchmark']]]
-];
-const R=[
- ['pink','Public data only','No private or institutional data goes into any Dhruva tool. Ever.'],
- ['yellow','Free and open','Every tool is free to use and its code is public.'],
- ['orange','Show the evidence','Every tool states what it was tested on and where it can be wrong.'],
- ['orange','Built by a biologist','Tools start from the bench and the clinic, not from a pitch deck.'],
- ['pink','Small and sharp','One tool, one problem. If it needs a manual, it is not done.'],
- ['yellow','Open by default','Code is public unless there is a real reason it can\'t be.']
-];
-const F=[
- ['Is it really free?','Yes. Every tool is free to use and open source. There is nothing to buy and no account to create.'],
- ['Who is behind Dhruva?','Dhruv Akhilesh Sharma, a biotechnology graduate student and researcher. Dhruva is a solo studio for now.'],
- ['What happens to data I put in?','The tools are built to run on public data. Don\'t upload anything confidential, patient-identifiable or owned by your employer.'],
- ['Can I suggest a tool?','Please do. Email a short description of the problem, who has it and how it is handled today.'],
- ['Is Dhruva part of Johns Hopkins?','No. Dhruva is independent and is not affiliated with or endorsed by Johns Hopkins University.']
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const row=([n,c,d,l])=>`<li><b>${esc(n)}<small>${esc(c)}</small></b><p>${esc(d)}</p><span class="go">${l.length?l.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join(''):'<span class="soon">Link coming soon</span>'}</span></li>`;
-document.getElementById('vlist').innerHTML=V.map(row).join('');
-document.getElementById('olist').innerHTML=O.map(row).join('');
-document.getElementById('rules').innerHTML=R.map(([c,t,p])=>`<div class="rule"><div class="dot ${c}"></div><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
-document.getElementById('faqs').innerHTML=F.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-const names=[...V,...O].map(v=>v[0]);
-document.getElementById('track').innerHTML=[...names,...names].map(n=>`<span>${esc(n)}</span>`).join('');
 const h=document.getElementById('hl');
 const wrapWords=el=>{[...el.childNodes].forEach(nd=>{if(nd.nodeType===3){const f=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const s=document.createElement('span');s.textContent=w;f.appendChild(s)});el.replaceChild(f,nd)}else wrapWords(nd)})};
 wrapWords(h);
