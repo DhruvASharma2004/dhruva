@@ -32,6 +32,7 @@ def main():
     gh = os.environ.get("GITHUB_TOKEN")
     traffic_token = os.environ.get("TRAFFIC_TOKEN")
     today = datetime.date.today().isoformat()
+    os.makedirs("metrics", exist_ok=True)
     summary = {"updated": today, "repos": {}, "pypi": {}}
 
     for repo in REPOS:
