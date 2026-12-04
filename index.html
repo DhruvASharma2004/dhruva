@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xqdJlhPWePXOHDUdG/Anhz41YJyJ0PCRPjdltj4TO80='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wric9ZWw2C+o38ZbAM5NTgQMeXd/JESvzpEqjT1sW5s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dhruva — Free, open-source tools for life science</title>
 <meta name="description" content="Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.">
@@ -347,9 +347,6 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
     var gs = narrow ? 0.9 : 0.62, gw2 = W * 1.5 * gs, gh2 = H * 1.5 * gs, gx = (narrow ? W * 0.55 : W * 0.86) - gw2 / 2 - Math.sin(cam.yaw) * W * 0.04 - mxs * 40, gy = (narrow ? H * 0.12 : H * 0.18) - gh2 / 2 + (cam.pitch - 0.5) * H * 0.12;
     ctx.drawImage(gal, gx, gy, gw2, gh2);
     ctx.globalAlpha = 1;
-    for (var o = 0; o < BODIES.length; o++) { var ob = BODIES[o], hot = hover === ob || focus === ob; ctx.strokeStyle = hot ? 'rgba(255,236,200,.38)' : 'rgba(255,236,200,.09)'; ctx.lineWidth = hot ? 1.2 : 1; ctx.beginPath(); var st = false;
-      for (var a2 = 0; a2 <= 96; a2++) { var an = a2 / 96 * 6.283, x0 = ob.orbit * Math.cos(an), z0 = ob.orbit * Math.sin(an), op = proj(x0, z0 * Math.sin(ob.inc), z0 * Math.cos(ob.inc)); if (!op) { st = false; continue; } if (!st) { ctx.moveTo(op[0], op[1]); st = true; } else ctx.lineTo(op[0], op[1]); }
-      ctx.stroke(); }
     ctx.globalCompositeOperation = 'source-over';
     if (!reduce) { nextShoot -= dt; if (nextShoot < 0) { nextShoot = 6000 + Math.random() * 8000; shoot.push({ x: W * (0.3 + Math.random() * 0.7), y: Math.random() * H * 0.4, vx: -0.6 - Math.random() * 0.5, vy: 0.25 + Math.random() * 0.2, t: 0 }); } }
     for (var si = shoot.length - 1; si >= 0; si--) { var sh = shoot[si]; sh.t += dt; if (sh.t > 1100) { shoot.splice(si, 1); continue; } var hx = sh.x + sh.vx * sh.t, hy = sh.y + sh.vy * sh.t, al = Math.sin(sh.t / 1100 * Math.PI), tg = ctx.createLinearGradient(hx, hy, hx - sh.vx * 140, hy - sh.vy * 140); tg.addColorStop(0, 'rgba(255,255,255,' + al + ')'); tg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = tg; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - sh.vx * 140, hy - sh.vy * 140); ctx.stroke(); }
