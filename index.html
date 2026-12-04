@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zzprOqhCUhEQtaJx/QlccaZUTViL/p3klNFVx3TkHPQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zzprOqhCUhEQtaJx/QlccaZUTViL/p3klNFVx3TkHPQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dhruva — Life Science Tools</title>
@@ -35,7 +35,7 @@ LAYOUT: full-width bands, left-aligned type, plain lists instead of tiles, FAQ a
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a0b12);--ink:light-dark(#0a0b12,#f5f3ef);--soft:light-dark(#55576a,#a9aabb);
 --line:light-dark(#e7e7ee,#22243a);--alt:light-dark(#f4f4f7,#12131f);
---pink:#ff5fa2;--yellow:#ffd23f;--orange:#ff7a29;--onc:#0a0b12}
+--pink:#ff5fa2;--yellow:#ffd23f;--orange:#ff7a29;--onc:#0a0b12;--pinkt:light-dark(#e83e8c,#ff5fa2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -61,7 +61,7 @@ nav .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:12
 
 .hero h1{font-size:clamp(46px,9vw,124px);max-width:11ch}
 .hero h1 span{display:inline-block;opacity:0;transform:translateY(.35em);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
-.hero h1 em{font-style:normal;color:var(--pink)}
+.hero h1 em{font-style:normal;color:var(--pinkt)}
 @keyframes up{to{opacity:1;transform:none}}
 .strip{border-block:1px solid var(--line);overflow:hidden;margin-top:clamp(36px,5vw,64px)}
 .track{display:flex;width:max-content;animation:slide 38s linear infinite}
@@ -77,10 +77,23 @@ nav .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:12
 .block{border-radius:22px;padding:28px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;color:var(--onc);text-decoration:none;position:relative;overflow:hidden;transition:transform .25s}
 .block:hover{transform:translateY(-4px)}
 .block svg{width:46%;max-width:170px;align-self:flex-end}
-.block h3{font-size:30px}
+.block .bt{font:900 30px/1.02 Archivo,Inter,sans-serif;font-stretch:112%;margin:0;letter-spacing:-.01em}
 .block p{margin:8px 0 0;font-weight:500;max-width:22em}
 .b1{background:var(--pink)}.b2{background:var(--yellow)}.b3{background:var(--orange)}
 
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg)}
+.card .shot{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--alt);border-bottom:1px solid var(--line)}
+.card .shot img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot img{transform:scale(1.025)}
+.cbody{display:flex;flex-direction:column;gap:10px;flex:1;padding:24px 26px 26px}
+.cbody h3{margin:0;font:900 28px Archivo,sans-serif;font-stretch:112%}
+.cbody p{margin:0;color:var(--soft)}
+.cbody .cmeta{font-size:14px;font-weight:500;margin-top:-4px}
+.cbody .ev{font-size:14.5px;color:var(--ink);background:var(--alt);border-radius:12px;padding:12px 14px}
+.cbody .go{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:6px}
+.cbody .go a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:1px}
+.cbody .go a:hover{color:var(--pink)}
 .list{list-style:none;padding:0;margin:36px 0 0;border-top:2px solid var(--ink)}
 .list li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) auto;gap:6px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .list b{font:900 26px Archivo,sans-serif;font-stretch:112%}
@@ -122,17 +135,17 @@ summary::after{content:"+";font-size:30px;line-height:1;color:var(--pink);flex:n
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 22px;color:var(--soft);max-width:44em}
 
-.close{background:var(--ink);color:var(--bg)}
+.close{background:light-dark(#0a0b12,#161827);color:#f5f3ef}
 .close h2{font-size:clamp(40px,7vw,96px);max-width:12ch}
 .close h2 em{font-style:normal;color:var(--yellow)}
-.close p{color:light-dark(#b9bacb,#55576a);max-width:34em;margin:20px 0 28px}
+.close p{color:#b9bacb;max-width:34em;margin:20px 0 28px}
 .close .mail{font-weight:600;margin-left:16px;opacity:.85}
 footer{font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
-@media(max-width:900px){.blocks,.rules{grid-template-columns:minmax(0,1fr)}.block{min-height:240px}.letter .wrap{grid-template-columns:minmax(0,1fr)}.time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.blocks,.rules{grid-template-columns:minmax(0,1fr)}.block{min-height:240px}.letter .wrap{grid-template-columns:minmax(0,1fr)}.time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.list li{grid-template-columns:minmax(0,1fr)}.time{grid-template-columns:minmax(0,1fr)}.close .mail{display:block;margin:14px 0 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span{animation:none;opacity:1;transform:none}.track{animation:none}.block{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span{animation:none;opacity:1;transform:none}.track{animation:none}.block{transition:none}.card .shot img{transition:none}}
 </style>
 </head>
 <body>
@@ -159,20 +172,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </div>
 </header>
+<main>
 
 <section class="band">
   <div class="wrap blocks">
     <a class="block b1" href="#tools">
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="#0a0b12" stroke-width="6"/><circle cx="60" cy="60" r="22" fill="#0a0b12"/><circle cx="104" cy="60" r="9" fill="#fff"/></svg>
-      <div><h3>The tools</h3><p>Six tools for pharma, labs and anyone who needs biology data to make sense.</p></div>
+      <div><p class="bt">The tools</p><p>Six tools for pharma, labs and anyone who needs biology data to make sense.</p></div>
     </a>
     <a class="block b2" href="#open-source">
       <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6 72 48 114 60 72 72 60 114 48 72 6 60 48 48Z" fill="#0a0b12"/><circle cx="60" cy="60" r="10" fill="#ffd23f"/></svg>
-      <div><h3>Research code</h3><p>Analysis pipelines and audits. The code is public. Fork it, break it, tell us.</p></div>
+      <div><p class="bt">Research code</p><p>Analysis pipelines and audits. The code is public. Fork it, break it, tell us.</p></div>
     </a>
     <a class="block b3" href="#contact">
       <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 96a50 50 0 0 1 100 0Z" fill="#0a0b12"/><g stroke="#0a0b12" stroke-width="6" stroke-linecap="round"><path d="M60 14v14M22 32l10 10M98 32 88 42"/></g><path d="M4 106h112" stroke="#0a0b12" stroke-width="6" stroke-linecap="round"/></svg>
-      <div><h3>Bring a problem</h3><p>If a workflow in your lab or team is slow, painful or wrong, that is our next tool.</p></div>
+      <div><p class="bt">Bring a problem</p><p>If a workflow in your lab or team is slow, painful or wrong, that is our next tool.</p></div>
     </a>
   </div>
 </section>
@@ -181,14 +195,68 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <h2>The tools</h2>
     <p class="lede">Each one solves one problem, runs on public data, and is free and open source.</p>
-    <ul class="list">
-      <li><b>tppgen<small>Pharma intelligence <span class="tag t-live">Live</span></small></b><p>Drafts the public-data half of a drug&#x27;s Target Product Profile from FDA labels, ClinicalTrials.gov and Open Targets, and leaves blank what public data can&#x27;t answer. 87% accurate on 20 unseen rare diseases.</p><span class="go"><a href="https://dhruvasharma2004.github.io/tppgen/">Website</a><a href="https://github.com/DhruvASharma2004/tppgen">Code</a></span></li>
-      <li><b>PV-SLM<small>Drug safety <span class="tag t-prototype">Prototype</span></small></b><p>Triage for adverse-event cases, so safety teams see the serious ones first.</p><span class="go"><a href="https://dhruvasharma2004.github.io/pvslm/">Website</a><a href="https://github.com/DhruvASharma2004/pvslm">Code</a></span></li>
-      <li><b>RareAccess<small>Market access <span class="tag t-live">Live</span></small></b><p>Rare-disease market-access evidence, gathered in one place.</p><span class="go"><a href="https://rareaccess.pages.dev/">Website</a><a href="https://github.com/DhruvASharma2004/rareaccess">Code</a></span></li>
-      <li><b>FA Trial Planner<small>Clinical trial design <span class="tag t-beta">Beta</span></small></b><p>Trial-design simulator for Friedreich&#x27;s ataxia. Estimates power and sample size for mFARS trials from published natural-history data, and tests how external controls could bias results. For exploring assumptions, not regulatory or clinical decisions.</p><span class="go"><a href="https://fa-trial-planner.pages.dev/">Website</a></span></li>
-      <li><b>ProtocolLint<small>Lab automation <span class="tag t-beta">Beta</span></small></b><p>Catches errors in Opentrons Flex protocols before a run wastes tips, reagents and a day. Tested in the Opentrons simulator; validation runs on a real Flex are planned. Runs in the browser or via pip install protocollint.</p><span class="go"><a href="https://dhruvasharma2004.github.io/protocollint/">Website</a><a href="https://github.com/DhruvASharma2004/protocollint">Code</a><a href="https://pypi.org/project/protocollint/">PyPI</a></span></li>
-      <li><b>GeneDesk<small>Research access <span class="tag t-prototype">Prototype</span></small></b><p>Look up any human gene or disease and get a plain-language summary, pulled live from public databases, with links to every major platform.</p><span class="go"><a href="https://dhruvasharma2004.github.io/genedesk/">Website</a><a href="https://github.com/DhruvASharma2004/genedesk">Code</a></span></li>
-    </ul>
+    <div class="cards">
+      <article class="card">
+        <a class="shot" href="https://dhruvasharma2004.github.io/protocollint/" tabindex="-1" aria-hidden="true"><img src="img/protocollint.jpg" width="800" height="600" alt="ProtocolLint flagging pipette-volume errors in a Bradford assay protocol, with the deck layout" loading="lazy" decoding="async"></a>
+        <div class="cbody">
+          <h3>ProtocolLint</h3>
+          <p class="cmeta">Lab automation <span class="tag t-beta">Beta</span></p>
+          <p>Catches the errors that ruin Opentrons Flex runs (a reservoir drawn dry, an overflowing well, too few tips) and gives the exact microlitre fix before any reagent touches the robot. Runs in the browser or via pip install protocollint.</p>
+          <p class="ev"><strong>Evidence.</strong> 20 common assays, from Bradford to qPCR set-up, pass, and its tip counts match Opentrons&#x27; official simulator exactly. Runs on a real Flex are planned.</p>
+          <span class="go"><a href="https://dhruvasharma2004.github.io/protocollint/">Website</a><a href="https://github.com/DhruvASharma2004/protocollint">Code</a><a href="https://pypi.org/project/protocollint/">PyPI</a></span>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://dhruvasharma2004.github.io/tppgen/" tabindex="-1" aria-hidden="true"><img src="img/tppgen.jpg" width="800" height="600" alt="tppgen home page: 87% right, 0% invented" loading="lazy" decoding="async"></a>
+        <div class="cbody">
+          <h3>tppgen</h3>
+          <p class="cmeta">Pharma intelligence <span class="tag t-live">Live</span></p>
+          <p>Drafts the public-data half of a drug&#x27;s Target Product Profile from FDA labels, ClinicalTrials.gov and Open Targets, with a source on every field. What only a company knows, it leaves blank.</p>
+          <p class="ev"><strong>Evidence.</strong> 87% of drafted fields matched the public record on 20 rare diseases it had never seen, and every company-only field was left blank.</p>
+          <span class="go"><a href="https://dhruvasharma2004.github.io/tppgen/">Website</a><a href="https://github.com/DhruvASharma2004/tppgen">Code</a></span>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://dhruvasharma2004.github.io/pvslm/" tabindex="-1" aria-hidden="true"><img src="img/pvslm.jpg" width="800" height="600" alt="PV-SLM home page: reads safety reports, knows when to stop" loading="lazy" decoding="async"></a>
+        <div class="cbody">
+          <h3>PV-SLM</h3>
+          <p class="cmeta">Drug safety <span class="tag t-prototype">Prototype</span></p>
+          <p>Reads free-text adverse event reports, codes what happened, to whom and on which drug, quotes the sentence behind every answer, and sends cases it is unsure about to a human.</p>
+          <p class="ev"><strong>Evidence.</strong> F1 0.89 at finding adverse events in 4,183 sentences it had never seen; uncertain cases are routed to a person.</p>
+          <span class="go"><a href="https://dhruvasharma2004.github.io/pvslm/">Website</a><a href="https://github.com/DhruvASharma2004/pvslm">Code</a></span>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://fa-trial-planner.pages.dev/" tabindex="-1" aria-hidden="true"><img src="img/fa-trial-planner.jpg" width="800" height="600" alt="FA Trial Planner showing randomized power, sample size and a disease-progression chart" loading="lazy" decoding="async"></a>
+        <div class="cbody">
+          <h3>FA Trial Planner</h3>
+          <p class="cmeta">Clinical trial design <span class="tag t-beta">Beta</span></p>
+          <p>Trial-design simulator for Friedreich&#x27;s ataxia. Estimates power and sample size for mFARS trials from published natural-history data, and tests how external controls could bias results.</p>
+          <p class="ev"><strong>Evidence.</strong> Built on a published natural-history cohort, with Monte Carlo intervals on every power estimate. For exploring assumptions, not regulatory or clinical decisions.</p>
+          <span class="go"><a href="https://fa-trial-planner.pages.dev/">Website</a></span>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://rareaccess.pages.dev/" tabindex="-1" aria-hidden="true"><img src="img/rareaccess.jpg" width="800" height="600" alt="RareAccess home page: where does the cost evidence stop?" loading="lazy" decoding="async"></a>
+        <div class="cbody">
+          <h3>RareAccess</h3>
+          <p class="cmeta">Market access <span class="tag t-live">Live</span></p>
+          <p>Market-access evidence reports for Gaucher, Fabry and Pompe disease: what labels, trials and insurers document about cost, and which amounts are still unknown.</p>
+          <p class="ev"><strong>Evidence.</strong> Built from FDA labels, trial registries and published coverage criteria. Independent clinical and market-access review is pending.</p>
+          <span class="go"><a href="https://rareaccess.pages.dev/">Website</a><a href="https://github.com/DhruvASharma2004/rareaccess">Code</a></span>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://dhruvasharma2004.github.io/genedesk/" tabindex="-1" aria-hidden="true"><img src="img/genedesk.jpg" width="800" height="600" alt="GeneDesk gene search page" loading="lazy" decoding="async"></a>
+        <div class="cbody">
+          <h3>GeneDesk</h3>
+          <p class="cmeta">Research access <span class="tag t-prototype">Prototype</span></p>
+          <p>Look up any human gene or disease and get a plain-language summary, with links to its page on every major database: UCSC, GenBank, GTEx and more.</p>
+          <p class="ev"><strong>Evidence.</strong> Stores nothing: every lookup goes live to NCBI, Ensembl, UniProt and Open Targets.</p>
+          <span class="go"><a href="https://dhruvasharma2004.github.io/genedesk/">Website</a><a href="https://github.com/DhruvASharma2004/genedesk">Code</a></span>
+        </div>
+      </article>
+    </div>
     <h2 class="sub" id="open-source">Research code</h2>
     <p class="lede">Analysis pipelines and audits, for researchers who want to check the work rather than trust it.</p>
     <ul class="list">
@@ -257,6 +325,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
+</main>
 <footer class="band foot">
   <div class="wrap">
     <span>© 2026 Dhruva · <a href="https://github.com/DhruvASharma2004">GitHub</a></span>
