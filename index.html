@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LQTFNWyCzTi/tGzqVwLiuBv2tMSh0h/gDacAmuasWrg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xqdJlhPWePXOHDUdG/Anhz41YJyJ0PCRPjdltj4TO80='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dhruva — Free, open-source tools for life science</title>
 <meta name="description" content="Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.">
@@ -223,6 +223,7 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   for (var q = 0; q < BODIES.length; q++) BODIES[q].w = 0.00009 * Math.pow(30 / BODIES[q].orbit, 1.5);
   var W = 0, H = 0, F = 0, narrow = false, gal = null, field = null;
   var cam = { yaw: 0.5, pitch: 0.5, dist: 240, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 }, goal = { pitch: 0.5, dist: 240, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
+  var cvx = 0, cvy = 0, lmt = 0, spx = 0, spy = 0, svx = 0, svy = 0, near2 = null, LIVE = [];
   var mx = -1, my = -1, mxs = 0, mys = 0, mxt = 0, myt = 0, dust = [], lastDust = null, slow = 1, sunNear = 0, hoverPos = null;
   var hover = null, focus = null, dragging = false, moved = 0, lx = 0, ly = 0, vyaw = 0, idle = 0, screen = [], pts = {}, pinch = 0, first = true, shoot = [], nextShoot = 4000;
   function galaxy() {
@@ -253,6 +254,7 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
     field = document.createElement('canvas'); field.width = cv.width; field.height = cv.height;
     var fc = field.getContext('2d'); fc.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (var k = 0; k < (narrow ? 350 : 900); k++) { var bb = Math.random(); fc.fillStyle = 'rgba(' + (bb > 0.92 ? '200,215,255' : '255,255,255') + ',' + (0.1 + bb * 0.55).toFixed(2) + ')'; var ss = bb > 0.985 ? 1.6 : bb > 0.85 ? 1.05 : 0.6; fc.fillRect(Math.random() * W, Math.random() * H, ss, ss); }
+    LIVE = []; for (var lv = 0; lv < (narrow ? 90 : 260); lv++) LIVE.push({ x: Math.random() * W, y: Math.random() * H, s: Math.random() < 0.15 ? 1.8 : 1.15, a: 0.35 + Math.random() * 0.55, ox: 0, oy: 0, tw: Math.random() * 6.28 });
     layout(); cam.cx = goal.cx; cam.cy = goal.cy;
     if (first && !reduce) { cam.dist = 900; cam.pitch = 1.2; cam.yaw = -1; first = false; }
     return true;
@@ -264,7 +266,7 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   }
   var B = null;
   function setCam() {
-    var pf = focus ? 0.25 : 1, yw = cam.yaw + mxs * 0.22 * pf, pt = Math.min(1.35, Math.max(0.04, cam.pitch + mys * 0.14 * pf));
+    var pf = focus ? 0.25 : 1, yw = cam.yaw + mxs * 0.32 * pf, pt = Math.min(1.35, Math.max(0.04, cam.pitch + mys * 0.2 * pf));
     var cp = Math.cos(pt), sp = Math.sin(pt), cy = Math.cos(yw), sy = Math.sin(yw);
     var ex = cam.tx + cam.dist * cp * sy, ey = cam.ty + cam.dist * sp, ez = cam.tz + cam.dist * cp * cy;
     var fx = cam.tx - ex, fy = cam.ty - ey, fz = cam.tz - ez, fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
@@ -287,12 +289,13 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   }
   function drawBody(b, p, now, sun) {
     var x = p[0], y = p[1], pr = Math.max(b.r * p[2], b === SUN ? 10 : 3), on = hover === b;
+    if (!focus) { var dw = b === SUN ? 0.35 : Math.min(1.6, 0.6 + p[2] * 0.25); x += spx * dw; y += spy * dw; }
     if (mx >= 0 && !focus && b !== SUN) { var adx = mx - x, ady = my - y, ad = Math.hypot(adx, ady), pull = ad < 180 ? (1 - ad / 180) * 0.16 : 0; x += adx * pull; y += ady * pull; }
     if (b === SUN && mx >= 0) { var sd = Math.hypot(mx - x, my - y); sunNear += ((sd < 240 ? 1 - sd / 240 : 0) - sunNear) * 0.08; }
     if (b === SUN) {
       ctx.globalCompositeOperation = 'lighter';
       var pulse = reduce ? 1 : 1 + 0.04 * Math.sin(now / 1400);
-      glow(x, y, pr * (9 + sunNear * 4) * pulse, '255,170,90', 0.18 + sunNear * 0.12); glow(x, y, pr * 4.2, '255,200,130', 0.42 + sunNear * 0.2); glow(x, y, pr * 2, '255,236,200', 0.85);
+      glow(x, y, pr * (9 + sunNear * 4) * pulse, '255,170,90', 0.18 + sunNear * 0.12); glow(x, y, pr * 4.2, '255,200,130', 0.42 + sunNear * 0.2 + Math.min(0.15, Math.hypot(cvx, cvy) * 0.05)); glow(x, y, pr * 2, '255,236,200', 0.85);
       rays(x, y, pr * (4.5 + sunNear * 3), 0.28 + sunNear * 0.3, now);
       ctx.globalCompositeOperation = 'source-over';
       var g = ctx.createRadialGradient(x - pr * 0.2, y - pr * 0.2, 0, x, y, pr); g.addColorStop(0, '#FFFDF6'); g.addColorStop(0.6, '#FFE7B8'); g.addColorStop(1, '#FFB766'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.fill();
@@ -321,7 +324,10 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   function frame(now) {
     if (!gal && !build()) { requestAnimationFrame(frame); return; }
     var dt = Math.min(now - last, 50); last = now; idle += dt;
-    mxs += (mxt - mxs) * 0.05; mys += (myt - mys) * 0.05;
+    mxs += (mxt - mxs) * 0.07; mys += (myt - mys) * 0.07;
+    cvx *= Math.pow(0.86, dt / 16); cvy *= Math.pow(0.86, dt / 16);
+    if (!reduce) { var f16 = dt / 16; svx += (-spx * 0.045 - svx * 0.16 + cvx * 0.9) * f16; svy += (-spy * 0.045 - svy * 0.16 + cvy * 0.9) * f16; spx += svx * f16; spy += svy * f16;
+      if (!dragging && !focus) vyaw += -cvx * 0.0000035 * f16; }
     if (!dragging && Math.abs(vyaw) > 0.00001) { cam.yaw += vyaw * dt; vyaw *= Math.pow(0.94, dt / 16); }
     else if (!reduce && !dragging && !focus && idle > 1500) cam.yaw += dt * 0.00003;
     var k = reduce ? 1 : 0.055;
@@ -332,6 +338,11 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#020308'; ctx.fillRect(0, 0, W, H);
     var par = ((cam.yaw % 6.283) + 6.283) % 6.283;
     ctx.drawImage(field, -mxs * 16, -mys * 10, W, H);
+    for (var li2 = 0; li2 < LIVE.length; li2++) { var L2 = LIVE[li2], bx = L2.x - mxs * 34, by = L2.y - mys * 22, tx2 = 0, ty2 = 0;
+      if (mx >= 0) { var rdx = bx - mx, rdy = by - my, rd = Math.hypot(rdx, rdy); if (rd < 150 && rd > 0.1) { var fo = Math.pow(1 - rd / 150, 2) * 22; tx2 = rdx / rd * fo - cvx * 6 * (1 - rd / 150); ty2 = rdy / rd * fo - cvy * 6 * (1 - rd / 150); } }
+      L2.ox += (tx2 - L2.ox) * 0.08; L2.oy += (ty2 - L2.oy) * 0.08;
+      var lit = mx >= 0 ? Math.max(0, 1 - Math.hypot(bx + L2.ox - mx, by + L2.oy - my) / 200) : 0, ta = Math.min(1, L2.a * (reduce ? 1 : 0.75 + 0.25 * Math.sin(now / 700 + L2.tw)) + lit * 0.5);
+      ctx.fillStyle = 'rgba(' + (lit > 0.3 ? '255,240,215' : '230,236,255') + ',' + ta.toFixed(3) + ')'; ctx.fillRect(bx + L2.ox, by + L2.oy, L2.s + lit, L2.s + lit); }
     ctx.globalAlpha = focus ? 0.22 : 0.42; ctx.globalCompositeOperation = 'lighter';
     var gs = narrow ? 0.9 : 0.62, gw2 = W * 1.5 * gs, gh2 = H * 1.5 * gs, gx = (narrow ? W * 0.55 : W * 0.86) - gw2 / 2 - Math.sin(cam.yaw) * W * 0.04 - mxs * 40, gy = (narrow ? H * 0.12 : H * 0.18) - gh2 / 2 + (cam.pitch - 0.5) * H * 0.12;
     ctx.drawImage(gal, gx, gy, gw2, gh2);
@@ -368,7 +379,8 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   cv.addEventListener('pointerdown', function (e) { pts[e.pointerId] = [e.clientX, e.clientY]; if (Object.keys(pts).length === 2) { var v = Object.values(pts); pinch = Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); } dragging = true; moved = 0; vyaw = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function (e) {
     var r = cv.getBoundingClientRect(); if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
-    mx = e.clientX - r.left; my = e.clientY - r.top; mxt = mx / r.width - 0.5; myt = my / r.height - 0.5;
+    var nmx = e.clientX - r.left, nmy = e.clientY - r.top, tnow = performance.now(); if (mx >= 0 && lmt) { var ddt = Math.max(8, tnow - lmt); cvx = cvx * 0.5 + Math.max(-3, Math.min(3, (nmx - mx) / ddt)) * 0.5; cvy = cvy * 0.5 + Math.max(-3, Math.min(3, (nmy - my) / ddt)) * 0.5; } lmt = tnow;
+    mx = nmx; my = nmy; mxt = mx / r.width - 0.5; myt = my / r.height - 0.5;
     if (!reduce && e.pointerType === 'mouse') { if (lastDust) { var md = Math.hypot(mx - lastDust[0], my - lastDust[1]), cnt = Math.min(4, Math.floor(md / 9)); for (var dq = 0; dq < cnt; dq++) { var tt = Math.random(); dust.push({ x: lastDust[0] + (mx - lastDust[0]) * tt, y: lastDust[1] + (my - lastDust[1]) * tt, vx: (Math.random() - 0.5) * 0.03, vy: (Math.random() - 0.5) * 0.03 + 0.01, t: 0, life: 700 + Math.random() * 700, s: Math.random() < 0.2 ? 1.6 : 1, c: Math.random() < 0.7 ? '255,231,184' : '200,215,255' }); } if (dust.length > 160) dust.splice(0, dust.length - 160); } lastDust = [mx, my]; }
     if (Object.keys(pts).length === 2 && pinch) { var v2 = Object.values(pts), d2 = Math.hypot(v2[0][0] - v2[1][0], v2[0][1] - v2[1][1]); if (!focus) goal.dist = Math.min(460, Math.max(120, goal.dist * pinch / d2)); pinch = d2; moved = 99; return; }
     if (dragging) { var dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; vyaw = -dx * 0.005 / 16; cam.yaw -= dx * 0.005; cam.pitch = Math.min(1.3, Math.max(0.06, cam.pitch + dy * 0.004)); goal.pitch = cam.pitch; idle = 0; }
