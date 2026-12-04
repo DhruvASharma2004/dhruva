@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1KRZ5+06RnNS9Ye1FSii7BJvbO3NvGSshdcBOmlnXwI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-inl5bQNJM4/xElxX9hNfFcqvTU+U3MTah30fnYi3iaQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dhruva — Free, open-source tools for life science</title>
 <meta name="description" content="Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.">
@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Dhruva", "url": "https://dhruvasharma2004.github.io/dhruva/", "email": "dhruva.bioin@gmail.com", "founder": {"@type": "Person", "name": "Dhruv Akhilesh Sharma"}, "description": "Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.", "sameAs": ["https://github.com/DhruvASharma2004"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
 *{box-sizing:border-box}
 html{background:#020308}
@@ -82,6 +82,53 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
 @media(max-width:1023px){.scrim{background:linear-gradient(0deg,#020308 20%,rgba(2,3,8,.7) 55%,rgba(2,3,8,.1) 85%)}.lead{margin-top:52vh}}
 @media(max-width:760px){.wrap{padding:0 22px}.scrim{background:linear-gradient(0deg,#020308 20%,rgba(2,3,8,.7) 55%,rgba(2,3,8,.1) 85%)}.pick{grid-template-columns:minmax(0,1fr)}.panel{padding:0 22px 48px}.pbar{margin:0 -22px 22px;padding:16px 22px}.panel h2{font-size:32px}nav{gap:18px}.lead{margin-top:52vh}}
 @media(prefers-reduced-motion:reduce){.panel,.panel:target,.pick a,.shade{transition:none}}
+
+/* luxe */
+body{font-weight:300;letter-spacing:.005em}
+.logo{font-size:13px;font-weight:500;letter-spacing:.42em}
+nav{gap:40px}nav a{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(44px,min(5.7vw,9.4vh),88px);line-height:.93;letter-spacing:-.025em}
+h1 em{font-style:italic;color:#E9DFC9}
+.sub{font-size:16px;line-height:1.65;max-width:31em;margin-top:24px}
+.lead{max-width:600px}
+.lead>*{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}.lead>.sub{animation-delay:.25s}.lead>.pick{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pick{grid-template-columns:minmax(0,1fr);max-width:440px;margin-top:32px;border-top:1px solid rgba(233,223,201,.16)}
+.pick li{border-bottom:1px solid rgba(233,223,201,.1)}
+.pick a{flex-direction:row;align-items:baseline;gap:18px;padding:9px 0}
+.pick a:hover,.pick a:focus-visible{padding-left:0}
+.no{font-size:11px;letter-spacing:.16em;color:#8C8577;width:22px}
+.pn{font-family:'Instrument Serif',Georgia,serif;font-size:20px;font-weight:400;letter-spacing:0;transition:color .3s}
+.pc{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8E94AA}
+.pick a:hover .pn{color:#E9DFC9}
+.foot{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+.foot .hint{margin:0;font-size:10.5px}
+.lead{padding:12px 0 24px}.foot{padding:12px 0 18px}
+@media(max-height:820px){.pick a{padding:7px 0}.sub{margin-top:18px}.pick{margin-top:24px}}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 62% 50%,transparent 45%,rgba(0,0,0,.55) 100%)}
+.grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.tip{width:270px;padding:16px 18px;border-radius:2px;background:rgba(12,13,20,.62);border:1px solid rgba(233,223,201,.16);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.tn{font-family:'Instrument Serif',Georgia,serif;font-size:24px!important;font-weight:400!important;line-height:1.1}
+.tl{font-size:13px!important}.tm{font-size:10.5px!important;letter-spacing:.2em;text-transform:uppercase;color:#E9DFC9!important;margin-top:12px!important}
+.panel{background:rgba(8,9,15,.7);-webkit-backdrop-filter:blur(28px) saturate(1.25);backdrop-filter:blur(28px) saturate(1.25);border-left:1px solid rgba(233,223,201,.12);padding:0 48px 64px}
+.pbar{background:transparent;border-bottom:1px solid rgba(233,223,201,.1);margin:0 -48px 36px;padding:22px 48px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+.panel img{border-radius:2px;border-color:rgba(233,223,201,.12)}
+.panel h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:56px;letter-spacing:-.02em;line-height:1}
+.panel .pc{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8E94AA;margin:0}
+.panel h3{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#E9DFC9;margin-top:48px}
+.pd{font-size:16px;line-height:1.75}
+.metric{border-color:rgba(233,223,201,.12)}
+.mv{font-family:'Instrument Serif',Georgia,serif;font-weight:400!important;font-size:72px!important;letter-spacing:-.02em!important;color:#E9DFC9!important}
+.b1,.b3{border-radius:0;padding:14px 22px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.b3{border-color:rgba(233,223,201,.28)}
+summary{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:22px}
+.cur{position:fixed;top:0;left:0;z-index:40;width:28px;height:28px;margin:-14px 0 0 -14px;border:1px solid rgba(233,223,201,.7);border-radius:50%;pointer-events:none;opacity:0;transition:width .3s,height .3s,margin .3s,opacity .3s,background .3s}
+.cur.on{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(233,223,201,.08)}
+.cur.vis{opacity:1}
+@media(max-width:1023px){.pc{display:none}.pick{max-width:none}}
+@media(max-width:760px){.pbar{margin:0 -22px 26px;padding:18px 22px}.panel{padding:0 22px 48px}.panel h2{font-size:42px}.foot .hint{display:none}}
+@media(prefers-reduced-motion:reduce){.lead>*{animation:none}}
+
 </style>
 </head>
 <body>
@@ -89,28 +136,30 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
 <header class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="scrim" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
   <div id="tip" class="tip" aria-hidden="true"><p class="tn"></p><p class="tl"></p><p class="tm"></p></div>
   <div class="wrap">
     <div class="bar">
-      <a class="logo" href="#top">Dhruva</a>
+      <a class="logo" href="#top">DHRUVA</a>
       <nav aria-label="Main"><a href="#about">About</a><a href="#faq">Questions</a><a class="c" href="#contact">Contact</a></nav>
     </div>
     <div class="lead">
-      <h1>Building tools for life science and giving them away.</h1>
-      <p class="sub">Free, open-source software for lab automation, drug development and genomics. Every project is a world in this galaxy. Click one to see what it does and how it was tested.</p>
+      <h1>Building tools for life science and <em>giving them away.</em></h1>
+      <p class="sub">Free, open-source software for lab automation, drug development and genomics. Each world in this galaxy is one tool. Choose one to see what it does and how it was tested.</p>
       <ul class="pick" id="tools">
-        <li><a href="#protocollint" data-body="protocollint"><span class="pn">ProtocolLint</span><span class="pc">Lab automation</span></a></li>
-<li><a href="#tppgen" data-body="tppgen"><span class="pn">tppgen</span><span class="pc">Pharma intelligence</span></a></li>
-<li><a href="#pv-slm" data-body="pv-slm"><span class="pn">PV-SLM</span><span class="pc">Drug safety</span></a></li>
-<li><a href="#fa-trial-planner" data-body="fa-trial-planner"><span class="pn">FA Trial Planner</span><span class="pc">Clinical trial design</span></a></li>
-<li><a href="#rareaccess" data-body="rareaccess"><span class="pn">RareAccess</span><span class="pc">Market access</span></a></li>
-<li><a href="#genedesk" data-body="genedesk"><span class="pn">GeneDesk</span><span class="pc">Research access</span></a></li>
+        <li><a href="#protocollint" data-body="protocollint"><span class="no">01</span><span class="pn">ProtocolLint</span><span class="pc">Lab automation</span></a></li>
+<li><a href="#tppgen" data-body="tppgen"><span class="no">02</span><span class="pn">tppgen</span><span class="pc">Pharma intelligence</span></a></li>
+<li><a href="#pv-slm" data-body="pv-slm"><span class="no">03</span><span class="pn">PV-SLM</span><span class="pc">Drug safety</span></a></li>
+<li><a href="#fa-trial-planner" data-body="fa-trial-planner"><span class="no">04</span><span class="pn">FA Trial Planner</span><span class="pc">Clinical trial design</span></a></li>
+<li><a href="#rareaccess" data-body="rareaccess"><span class="no">05</span><span class="pn">RareAccess</span><span class="pc">Market access</span></a></li>
+<li><a href="#genedesk" data-body="genedesk"><span class="no">06</span><span class="pn">GeneDesk</span><span class="pc">Research access</span></a></li>
       </ul>
-      <p class="hint">Drag to turn the galaxy, scroll to zoom, double-click to reset. Hover a world for a preview, click to open it, or press 1–6. Click the North Star for the story.</p>
     </div>
-    <div class="foot"><span>© 2026 Dhruva · <a href="https://github.com/DhruvASharma2004">GitHub</a></span></div>
+    <div class="foot"><span>© 2026 Dhruva · <a href="https://github.com/DhruvASharma2004">GitHub</a></span><span class="hint">Drag to explore · Scroll to zoom · Press 1–6 to travel</span></div>
   </div>
 </header>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" class="cur" aria-hidden="true"></div>
 <main>
 <a class="shade" href="#top" tabindex="-1" aria-hidden="true"></a>
 <section class="panel" id="protocollint" aria-labelledby="protocollint-h">
@@ -214,6 +263,7 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
   var W = 0, H = 0, P = null, buckets = [], field = null, F = 0, narrow = false;
   var cam = { yaw: 0.6, pitch: 0.62, dist: 235, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
   var goal = { yaw: null, pitch: 0.62, dist: 235, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
+  var cur = (window.matchMedia && window.matchMedia('(pointer: fine)').matches) ? document.getElementById('cur') : null;
   var HZ = null, hover = null, focus = null, vyaw = 0, shoot = [], nextShoot = 4000, pts = {}, pinch = 0, tip = document.getElementById('tip'), first = true, dragging = false, moved = 0, lx = 0, ly = 0, idle = 0, screen = [];
   function build() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -308,8 +358,8 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
     }
     if (on) { ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, pr * (b.kind === 'ringed' ? 2.4 : 1.7) + 6, 0, 6.283); ctx.stroke(); }
     var ly2 = y + pr * (b.kind === 'ringed' ? 1.6 : b.kind === 'polaris' ? 2.6 : 1.4) + 16;
-    ctx.textAlign = 'center'; ctx.font = '500 13px Geist, Inter, sans-serif'; ctx.fillStyle = on ? '#FFFFFF' : 'rgba(255,255,255,.85)'; ctx.fillText(b.name, x, ly2);
-    if (!narrow || on) { ctx.font = '12px Geist, Inter, sans-serif'; ctx.fillStyle = on ? 'rgba(220,226,245,.95)' : 'rgba(163,169,191,.8)'; ctx.fillText(b.sub, x, ly2 + 16); }
+    ctx.textAlign = 'center'; ctx.font = (on ? 'italic ' : '') + '17px "Instrument Serif", Georgia, serif'; ctx.fillStyle = on ? '#E9DFC9' : 'rgba(255,255,255,.88)'; ctx.fillText(b.name, x, ly2);
+    if (!narrow || on) { ctx.font = '500 9.5px Geist, Inter, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '2px'; ctx.fillStyle = on ? 'rgba(220,226,245,.95)' : 'rgba(163,169,191,.8)'; ctx.fillText(b.sub.toUpperCase(), x, ly2 + 16); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; }
     screen.push({ b: b, x: x, y: y, r: Math.max(pr * (b.kind === 'ringed' ? 2.1 : 1.3), 16) });
   }
   var last = performance.now();
@@ -371,12 +421,12 @@ body:has(.panel:target) .lead{opacity:0;visibility:hidden}
     if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
     if (Object.keys(pts).length === 2 && pinch) { var v2 = Object.values(pts), d2 = Math.hypot(v2[0][0] - v2[1][0], v2[0][1] - v2[1][1]); if (!focus) goal.dist = Math.min(420, Math.max(110, goal.dist * pinch / d2)); pinch = d2; moved = 99; return; }
     if (dragging) { var dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; vyaw = -dx * 0.005 / 16; cam.yaw -= dx * 0.005; cam.pitch = Math.min(1.25, Math.max(0.08, cam.pitch + dy * 0.004)); goal.pitch = cam.pitch; goal.yaw = cam.yaw; idle = 0; }
-    hover = hit(e.clientX - r.left, e.clientY - r.top); cv.style.cursor = hover ? 'pointer' : (dragging ? 'grabbing' : 'grab');
+    hover = hit(e.clientX - r.left, e.clientY - r.top); if (cur) { cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; cur.classList.add('vis'); cur.classList.toggle('on', !!hover); cv.style.cursor = 'none'; } else cv.style.cursor = hover ? 'pointer' : (dragging ? 'grabbing' : 'grab');
   });
   function up(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = 0; if (!dragging) return; dragging = false; if (moved < 6) { vyaw = 0; var r = cv.getBoundingClientRect(), b = hit(e.clientX - r.left, e.clientY - r.top); if (b) location.hash = b.id; else if (!reduce) shoot.push({ x: e.clientX - r.left, y: e.clientY - r.top, vx: -0.7, vy: 0.3, t: 0 }); } }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('dblclick', function () { vyaw = 0; goal.dist = narrow ? 340 : 250; goal.pitch = 0.62; goal.yaw = null; });
-  cv.addEventListener('pointerleave', function () { hover = null; });
+  cv.addEventListener('pointerleave', function () { hover = null; if (cur) cur.classList.remove('vis'); });
   cv.addEventListener('wheel', function (e) { if (focus) return; e.preventDefault(); goal.dist = Math.min(420, Math.max(110, goal.dist + e.deltaY * 0.2)); idle = 0; }, { passive: false });
   window.addEventListener('keydown', function (e) {
     var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
