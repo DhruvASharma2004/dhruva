@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zcsqFBPp/5c0xBaFUw3EFT7+vNCrGVrjmFe3pM4zDbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LQTFNWyCzTi/tGzqVwLiuBv2tMSh0h/gDacAmuasWrg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dhruva — Free, open-source tools for life science</title>
 <meta name="description" content="Free, open-source software for life science: lab automation, pharma intelligence, drug safety, trial design and genomics tools, each with a published benchmark.">
@@ -223,6 +223,7 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   for (var q = 0; q < BODIES.length; q++) BODIES[q].w = 0.00009 * Math.pow(30 / BODIES[q].orbit, 1.5);
   var W = 0, H = 0, F = 0, narrow = false, gal = null, field = null;
   var cam = { yaw: 0.5, pitch: 0.5, dist: 240, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 }, goal = { pitch: 0.5, dist: 240, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0 };
+  var mx = -1, my = -1, mxs = 0, mys = 0, mxt = 0, myt = 0, dust = [], lastDust = null, slow = 1, sunNear = 0, hoverPos = null;
   var hover = null, focus = null, dragging = false, moved = 0, lx = 0, ly = 0, vyaw = 0, idle = 0, screen = [], pts = {}, pinch = 0, first = true, shoot = [], nextShoot = 4000;
   function galaxy() {
     var gw = Math.round(W * 1.5), gh = Math.round(H * 1.5), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -263,7 +264,8 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   }
   var B = null;
   function setCam() {
-    var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    var pf = focus ? 0.25 : 1, yw = cam.yaw + mxs * 0.22 * pf, pt = Math.min(1.35, Math.max(0.04, cam.pitch + mys * 0.14 * pf));
+    var cp = Math.cos(pt), sp = Math.sin(pt), cy = Math.cos(yw), sy = Math.sin(yw);
     var ex = cam.tx + cam.dist * cp * sy, ey = cam.ty + cam.dist * sp, ez = cam.tz + cam.dist * cp * cy;
     var fx = cam.tx - ex, fy = cam.ty - ey, fz = cam.tz - ez, fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
     var rx = -fz, rz = fx, rl = Math.hypot(rx, rz); rx /= rl; rz /= rl;
@@ -285,11 +287,13 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   }
   function drawBody(b, p, now, sun) {
     var x = p[0], y = p[1], pr = Math.max(b.r * p[2], b === SUN ? 10 : 3), on = hover === b;
+    if (mx >= 0 && !focus && b !== SUN) { var adx = mx - x, ady = my - y, ad = Math.hypot(adx, ady), pull = ad < 180 ? (1 - ad / 180) * 0.16 : 0; x += adx * pull; y += ady * pull; }
+    if (b === SUN && mx >= 0) { var sd = Math.hypot(mx - x, my - y); sunNear += ((sd < 240 ? 1 - sd / 240 : 0) - sunNear) * 0.08; }
     if (b === SUN) {
       ctx.globalCompositeOperation = 'lighter';
       var pulse = reduce ? 1 : 1 + 0.04 * Math.sin(now / 1400);
-      glow(x, y, pr * 9 * pulse, '255,170,90', 0.18); glow(x, y, pr * 4.2, '255,200,130', 0.42); glow(x, y, pr * 2, '255,236,200', 0.85);
-      rays(x, y, pr * 4.5, 0.28, now);
+      glow(x, y, pr * (9 + sunNear * 4) * pulse, '255,170,90', 0.18 + sunNear * 0.12); glow(x, y, pr * 4.2, '255,200,130', 0.42 + sunNear * 0.2); glow(x, y, pr * 2, '255,236,200', 0.85);
+      rays(x, y, pr * (4.5 + sunNear * 3), 0.28 + sunNear * 0.3, now);
       ctx.globalCompositeOperation = 'source-over';
       var g = ctx.createRadialGradient(x - pr * 0.2, y - pr * 0.2, 0, x, y, pr); g.addColorStop(0, '#FFFDF6'); g.addColorStop(0.6, '#FFE7B8'); g.addColorStop(1, '#FFB766'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.fill();
       sunLabel = [x, y - pr * 3.4 - 6, on]; screen.push({ b: b, x: x, y: y, r: pr * 1.8 }); return;
@@ -317,6 +321,7 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   function frame(now) {
     if (!gal && !build()) { requestAnimationFrame(frame); return; }
     var dt = Math.min(now - last, 50); last = now; idle += dt;
+    mxs += (mxt - mxs) * 0.05; mys += (myt - mys) * 0.05;
     if (!dragging && Math.abs(vyaw) > 0.00001) { cam.yaw += vyaw * dt; vyaw *= Math.pow(0.94, dt / 16); }
     else if (!reduce && !dragging && !focus && idle > 1500) cam.yaw += dt * 0.00003;
     var k = reduce ? 1 : 0.055;
@@ -326,9 +331,9 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
     setCam();
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#020308'; ctx.fillRect(0, 0, W, H);
     var par = ((cam.yaw % 6.283) + 6.283) % 6.283;
-    ctx.drawImage(field, 0, 0, W, H);
+    ctx.drawImage(field, -mxs * 16, -mys * 10, W, H);
     ctx.globalAlpha = focus ? 0.22 : 0.42; ctx.globalCompositeOperation = 'lighter';
-    var gs = narrow ? 0.9 : 0.62, gw2 = W * 1.5 * gs, gh2 = H * 1.5 * gs, gx = (narrow ? W * 0.55 : W * 0.86) - gw2 / 2 - Math.sin(cam.yaw) * W * 0.04, gy = (narrow ? H * 0.12 : H * 0.18) - gh2 / 2 + (cam.pitch - 0.5) * H * 0.12;
+    var gs = narrow ? 0.9 : 0.62, gw2 = W * 1.5 * gs, gh2 = H * 1.5 * gs, gx = (narrow ? W * 0.55 : W * 0.86) - gw2 / 2 - Math.sin(cam.yaw) * W * 0.04 - mxs * 40, gy = (narrow ? H * 0.12 : H * 0.18) - gh2 / 2 + (cam.pitch - 0.5) * H * 0.12;
     ctx.drawImage(gal, gx, gy, gw2, gh2);
     ctx.globalAlpha = 1;
     for (var o = 0; o < BODIES.length; o++) { var ob = BODIES[o], hot = hover === ob || focus === ob; ctx.strokeStyle = hot ? 'rgba(255,236,200,.38)' : 'rgba(255,236,200,.09)'; ctx.lineWidth = hot ? 1.2 : 1; ctx.beginPath(); var st = false;
@@ -337,8 +342,14 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
     ctx.globalCompositeOperation = 'source-over';
     if (!reduce) { nextShoot -= dt; if (nextShoot < 0) { nextShoot = 6000 + Math.random() * 8000; shoot.push({ x: W * (0.3 + Math.random() * 0.7), y: Math.random() * H * 0.4, vx: -0.6 - Math.random() * 0.5, vy: 0.25 + Math.random() * 0.2, t: 0 }); } }
     for (var si = shoot.length - 1; si >= 0; si--) { var sh = shoot[si]; sh.t += dt; if (sh.t > 1100) { shoot.splice(si, 1); continue; } var hx = sh.x + sh.vx * sh.t, hy = sh.y + sh.vy * sh.t, al = Math.sin(sh.t / 1100 * Math.PI), tg = ctx.createLinearGradient(hx, hy, hx - sh.vx * 140, hy - sh.vy * 140); tg.addColorStop(0, 'rgba(255,255,255,' + al + ')'); tg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = tg; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - sh.vx * 140, hy - sh.vy * 140); ctx.stroke(); }
+    if (mx >= 0 && !focus) { ctx.globalCompositeOperation = 'lighter'; var cl = ctx.createRadialGradient(mx, my, 0, mx, my, 220); cl.addColorStop(0, 'rgba(255,231,184,.07)'); cl.addColorStop(1, 'rgba(255,231,184,0)'); ctx.fillStyle = cl; ctx.fillRect(mx - 220, my - 220, 440, 440); }
+    ctx.globalCompositeOperation = 'lighter';
+    for (var di = dust.length - 1; di >= 0; di--) { var du = dust[di]; du.t += dt; if (du.t > du.life) { dust.splice(di, 1); continue; } du.x += du.vx * dt; du.y += du.vy * dt; var da = 1 - du.t / du.life; ctx.fillStyle = 'rgba(' + du.c + ',' + (da * 0.9).toFixed(3) + ')'; ctx.fillRect(du.x, du.y, du.s, du.s); }
+    ctx.globalCompositeOperation = 'source-over';
     screen = []; var list = [], sun = proj(0, 0, 0);
-    for (var n = 0; n < BODIES.length; n++) { var bd = BODIES[n]; if (!reduce) bd.ang += bd.w * dt; var bp = bodyPos(bd), pp = proj(bp[0], bp[1], bp[2]); if (pp) list.push([bd, pp]); }
+    var near = 0; if (mx >= 0) for (var ns = 0; ns < screen.length; ns++) { var dd = Math.hypot(screen[ns].x - mx, screen[ns].y - my); near = Math.max(near, 1 - Math.min(1, dd / 170)); }
+    slow += ((1 - 0.85 * near) - slow) * 0.08;
+    for (var n = 0; n < BODIES.length; n++) { var bd = BODIES[n]; if (!reduce) bd.ang += bd.w * dt * (hover === bd ? 0.05 : slow); var bp = bodyPos(bd), pp = proj(bp[0], bp[1], bp[2]); if (pp) list.push([bd, pp]); }
     if (sun) list.push([SUN, sun]);
     list.sort(function (a, b) { return b[1][3] - a[1][3]; });
     sunLabel = null; for (var m = 0; m < list.length; m++) drawBody(list[m][0], list[m][1], now, sun);
@@ -350,20 +361,24 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
     if (focus && !document.getElementById(focus.id).matches(':target')) setFocus(null);
     requestAnimationFrame(frame);
   }
+  function hoverAt() { for (var i = 0; i < screen.length; i++) if (screen[i].b === hover) return screen[i]; return null; }
   function hit(x, y) { var best = null, bd = 1e9; for (var i = 0; i < screen.length; i++) { var s = screen[i], d = Math.hypot(s.x - x, s.y - y); if (d < s.r && d < bd) { best = s.b; bd = d; } } return best; }
   function setFocus(b) { focus = b; layout(); }
   function fromHash() { var h = location.hash.slice(1), b = null; for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === h) b = BODIES[i]; if (h === 'about') b = SUN; setFocus(b); }
   cv.addEventListener('pointerdown', function (e) { pts[e.pointerId] = [e.clientX, e.clientY]; if (Object.keys(pts).length === 2) { var v = Object.values(pts); pinch = Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); } dragging = true; moved = 0; vyaw = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function (e) {
     var r = cv.getBoundingClientRect(); if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
+    mx = e.clientX - r.left; my = e.clientY - r.top; mxt = mx / r.width - 0.5; myt = my / r.height - 0.5;
+    if (!reduce && e.pointerType === 'mouse') { if (lastDust) { var md = Math.hypot(mx - lastDust[0], my - lastDust[1]), cnt = Math.min(4, Math.floor(md / 9)); for (var dq = 0; dq < cnt; dq++) { var tt = Math.random(); dust.push({ x: lastDust[0] + (mx - lastDust[0]) * tt, y: lastDust[1] + (my - lastDust[1]) * tt, vx: (Math.random() - 0.5) * 0.03, vy: (Math.random() - 0.5) * 0.03 + 0.01, t: 0, life: 700 + Math.random() * 700, s: Math.random() < 0.2 ? 1.6 : 1, c: Math.random() < 0.7 ? '255,231,184' : '200,215,255' }); } if (dust.length > 160) dust.splice(0, dust.length - 160); } lastDust = [mx, my]; }
     if (Object.keys(pts).length === 2 && pinch) { var v2 = Object.values(pts), d2 = Math.hypot(v2[0][0] - v2[1][0], v2[0][1] - v2[1][1]); if (!focus) goal.dist = Math.min(460, Math.max(120, goal.dist * pinch / d2)); pinch = d2; moved = 99; return; }
     if (dragging) { var dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; vyaw = -dx * 0.005 / 16; cam.yaw -= dx * 0.005; cam.pitch = Math.min(1.3, Math.max(0.06, cam.pitch + dy * 0.004)); goal.pitch = cam.pitch; idle = 0; }
     hover = hit(e.clientX - r.left, e.clientY - r.top);
-    if (cur) { cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; cur.classList.add('vis'); cur.classList.toggle('on', !!hover); cv.style.cursor = 'none'; } else cv.style.cursor = hover ? 'pointer' : 'grab';
+    var hs3 = hover ? hoverAt() : null, cxp = e.clientX, cyp = e.clientY; if (hs3) { cxp += (hs3.x + r.left - cxp) * 0.45; cyp += (hs3.y + r.top - cyp) * 0.45; }
+    if (cur) { cur.style.transform = 'translate(' + cxp + 'px,' + cyp + 'px)'; cur.classList.add('vis'); cur.classList.toggle('on', !!hover); cv.style.cursor = 'none'; } else cv.style.cursor = hover ? 'pointer' : 'grab';
   });
   function up(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = 0; if (!dragging) return; dragging = false; if (moved < 6) { vyaw = 0; var r = cv.getBoundingClientRect(), b = hit(e.clientX - r.left, e.clientY - r.top); if (b) location.hash = b.id; else if (!reduce) shoot.push({ x: e.clientX - r.left, y: e.clientY - r.top, vx: -0.7, vy: 0.3, t: 0 }); } }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  cv.addEventListener('pointerleave', function () { hover = null; if (cur) cur.classList.remove('vis'); });
+  cv.addEventListener('pointerleave', function () { hover = null; mx = my = -1; mxt = myt = 0; lastDust = null; if (cur) cur.classList.remove('vis'); });
   cv.addEventListener('dblclick', function () { vyaw = 0; goal.dist = narrow ? 330 : 250; goal.pitch = 0.5; });
   cv.addEventListener('wheel', function (e) { if (focus) return; e.preventDefault(); goal.dist = Math.min(460, Math.max(120, goal.dist + e.deltaY * 0.2)); idle = 0; }, { passive: false });
   window.addEventListener('keydown', function (e) {
