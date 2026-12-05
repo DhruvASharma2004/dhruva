@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BQdstNtBM9zLYjCUq0r5u4Bw9iItid5xPjNmvVnUFII=' 'sha256-HGnpLbl0sEqBQA8ceJJ+3hCyC8BlVkSwAUK/6VkOwLY='; style-src 'sha256-Lzo3wFBH7T9G6Jtjxjq8fXwQssiY9VR6bswtzVh1O5g=' 'sha256-s1musWlqen5iAaTChEvy4GRcnnigKq6JrZcYzxsd/9o=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FA Trial Planner v0.3.0 — trial design simulator</title>
+<meta name="description" content="Monte Carlo trial-design simulator for Friedreich ataxia mFARS trials, built on published natural-history data. Free, runs in the browser.">
+<meta name="theme-color" content="#020308">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020308'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23BFE6FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+*{box-sizing:border-box}html{background:#020308;scroll-behavior:smooth}
+body{margin:0;background:#020308;color:#E9ECF5;font:300 16px/1.7 Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;--a:#BFE6FF;--b:#1E4E86}
+a{color:#fff}a:hover{color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:3px}
+.grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.top nav a,.top .home{display:inline-flex;align-items:center;min-height:44px}
+.top{position:absolute;top:0;left:0;right:0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:26px;padding-bottom:26px}
+.home{font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#C9CEDF;text-decoration:none}
+.home span{color:#FFE7B8}
+.top nav{display:flex;flex-wrap:wrap;gap:34px}.top nav a{font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#C9CEDF;text-decoration:none}.top nav a:hover{color:var(--a)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#planet{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;width:100%;pointer-events:none}.hero .wrap *{pointer-events:auto}
+.hero .copy{max-width:600px;padding:120px 0 80px}
+.kick{margin:0 0 22px;font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--a)}
+h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(52px,7.2vw,112px);line-height:.92;letter-spacing:-.025em;color:#fff}
+h1 em,h2 em{font-style:italic;color:var(--a)}
+.lede{margin:28px 0 0;max-width:33em;font-size:17px;color:#C7CCDB}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.b1,.b3{display:inline-block;padding:14px 22px;text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.b1{background:#fff;color:#020308}.b1:hover{background:var(--a);color:#020308}
+.b3{border:1px solid rgba(255,255,255,.3);color:#fff}.b3:hover{border-color:#fff;color:#fff}
+section.band{position:relative;padding:140px 0}
+.wash{background:radial-gradient(70% 55% at 85% 35%,color-mix(in srgb,var(--b) 45%,transparent),transparent 72%),radial-gradient(60% 50% at 0% 100%,color-mix(in srgb,var(--a) 10%,transparent),transparent 70%)}
+h2{margin:0 0 20px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:.98;letter-spacing:-.02em;color:#fff}
+.label{margin:0 0 18px;font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--a)}
+.glass{background:rgba(12,13,20,.55);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);margin-top:48px}
+.stats div{background:#04050C;padding:30px 26px}
+.num{margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:72px;line-height:1;color:var(--a)}
+.cap{margin:10px 0 0;font-size:14px;color:#AEB4C8}
+footer.site{border-top:1px solid rgba(255,255,255,.08);padding:28px 0 40px;font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#8E94AA}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}footer.site a{color:#C9CEDF}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+@media(max-width:900px){.wrap{padding:0 22px}.hero{align-items:flex-end}.hero .copy{padding:52vh 0 56px}.top nav{gap:18px}.top nav a{letter-spacing:.18em}section.band{padding:96px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero{min-height:86svh}
+#trialtwin-app{scroll-margin-top:10px}
+.appwrap{position:relative;background:radial-gradient(60% 40% at 80% 0%,rgba(30,78,134,.4),transparent 70%)}
+footer.site{margin-top:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="https://dhruvasharma2004.github.io/dhruva/">← <span>Dhruva</span> system</a><nav aria-label="Main"><a href="#trialtwin-app">Simulator</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5018581/">Source paper</a></nav></div></header>
+<section class="hero" aria-labelledby="h">
+  <canvas id="planet" data-kind="ice" data-c1="#BFE6FF" data-c2="#1E4E86" aria-hidden="true"></canvas>
+  <div class="wrap"><div class="copy">
+    <p class="kick">Planet 04 · Clinical trial design for Friedreich ataxia</p>
+    <h1 id="h">Size the trial <em>before you run it.</em></h1>
+    <p class="lede">A Monte Carlo simulator for mFARS trials, built on published natural-history data. Test sample size, follow-up, treatment effect and external controls, and see how drift biases the answer. Runs in this tab; nothing is uploaded.</p>
+    <div class="btns"><a class="b1" href="#trialtwin-app">Open the simulator</a><a class="b3" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5018581/">Read the source data</a></div>
+  </div></div>
+</section>
+<div class="appwrap"><main id="trialtwin-app"></main></div>
+<footer class="site"><div class="wrap"><span>FA Trial Planner · a planet of the <a href="https://dhruvasharma2004.github.io/dhruva/">Dhruva</a> system</span><a href="https://dhruvasharma2004.github.io/dhruva/#fa-trial-planner">About</a></div></footer>
+<div class="grain" aria-hidden="true"></div>
+<script>function TrialTwinEngine() {
+  const cohorts = {
+    all: {name:"All ages",mean:[0,1.91,4.24,5.85,8.22,9.62],sd:[0,6.34,7.14,7.27,8.49,8.30]},
+    young: {name:"Under 16 years",mean:[0,3.73,6.62,8.29,11.45,12.5],sd:[0,7.20,8.27,7.52,9.68,8.55]},
+    adult: {name:"16–40 years",mean:[0,1.04,3.83,5.12,7.92,9.06],sd:[0,5.31,6.32,6.96,7.27,7.55]},
+    older: {name:"Over 40 years",mean:[0,.31,1.57,3.33,3.79,5.66],sd:[0,6.03,6.05,6.41,6.98,8.36]}
+  };
+  const defaults = {cohort:"all",external:"matched",years:2,treatment:80,control:80,historical:100,effect:"slowing",slowing:50,points:2.4,weight:35,drift:1,reps:5000,seed:42};
+  const legacyEffect = {effect:"slowing",points:2.4};
+  const limits = {years:[1,5],treatment:[2,5000],control:[2,5000],historical:[2,5000],slowing:[0,100],points:[0,30],weight:[0,100],drift:[0,10],reps:[100,50000],seed:[0,4294967295]};
+  const critical=1.959963984540054;
+  const source="https://pmc.ncbi.nlm.nih.gov/articles/PMC5018581/";
+  function validate(c) {
+    if(typeof c.cohort!=="string"||typeof c.external!=="string"||!Object.hasOwn(cohorts,c.cohort)||!(c.external==="matched"||Object.hasOwn(cohorts,c.external))) throw Error("Choose a listed cohort.");
+    if(!["slowing","points"].includes(c.effect)) throw Error("Choose how the treatment effect is entered.");
+    for(const [key,[min,max]] of Object.entries(limits)) {
+      const v=c[key],integer=!["slowing","points","weight","drift"].includes(key);
+      if(!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v))) throw Error("Invalid "+key+". Enter "+(integer?"an integer":"a number")+" between "+min+" and "+max+".");
+    }
+  }
+  function normals(seed) {
+    let state=seed>>>0,spare=null;
+    function uniform() {
+      state=(state+0x6D2B79F5)>>>0;
+      let x=Math.imul(state^(state>>>15),state|1);
+      x^=x+Math.imul(x^(x>>>7),x|61);
+      return (((x^(x>>>14))>>>0)+0.5)/4294967296;
+    }
+    return () => {
+      if(spare!==null){const value=spare;spare=null;return value;}
+      const radius=Math.sqrt(-2*Math.log(uniform())),angle=2*Math.PI*uniform();
+      spare=radius*Math.sin(angle);
+      return radius*Math.cos(angle);
+    };
+  }
+  function wilson(hits,n) {
+    const p=hits/n,z2=critical**2;
+    const middle=(p+z2/(2*n))/(1+z2/n);
+    const half=critical*Math.sqrt(p*(1-p)/n+z2/(4*n*n))/(1+z2/n);
+    return [Math.max(0,middle-half),Math.min(1,middle+half)];
+  }
+  function benefitOf(c) {
+    return c.effect==="points" ? c.points : cohorts[c.cohort].mean[c.years]*c.slowing/100;
+  }
+  function simulate(c) {
+    validate(c);
+    const h=cohorts[c.cohort],e=cohorts[c.external==="matched"?c.cohort:c.external];
+    const year=c.years,mean=h.mean[year],sd=h.sd[year];
+    const benefit=benefitOf(c);
+    // Points mode spreads the stated difference linearly to the final visit, so the treated arm can improve.
+    const treated=(control,t)=>c.effect==="points" ? control-c.points*t/year : control*(1-c.slowing/100);
+    const trajectory=h.mean.slice(0,year+1).map((control,t)=>({year:t,control,treatment:treated(control,t),sd:h.sd[t]}));
+    const tSE=sd/Math.sqrt(c.treatment),rSE=sd/Math.sqrt(c.control),eSE=e.sd[year]/Math.sqrt(c.historical);
+    const normal=normals(c.seed),w=c.weight/100;
+    const scenarios=[
+      ["Randomized only",0,0],["Slower external course",w,-c.drift],
+      ["External reference",w,0],["Faster external course",w,c.drift]
+    ].map(([name,weight,drift])=>({name,weight,drift,predictedBias:weight*(e.mean[year]-mean+drift*year),
+      se:Math.hypot(tSE,(1-weight)*rSE,weight*eSE),total:0,rejections:0,nullRejections:0,covered:0}));
+    const estimates=[];
+    // Sampling normal arm means is exact under the specified independent Gaussian endpoint model.
+    for(let i=0;i<c.reps;i++){
+      const t=normal()*tSE,r=normal()*rSE,ext=normal()*eSE;
+      for(const [j,s] of scenarios.entries()){
+        const nullEstimate=s.predictedBias+(1-s.weight)*r+s.weight*ext-t;
+        const estimate=benefit+nullEstimate,halfWidth=critical*s.se;
+        s.total+=estimate;
+        s.rejections+=Number(Math.abs(estimate)>halfWidth);
+        s.nullRejections+=Number(Math.abs(nullEstimate)>halfWidth);
+        s.covered+=Number(Math.abs(estimate-benefit)<=halfWidth);
+        if(j===0) estimates.push(estimate);
+      }
+    }
+    const rows=scenarios.map(s=>({name:s.name,externalWeight:s.weight,annualDrift:s.drift,predictedBias:s.predictedBias,se:s.se,
+      mean:s.total/c.reps,bias:s.total/c.reps-benefit,rejection:s.rejections/c.reps,
+      mc95:wilson(s.rejections,c.reps),typeI:s.nullRejections/c.reps,coverage:s.covered/c.reps}));
+    return {version:"0.3.0",source,config:{...c},endpoint:"Change in mFARS from baseline",benefit,trajectory,rows,estimates};
+  }
+function randomizedPower(benefit, sd, perArm) {
+  // Standard normal CDF, Abramowitz–Stegun 26.2.17 (absolute error < 8e-8).
+  function normalCDF(x) {
+    const a=Math.abs(x), t=1/(1+0.2316419*a);
+    const tail=Math.exp(-a*a/2)/Math.sqrt(2*Math.PI)*t*
+      (0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+    return x>=0 ? 1-tail : tail;
+  }
+  const z=benefit/(sd*Math.sqrt(2/perArm));
+  return normalCDF(-critical-z)+normalCDF(z-critical);
+}
+
+function samplePlan(config, target) {
+  validate(config);
+  if(![.8,.9].includes(target)) throw Error("Choose 80% or 90% target power.");
+  const cohort=cohorts[config.cohort], sd=cohort.sd[config.years];
+  const benefit=benefitOf(config);
+  const power=n=>randomizedPower(benefit,sd,n);
+  if(benefit===0) return {perArm:null,reason:"With zero assumed benefit, rejection stays at 5% for every sample size."};
+  let low=2,high=limits.treatment[1];
+  if(power(high)<target) return {perArm:null,reason:"This target requires more than 5,000 evaluable participants per arm."};
+  while(low<high){
+    const mid=Math.floor((low+high)/2);
+    if(power(mid)>=target) high=mid;
+    else low=mid+1;
+  }
+  return {perArm:low,power:power(low),target};
+}
+
+function readDesigns(data) {
+  let configs;
+  if(data?.format==="TrialTwin-comparison" && ["0.2.0","0.2.1","0.3.0"].includes(data.version) && Array.isArray(data.designs)){
+    if(data.designs.length<1 || data.designs.length>6) throw Error("A comparison holds one to six designs.");
+    configs=data.designs.map(d=>d?.config);
+  }else if(["0.1.0","0.2.0","0.2.1","0.3.0"].includes(data?.version)&&data?.config){
+    configs=[data.config];
+  }else throw Error("Select a saved run (v0.1–v0.3) or comparison (v0.2–v0.3).");
+  const legacy=data.version!=="0.3.0";
+
+  return configs.map(c=>{
+    if(!c||typeof c!=="object"||Array.isArray(c)) throw Error("A design is missing its settings.");
+    const config={};
+    for(const key of Object.keys(defaults)){
+      if(legacy && !Object.hasOwn(c,key) && Object.hasOwn(legacyEffect,key)){config[key]=legacyEffect[key];continue;}
+      if(!Object.hasOwn(c,key)) throw Error("A design is missing a required setting.");
+      config[key]=c[key];
+    }
+    validate(config);
+    return config;
+  });
+}
+  return {cohorts,defaults,limits,source,simulate,wilson,validate,randomizedPower,samplePlan,readDesigns};
+}
+
+function statisticalChecks(engine) {
+  const results=[];
+  function check(name,test){try{test();results.push({name,pass:true});}catch(error){results.push({name,pass:false,detail:error.message});}}
+  function assert(ok,why){if(!ok)throw Error(why);}
+  function near(actual,expected,tolerance){assert(Math.abs(actual-expected)<=tolerance,actual+" vs expected "+expected+" ± "+tolerance);}
+  function run(overrides){return engine.simulate({...engine.defaults,seed:521,reps:25000,...overrides});}
+  const base=run({}), rct=base.rows[0], reference=base.rows[2];
+  check("Published annual progression and dispersion",()=>{
+    near(base.trajectory[2].control,4.24,0);near(base.trajectory[2].sd,7.14,0);
+    near(run({cohort:"young",years:5,reps:100}).trajectory[5].control,12.5,0);
+  });
+  check("Treatment effect and baseline change",()=>{
+    near(base.trajectory[0].control,0,0);
+    base.trajectory.forEach(p=>near(p.treatment,p.control/2,0));
+    near(base.benefit,2.12,1e-12);
+    near(run({slowing:100,reps:100}).trajectory[2].treatment,0,0);
+  });
+  check("Randomized standard error",()=>near(rct.se,Math.sqrt(2*7.14**2/80),1e-12));
+  check("Power against the normal-theory reference",()=>{
+    // 2-sided power at delta = 2.12 / sqrt(2 * 7.14^2 / 80), alpha = .05.
+    near(rct.rejection,0.4675,0.016);
+  });
+  check("Nominal null rejection and interval coverage",()=>{
+    for(const row of [rct,reference]){near(row.typeI,.05,.007);near(row.coverage,.95,.007);}
+    const noEffect=run({slowing:0});
+    near(noEffect.rows[0].rejection,noEffect.rows[0].typeI,0);
+  });
+  check("Larger randomized arms increase power",()=>{
+    assert(run({treatment:240,control:240}).rows[0].rejection>rct.rejection+.30,"Failed sample-size check");
+  });
+  check("Bias magnitude and direction under external drift",()=>{
+    [0,-.7,0,.7].forEach((expected,i)=>{
+      const row=base.rows[i];near(row.predictedBias,expected,1e-12);
+      near(row.bias,expected,5*row.se/Math.sqrt(base.config.reps));
+    });
+    assert(base.rows[3].typeI>reference.typeI+.02,"Null rejection failed to rise");
+  });
+  check("External cohort mismatch and external-only comparator",()=>{
+    const row=run({weight:100,external:"young"}).rows[2];
+    near(row.se,Math.hypot(7.14/Math.sqrt(80),8.27/10),1e-12);
+    near(row.predictedBias,6.62-4.24,1e-12);
+  });
+  check("Zero external weight reproduces randomized estimates",()=>{
+    const x=run({weight:0,external:"older",reps:900});
+    for(const s of x.rows)for(const k of ["se","mean","typeI","rejection","coverage"])near(s[k],x.rows[0][k],0);
+  });
+  check("Seed replay and alternate seed",()=>{
+    const a=run({reps:100}), b=run({reps:100}), d=run({reps:100,seed:522});
+    assert(JSON.stringify(a)===JSON.stringify(b),"Seed replay differed");assert(a.estimates[0]!==d.estimates[0],"Seed ignored");
+  });
+  check("Monte Carlo uncertainty at 0% and 100%",()=>{
+    const low=engine.wilson(0,100),high=engine.wilson(100,100);
+    near(low[0],0,1e-14);near(high[1],1,1e-14);near(low[1],.0369935,1e-6);near(high[0],1-low[1],1e-12);
+  });
+  check("Invalid study designs are rejected",()=>{
+    for(const extra of [{effect:"bad"},{points:31},{years:6},{cohort:"bad"},{historical:2.5},{control:1},{weight:101},{drift:NaN},{seed:-1},{reps:Infinity}]){
+      let rejected=false;try{run(extra);}catch{rejected=true;}assert(rejected,"Invalid input accepted");
+    }
+  });
+  check("Balanced planner hits target with the smallest integer n",()=>{
+    for(const target of [.8,.9]) {
+      const n=engine.samplePlan(engine.defaults,target).perArm;
+      assert(engine.randomizedPower(2.12,7.14,n)>=target,"Underpowered plan");
+      assert(engine.randomizedPower(2.12,7.14,n-1)<target,"Excess sample size");
+      near(run({control:n,treatment:n}).rows[0].rejection,target,.014);
+    }
+  });
+  check("Unreachable power targets",()=>{
+    for(const slowing of [0,.001]) assert(engine.samplePlan({...engine.defaults,slowing},.8).perArm===null,"Expected empty plan");
+  });
+  check("Legacy run and comparison replay",()=>{
+    const c={...engine.defaults,cohort:"adult",reps:100};
+    const legacy=engine.readDesigns({version:"0.1.0",config:c})[0];
+    const replay=engine.readDesigns({version:"0.2.0",format:"TrialTwin-comparison",designs:[{config:c,rows:[]} ]})[0];
+    assert(JSON.stringify(engine.simulate(legacy))===JSON.stringify(engine.simulate(replay)),"Replay differed");
+  });
+  check("Damaged comparison rejected before import",()=>{
+    let rejected=false;
+    try{engine.readDesigns({version:"0.2.0",format:"TrialTwin-comparison",designs:[{config:engine.defaults},{}]});}
+    catch{rejected=true;}
+    assert(rejected,"Partial data accepted");
+  });
+  check("Unknown import fields are discarded",()=>{
+    const config={...engine.defaults,studyNote:"example"};
+    const decoded=engine.readDesigns({version:"0.2.1",config})[0];
+    assert(!Object.hasOwn(decoded,"studyNote"),"Unexpected field retained");
+  });
+  check("Imported results are recomputed from settings",()=>{
+    const c={...engine.defaults,reps:100};
+    const [decoded]=engine.readDesigns({version:"0.3.0",config:c,rows:[{bias:12345}]});
+    assert(JSON.stringify(engine.simulate(decoded))===JSON.stringify(engine.simulate(c)),"Replay differed");
+  });
+  check("Import limits and field types",()=>{
+    for(const data of [{format:"TrialTwin-comparison",version:"0.2.1",designs:Array(7).fill({config:engine.defaults})},
+      {version:"0.2.1",config:{...engine.defaults,years:"2"}},{version:"0.2.1",config:{}}]){
+      let rejected=false;try{engine.readDesigns(data);}catch{rejected=true;}assert(rejected,"Invalid import accepted");
+    }
+  });
+  check("Point-difference effect allows improvement",()=>{
+    const x=run({effect:"points",points:6,years:1,reps:100});
+    near(x.benefit,6,0);near(x.trajectory[1].treatment,1.91-6,1e-12);
+    assert(x.trajectory[1].treatment<0,"Treated arm cannot improve");
+    near(engine.samplePlan({...engine.defaults,effect:"points",points:2.12},.8).perArm,engine.samplePlan(engine.defaults,.8).perArm,0);
+  });
+  check("Reproduces Patel et al. 2016 Table 13 sample sizes",()=>{
+    // Published mFARS n per group: one-sided alpha .05, 80% power, 50% slowing.
+    const table13={all:[545,141,77,53,37],young:[185,78,41,36,24],adult:[1290,135,92,42,35],older:[18715,735,184,168,108]};
+    const z=1.6448536269514722+0.8416212335729143;
+    for(const [k,ns] of Object.entries(table13)) ns.forEach((n,i)=>{
+      const h=engine.cohorts[k],y=i+1;
+      near(Math.ceil(2*z*z*h.sd[y]**2/(h.mean[y]/2)**2),n,0);
+    });
+  });
+  return results;
+}
+
+function mountTrialTwin(engine, testEngine, offlineHTML) {
+  const root=document.getElementById("trialtwin-app");
+  const css=`
+  body:has(> #trialtwin-app){margin:0;background:#020308}
+  #trialtwin-app{--ink:#E9ECF5;--muted:#A9B6C8;--edge:rgba(255,255,255,.12);--paper:transparent;--green:#BFE6FF;--rust:#F4A37E;--blue:#BFE6FF;font:300 15px/1.55 Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);max-width:1320px;margin:0 auto;padding:clamp(12px,3vw,38px);box-sizing:border-box;position:relative}
+  #trialtwin-app *{box-sizing:border-box}#trialtwin-app h1,#trialtwin-app h2,#trialtwin-app h3,#trialtwin-app p{margin:0}
+  #trialtwin-app h1{font:400 clamp(30px,4vw,48px)/1.08 "Instrument Serif",Georgia,serif;color:#fff}
+  #trialtwin-app h2{font:400 24px/1.2 "Instrument Serif",Georgia,serif;color:#fff}
+  #trialtwin-app .mast,#trialtwin-app .head,#trialtwin-app .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  #trialtwin-app .mast{padding-bottom:14px;border-bottom:1px solid var(--edge);font-weight:500}
+  #trialtwin-app .brand{display:flex;align-items:center;gap:10px;font:500 10.5px Geist,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
+  #trialtwin-app .mark{display:inline-block;height:14px;width:14px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#BFE6FF,#1E4E86 70%)}
+  #trialtwin-app .version{color:var(--muted);font:11px "Geist Mono",ui-monospace,monospace;letter-spacing:0;text-transform:none}
+  #trialtwin-app .intro{padding:26px 0 21px}
+  #trialtwin-app .intro p,#trialtwin-app .small{color:var(--muted);font-size:13px;margin-top:6px}
+  #trialtwin-app .layout{display:grid;grid-template-columns:minmax(208px,.87fr) minmax(0,2.8fr);gap:18px;align-items:start}
+  #trialtwin-app .panel,#trialtwin-app form{background:rgba(10,16,28,.62);border:1px solid var(--edge);padding:clamp(14px,2vw,24px);min-width:0;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  #trialtwin-app form{background:rgba(14,26,46,.7)}
+  #trialtwin-app fieldset{border:0;border-top:1px solid var(--edge);margin:15px 0 0;padding:10px 0 0}
+  #trialtwin-app legend{font:500 10.5px Geist,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--green);padding:0 8px 0 0}
+  #trialtwin-app label{display:block;font-size:13px;font-weight:400;color:#D3DAE6;margin:8px 0}
+  #trialtwin-app input,#trialtwin-app select{display:block;width:100%;margin-top:3px;border:1px solid rgba(255,255,255,.2);background:rgba(2,3,8,.6);border-radius:0;padding:8px 9px;color:#fff;font:inherit;color-scheme:dark}
+  #trialtwin-app button{cursor:pointer;border:1px solid rgba(255,255,255,.28);color:#fff;background:transparent;padding:9px 14px;font:500 10.5px Geist,sans-serif;letter-spacing:.16em;text-transform:uppercase;line-height:1.3;border-radius:0;min-height:40px}
+  #trialtwin-app button:hover{border-color:#fff}#trialtwin-app button:focus-visible,#trialtwin-app input:focus-visible,#trialtwin-app select:focus-visible,#trialtwin-app summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  #trialtwin-app .run{width:100%;margin-top:14px;background:#fff;color:#020308;border:1px solid #fff;padding:12px;min-height:46px}
+  #trialtwin-app .run:hover{background:var(--green);border-color:var(--green)}#trialtwin-app [disabled]{opacity:.45;cursor:default}
+  #trialtwin-app .right{display:grid;gap:13px;min-width:0}
+  #trialtwin-app .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge)}
+  #trialtwin-app .kpi{padding:16px 18px;background:#05070E}
+  #trialtwin-app .kpi:first-child{background:linear-gradient(140deg,rgba(30,78,134,.55),#05070E)}
+  #trialtwin-app .kpi strong{display:block;font:400 clamp(30px,3.6vw,48px)/1.15 "Instrument Serif",Georgia,serif;color:var(--green)}
+  #trialtwin-app .kpi:first-child strong{color:#fff}
+  #trialtwin-app .kpi span,#trialtwin-app th{font:500 10.5px Geist,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+  #trialtwin-app .kpi span{color:var(--muted)}
+  #trialtwin-app .kpi small{display:block;font-size:12px;color:var(--muted)}
+  #trialtwin-app .scroll{overflow-x:auto}#trialtwin-app table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+  #trialtwin-app td,#trialtwin-app th{padding:9px 6px;text-align:right;border-bottom:1px solid var(--edge);white-space:nowrap}
+  #trialtwin-app td{color:#E4E9F2}
+  #trialtwin-app th:first-child,#trialtwin-app td:first-child{text-align:left}#trialtwin-app th{color:var(--muted)}
+  #trialtwin-app .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+  #trialtwin-app .sw{display:inline-block;width:18px;margin-right:5px;vertical-align:middle;border-top:3px solid var(--blue)}#trialtwin-app .sw.tx{border-top:3px dashed var(--rust)}
+  #trialtwin-app summary{cursor:pointer;font-weight:500;color:#fff;padding:5px 0}#trialtwin-app details+details{margin-top:8px}#trialtwin-app .method p{margin:9px 0;color:#C9D1DE}#trialtwin-app a{color:var(--green)}
+  #trialtwin-app .axis{font:12px Geist,sans-serif;fill:#A9B6C8}#trialtwin-app svg{width:100%;height:auto;display:block}#trialtwin-app .status{font-size:13px;color:var(--muted);margin-top:7px}
+  #trialtwin-app .plan{font:400 22px/1.3 "Instrument Serif",Georgia,serif;color:#fff;margin:10px 0}#trialtwin-app .cmp-actions{justify-content:flex-start;margin:12px 0}#trialtwin-app [hidden]{display:none}#trialtwin-app .head label{margin:0;display:flex;align-items:center;gap:7px}#trialtwin-app .head select{width:auto;margin:0}#trialtwin-app .scroll{max-width:100%}
+  #trialtwin-app .intro p.note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--rust);background:rgba(244,163,126,.08);color:#E9ECF5;font-size:13px;max-width:900px}
+  #trialtwin-app .about{margin-top:22px;padding-top:14px;border-top:1px solid var(--edge)}
+  @media(max-width:760px){#trialtwin-app .layout{grid-template-columns:1fr}#trialtwin-app .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}#trialtwin-app .intro{padding:18px 0}}
+  @media(max-width:480px){#trialtwin-app .kpis{grid-template-columns:1fr}#trialtwin-app .kpi{display:grid;grid-template-columns:1fr auto;align-items:center}#trialtwin-app .kpi small{grid-column:1/-1}#trialtwin-app .mast{align-items:flex-start}#trialtwin-app input,#trialtwin-app select{font-size:16px}}
+  `;
+  const fieldNames={years:"Follow-up (years)",treatment:"Treatment arm (n)",control:"Randomized control (n)",historical:"External controls (n)",slowing:"Assumed slowing (%)",points:"Effect vs control (mFARS points)",weight:"External weight (%)",drift:"Drift stress (points/year)",reps:"Simulated trials",seed:"Random seed"};
+  const num=k=>{const [min,max]=engine.limits[k];return `<label>${fieldNames[k]}<input required name="${k}" type="number" min="${min}" max="${max}" step="${["slowing","points","weight","drift"].includes(k)?"any":"1"}" value="${engine.defaults[k]}"></label>`;};
+  const options=Object.entries(engine.cohorts).map(([k,h])=>`<option value="${k}">${h.name}</option>`).join("");
+  root.innerHTML=`<style>${css}</style>
+    <header class="mast"><span class="brand"><i class="mark" aria-hidden="true"></i>FA Trial Planner <small class="version">v0.3.0 beta</small></span><button type="button" id="tt-offline">Download offline app</button></header>
+    <div class="intro"><h1>Trial design simulator</h1><p>Friedreich ataxia &nbsp;·&nbsp; Change in modified Friedreich Ataxia Rating Scale (mFARS) score</p><p class="note"><strong>Read before use.</strong> The natural-history data come from an untreated cohort published in 2016. Omaveloxolone (Skyclarys) has been FDA-approved since February 2023 for patients aged 16 and older, so today's control or external patients in that age range may be treated and progress differently. The curves are annual and do not predict short-term placebo changes: several trials saw early placebo improvement. Use this tool to explore assumptions, not to predict a real trial's power.</p></div>
+    <div class="layout"><form id="tt-form"><h2>Study design</h2>
+    <fieldset><legend>Randomized trial</legend><div class="fields"><label>Age at baseline<select name="cohort">${options}</select></label>${["years","treatment","control"].map(num).join("")}<label>Treatment effect as<select name="effect"><option value="slowing">% slowing of progression</option><option value="points">Point difference vs control</option></select></label>${["slowing","points"].map(num).join("")}</div></fieldset>
+    <fieldset><legend>External controls</legend><div class="fields"><label>External cohort<select name="external"><option value="matched">Match trial age group</option>${options}</select></label>${["historical","weight","drift"].map(num).join("")}</div></fieldset>
+    <fieldset><legend>Monte Carlo settings</legend><div class="fields">${num("reps")}${num("seed")}</div></fieldset>
+    <button class="run" type="submit">Run simulation</button><div id="tt-status" class="status" role="status"></div></form>
+    <div class="right"><div id="tt-summary" class="kpis"></div>
+    <section class="panel"><h2>Disease progression</h2><p class="small">Mean change from baseline in mFARS points. Higher scores indicate greater impairment.</p><div class="legend"><span><i class="sw"></i>Natural history</span><span><i class="sw tx"></i>Treatment assumption</span></div><div id="tt-plot"></div><details><summary>Annual values</summary><div id="tt-values" class="scroll"></div></details></section>
+    <section class="panel"><h2>External-control sensitivity</h2><p class="small" id="tt-scenario"></p><div id="tt-table" class="scroll"></div><p class="small">Positive bias overstates benefit. The null column reruns the comparison with zero treatment effect. Coverage is the fraction of 95% intervals containing the assumed true benefit.</p></section>
+    <section class="panel"><div class="head"><h2>Sample size planner</h2><label>Target power <select id="tt-target"><option value="0.8">80%</option><option value="0.9">90%</option></select></label></div><p class="small">Equal randomized arms, complete follow-up and the current run’s treatment assumption. Two-sided α = 0.05.</p><p id="tt-plan" class="plan"></p><button type="button" id="tt-apply">Run this sample size</button></section>
+    <section class="panel"><h2>Compare designs</h2><p class="small">Pin up to six completed runs. Compare the randomized result with the external-control reference and both drift scenarios.</p><div class="actions cmp-actions"><button type="button" id="tt-pin">Pin current run</button><button type="button" id="tt-save" disabled>Save comparison</button><button type="button" id="tt-import">Import JSON</button><input type="file" id="tt-file" accept=".json,application/json" hidden></div><div id="tt-compare" class="scroll"></div><div id="tt-cstatus" class="status" role="status"></div></section>
+    <section class="panel method"><details><summary>Evidence and model assumptions</summary><p>Patel and colleagues reported annual mean changes and standard deviations in mFARS for the overall cohort and three baseline age groups. Values are embedded for years 1–5. Straight segments connect annual observations. <a href="${engine.source}" target="_blank" rel="noopener noreferrer">Read Tables 6 and 10</a>.</p>
+    <p>The treatment effect can be entered two ways. As a slowing, treatment multiplies mean progression by one minus the assumed fraction, so the treated arm can at best stay at baseline. As a point difference, the treated arm's mean change is the control change minus the stated difference, spread linearly to the final visit, so the treated arm can improve. In MOXIe, for example, omaveloxolone changed mFARS by −1.55 versus +0.85 on placebo at 48 weeks, a difference of 2.40 points. Both modes keep the same endpoint SD. Each replicate draws independent normal arm means at the chosen final visit. Arm sizes are evaluable participants. The model assumes complete follow-up, known variances, independent cohorts and fixed age-group composition. It does not fit patient trajectories or their within-person correlations.</p>
+    <p>The contrast is weighted control change minus treatment change. External weight is the fraction assigned to the external mean. Drift adds or subtracts points per year from its published mean. The variance of the contrast is SDt²/nt + (1−w)² SDc²/nc + w² SDe²/ne. A two-sided normal test rejects at |z| &gt; 1.96. Simulations reuse random draws across scenarios. The power range is a 95% Wilson Monte Carlo interval.</p><p>Exchangeability, selection bias, attrition, outcome measurement differences and parameter uncertainty need separate evidence. A real external control would require aligned eligibility, time zero, endpoint definitions and independent validation. This benchmark uses aggregate natural history only.</p><p>As a check on the inputs, the engine reproduces all 20 mFARS sample sizes in Table 13 of the source paper (one-sided α = 0.05, 80% power, 50% slowing). The planner here uses a two-sided test, so its sizes are larger.</p></details>
+    <details><summary>Automated statistical tests</summary><button type="button" id="tt-check">Run checks</button><div id="tt-check-result" role="status">Ready.</div></details></section>
+    <div class="actions"><span id="tt-meta" class="small"></span><button type="button" id="tt-export">Export run JSON</button></div></div></div>
+    <footer class="about small">Prepared by <a href="https://orcid.org/0009-0008-2445-7976" target="_blank" rel="noopener noreferrer">Dhruv Sharma</a> as independent work · Beta, not independently reviewed · Previously released as TrialTwin · Not sponsored by any company and does not represent any employer or university · Drafted with AI assistance; inputs and calculations checked against the cited source · For exploring trial-design assumptions only, not for regulatory, clinical or investment decisions.</footer>`;
+  const $=id=>root.querySelector("#tt-"+id);
+  const pct=x=>(x*100).toFixed(1)+"%";
+  const table=(headers,rows)=>"<table><thead><tr>"+headers.map(h=>"<th scope='col'>"+h+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+  let last=null;
+  function plot(run){
+    const data=run.trajectory, ymax=Math.max(1,Math.ceil(data[data.length-1].control));
+    const x=t=>44+492*t/run.config.years,y=v=>148-118*v/ymax;
+    const grids=[0,.5,1].map(k=>`<line x1="44" y1="${y(k*ymax)}" x2="536" y2="${y(k*ymax)}" stroke="rgba(255,255,255,.12)"/><text x="35" y="${y(k*ymax)+4}" text-anchor="end" class="axis">${k*ymax}</text>`).join("");
+    const series=(key,color,dash)=>`<polyline points="${data.map(p=>x(p.year)+","+y(p[key])).join(" ")}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}"/>`+data.map(p=>`<circle cx="${x(p.year)}" cy="${y(p[key])}" r="4" fill="${color}"><title>Year ${p.year}, ${key}, ${p[key].toFixed(2)} points</title></circle>`).join("");
+    return `<svg viewBox="0 0 570 195" role="img" aria-label="Mean mFARS change by year. See the Annual values table for exact values.">${grids}${series("control","#BFE6FF","none")}${series("treatment","#F4A37E","7 4")}${data.map(p=>`<text x="${x(p.year)}" y="169" class="axis" text-anchor="middle">${p.year}</text>`).join("")}<text x="290" y="190" text-anchor="middle" class="axis">Years from baseline</text></svg>`;
+  }
+  function render(run){
+    const c=run.config,r=run.rows[0];
+    const stats=[["Randomized power",pct(r.rejection),r.mc95.map(pct).join("–")+" MC interval"],["Assumed benefit",run.benefit.toFixed(2),"mFARS points at year "+c.years],["Randomized sample",c.treatment+c.control,c.treatment+" treated · "+c.control+" control"]];
+    syncEffect();
+    $("summary").innerHTML=stats.map(([label,val,note])=>`<div class="kpi"><span>${label}</span><strong>${val}</strong><small>${note}</small></div>`).join("");
+    $("plot").innerHTML=plot(run);
+    $("values").innerHTML=table(["Year","Natural history","Treatment","Historical SD"],run.trajectory.map(p=>[p.year,p.control.toFixed(2),p.treatment.toFixed(2),p.sd.toFixed(2)]));
+    $("scenario").textContent=`External cohort: ${engine.cohorts[c.external==="matched"?c.cohort:c.external].name}. External weight ${c.weight}%. Slower and faster scenarios shift its mean by ±${(c.drift*c.years).toFixed(2)} points at year ${c.years}.`;
+    $("table").innerHTML=table(["Comparator","Mean benefit","Bias (pt)","Reject H₀","Null rejection","Coverage"],run.rows.map(s=>[s.name,s.mean.toFixed(2),s.bias.toFixed(2),pct(s.rejection),pct(s.typeI),pct(s.coverage)]));
+    $("meta").textContent=`${c.reps.toLocaleString()} trials · seed ${c.seed} · ${engine.cohorts[c.cohort].name} · ${c.years}-year endpoint`;
+    $("status").textContent="Results match the study design.";
+  }
+  function download(name,content,type){
+    const url=URL.createObjectURL(new Blob([content],{type}));
+    const a=document.createElement("a");a.download=name;a.href=url;root.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  const form=$("form");
+  function syncEffect(){
+    const points=form.elements.namedItem("effect").value==="points";
+    form.elements.namedItem("slowing").closest("label").hidden=points;
+    form.elements.namedItem("points").closest("label").hidden=!points;
+  }
+  form.elements.namedItem("effect").addEventListener("change",syncEffect);
+  syncEffect();
+
+  const pinned=[];
+  let plannedSize=null;
+  function updatePlan(){
+    if(!last) return;
+    const plan=engine.samplePlan(last.config,Number($("target").value));
+    plannedSize=plan.perArm;
+    $("plan").textContent=plannedSize
+      ? plannedSize+" evaluable participants per arm ("+(2*plannedSize)+" total) give "+pct(plan.power)+" model-based power."
+      : plan.reason;
+    $("apply").disabled=!plannedSize || $("export").disabled;
+  }
+  function summaryOf(result) {
+    return {config:{...result.config},rows:result.rows,benefit:result.benefit};
+  }
+  function drawComparison(){
+    const box=$("compare");
+    $("save").disabled=!pinned.length;
+    $("pin").disabled=pinned.length>=6 || $("export").disabled;
+    if(!pinned.length){box.textContent="";return;}
+    const designRows=[
+      ["Cohort",d=>engine.cohorts[d.config.cohort].name],
+      ["Follow-up",d=>d.config.years+" yr"],
+      ["Treatment / control n",d=>d.config.treatment+" / "+d.config.control],
+      ["Assumed effect",d=>d.config.effect==="points"?d.config.points+" pt vs control":d.config.slowing+"% slowing"],
+      ["External cohort",d=>engine.cohorts[d.config.external==="matched"?d.config.cohort:d.config.external].name],
+      ["External n / weight",d=>d.config.historical+" / "+d.config.weight+"%"],
+      ["Drift (points/year)",d=>"±"+d.config.drift],
+      ["Simulations / seed",d=>d.config.reps+" / "+d.config.seed],
+      ["Randomized power",d=>pct(d.rows[0].rejection)],
+      ["95% Monte Carlo interval",d=>d.rows[0].mc95.map(pct).join("–")],
+      ["External reference rejection",d=>pct(d.rows[2].rejection)],
+      ["Highest null rejection¹",d=>pct(Math.max(...d.rows.slice(1).map(r=>r.typeI)))],
+      ["External bias range¹ (pt)",d=>{
+        const bias=d.rows.slice(1).map(r=>r.bias);
+        return Math.min(...bias).toFixed(2)+" to "+Math.max(...bias).toFixed(2);
+      }]
+    ];
+    const columns=pinned.map((_,i)=>"Design "+(i+1));
+    const actions=pinned.map((_,i)=>'<button type="button" data-load="'+i+'" aria-label="Load design '+(i+1)+'">Load</button> <button type="button" data-remove="'+i+'" aria-label="Remove design '+(i+1)+'">Remove</button>');
+    box.innerHTML=table(["Measure",...columns],[...designRows.map(([label,get])=>[label,...pinned.map(get)]),["Actions",...actions]])+'<p class="small">¹ Across the three specified external scenarios. Load a design to inspect its individual results.</p>';
+  }
+  function applyConfig(config){
+    for(const [key,value] of Object.entries(config)) form.elements.namedItem(key).value=value;
+    syncEffect();
+    run();
+  }
+  $("target").addEventListener("change",updatePlan);
+  $("apply").addEventListener("click",()=>{
+    if(plannedSize && !$("export").disabled) applyConfig({...last.config,treatment:plannedSize,control:plannedSize});
+  });
+  $("pin").addEventListener("click",()=>{
+    if(!last || $("export").disabled || pinned.length>=6) return;
+    pinned.push(summaryOf(last));drawComparison();
+    $("cstatus").textContent="Pinned design "+pinned.length+". Save the comparison to keep it after closing.";
+  });
+  $("compare").addEventListener("click",event=>{
+    const button=event.target.closest("button");if(!button)return;
+    if(button.dataset.load!==undefined){
+      applyConfig(pinned[Number(button.dataset.load)].config);
+      $("cstatus").textContent="Loaded design "+(Number(button.dataset.load)+1)+".";
+    }else if(button.dataset.remove!==undefined){
+      pinned.splice(Number(button.dataset.remove),1);drawComparison();
+      $("cstatus").textContent="Design removed from this comparison.";
+    }
+  });
+  $("save").addEventListener("click",()=>{
+    const output={format:"TrialTwin-comparison",version:"0.3.0",source:engine.source,designs:pinned};
+    download("FA-Trial-Planner-comparison.json",JSON.stringify(output,null,2),"application/json");
+  });
+  $("import").addEventListener("click",()=>$("file").click());
+  let importing=false;
+  $("file").addEventListener("change",async()=>{
+    const file=$("file").files[0];if(!file || importing)return;
+    importing=true; $("import").disabled=true;
+    try{
+      if(file.size>8*1024*1024)throw Error("Choose a run or comparison under 8 MB.");
+      const configs=engine.readDesigns(JSON.parse(await file.text()));
+      if(configs.length+pinned.length>6)throw Error("Remove saved designs to make room. The comparison holds six.");
+      const imported=configs.map(c=>summaryOf(engine.simulate(c)));
+      pinned.push(...imported);applyConfig(configs[0]);drawComparison();
+      $("cstatus").textContent="Imported and reran "+configs.length+" design"+(configs.length===1?"":"s")+". The first imported design is active.";
+    }catch(error){
+      $("cstatus").textContent=error instanceof SyntaxError
+        ? "Import failed. Choose a valid run or comparison JSON file."
+        : "Import failed. "+error.message;
+    }
+    finally{importing=false;$("import").disabled=false;$("file").value="";}
+  });
+  function readForm(){
+    const c={};for(const k of Object.keys(engine.defaults)){const v=form.elements.namedItem(k).value;c[k]=Object.hasOwn(engine.limits,k)?(v===""?NaN:Number(v)):v;}
+    return c;
+  }
+  function run(){
+    try{const next=engine.simulate(readForm());render(next);last=next;$("export").disabled=false;updatePlan();drawComparison();}
+    catch(err){$("status").textContent=err.message;$("export").disabled=true;$("apply").disabled=true;$("pin").disabled=true;}
+  }
+  form.addEventListener("input",()=>{$("status").textContent="Design changed. Run simulation to update the displayed results.";$("export").disabled=true;$("apply").disabled=true;$("pin").disabled=true;});
+  form.addEventListener("submit",e=>{e.preventDefault();run();});
+  $("export").addEventListener("click",()=>{if(last)download("FA-Trial-Planner-run-"+last.config.seed+".json",JSON.stringify(last,null,2),"application/json");});
+  $("offline").addEventListener("click",async()=>{
+    try{download("FA-Trial-Planner-v0.3.0.html",await offlineHTML(),"text/html;charset=utf-8");}
+    catch{$("status").textContent="This viewer cannot create an offline copy. Use the standalone HTML download instead.";}
+  });
+  function check(){
+    const results=testEngine(engine),passed=results.filter(x=>x.pass).length;
+    const summary=document.createElement("p"),list=document.createElement("ul");
+    summary.textContent=passed+" of "+results.length+" checks passed.";
+    for(const result of results){
+      const li=document.createElement("li");
+      li.textContent=(result.pass?"Pass":"Fail")+" · "+result.name+(result.detail?" ("+result.detail+")":"");
+      list.appendChild(li);
+    }
+    $("check-result").replaceChildren(summary,list);
+  }
+  $("check").addEventListener("click",check);
+  run();
+  check();
+}
+
+async function offlineHTML(){
+  const functions=[TrialTwinEngine,statisticalChecks,mountTrialTwin,offlineHTML];
+  const source=functions.map(f=>f.toString()).join("\n\n") + "\nmountTrialTwin(TrialTwinEngine(),statisticalChecks,offlineHTML);\n";
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(source));
+  const hash=btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  const header="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'sha256-SCRIPTDIGEST'; style-src 'sha256-Lzo3wFBH7T9G6Jtjxjq8fXwQssiY9VR6bswtzVh1O5g='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>FA Trial Planner v0.3.0 — trial design simulator</title></head><body><main id=\"trialtwin-app\"></main><script>";
+  return header.replace("SCRIPTDIGEST",hash)+source+"<"+"/script></body></html>\n";
+}
+mountTrialTwin(TrialTwinEngine(),statisticalChecks,offlineHTML);
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('planet'); if (!cv) return;
+  var ctx = cv.getContext('2d'), d = cv.dataset;
+  var KIND = d.kind || 'rocky', C1 = d.c1 || '#FF9A6B', C2 = d.c2 || '#6E1F10', RING = d.ring || '190,240,230';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, field = null, LIVE = [], mx = -1, my = -1, mxs = 0, mys = 0, mxt = 0, myt = 0, cvx = 0, cvy = 0, lmt = 0, spx = 0, spy = 0, svx = 0, svy = 0, near = 0, feats = [];
+  function hexA(h, a) { h = h.replace('#', ''); return 'rgba(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16) + ',' + a + ')'; }
+  function build() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return false;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    field = document.createElement('canvas'); field.width = cv.width; field.height = cv.height; var f = field.getContext('2d'); f.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (var k = 0; k < (W < 760 ? 260 : 700); k++) { var b = Math.random(); f.fillStyle = 'rgba(' + (b > 0.92 ? '200,215,255' : '255,255,255') + ',' + (0.08 + b * 0.5).toFixed(2) + ')'; var s = b > 0.985 ? 1.5 : b > 0.85 ? 1 : 0.6; f.fillRect(Math.random() * W, Math.random() * H, s, s); }
+    LIVE = []; for (var i = 0; i < (W < 760 ? 80 : 200); i++) LIVE.push({ x: Math.random() * W, y: Math.random() * H, s: Math.random() < 0.15 ? 1.7 : 1.1, a: 0.3 + Math.random() * 0.5, ox: 0, oy: 0, tw: Math.random() * 6.28 });
+    feats = []; for (var j = 0; j < 9; j++) feats.push({ lat: (Math.random() - 0.5) * 1.6, lon: Math.random() * 6.283, r: 0.06 + Math.random() * 0.14 });
+    return true;
+  }
+  function frame(now) {
+    if (!field && !build()) { requestAnimationFrame(frame); return; }
+    var dt = 16; mxs += (mxt - mxs) * 0.07; mys += (myt - mys) * 0.07; cvx *= 0.86; cvy *= 0.86;
+    if (!reduce) { svx += -spx * 0.045 - svx * 0.16 + cvx * 0.9; svy += -spy * 0.045 - svy * 0.16 + cvy * 0.9; spx += svx; spy += svy; }
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#020308'; ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(field, -mxs * 14, -mys * 9, W, H);
+    for (var i = 0; i < LIVE.length; i++) { var L = LIVE[i], bx = L.x - mxs * 30, by = L.y - mys * 20, tx = 0, ty = 0;
+      if (mx >= 0) { var dx = bx - mx, dy = by - my, dd = Math.hypot(dx, dy); if (dd < 150 && dd > 0.1) { var fo = Math.pow(1 - dd / 150, 2) * 22; tx = dx / dd * fo - cvx * 6 * (1 - dd / 150); ty = dy / dd * fo - cvy * 6 * (1 - dd / 150); } }
+      L.ox += (tx - L.ox) * 0.08; L.oy += (ty - L.oy) * 0.08;
+      var lit = mx >= 0 ? Math.max(0, 1 - Math.hypot(bx + L.ox - mx, by + L.oy - my) / 200) : 0, a = Math.min(1, L.a * (reduce ? 1 : 0.75 + 0.25 * Math.sin(now / 700 + L.tw)) + lit * 0.5);
+      ctx.fillStyle = 'rgba(' + (lit > 0.3 ? '255,240,215' : '230,236,255') + ',' + a.toFixed(3) + ')'; ctx.fillRect(bx + L.ox, by + L.oy, L.s + lit, L.s + lit); }
+    var narrow = W < 900, R = narrow ? Math.min(W, H) * 0.3 : Math.min(W * 0.21, H * 0.36), cx = (narrow ? W * 0.62 : W * 0.75) + spx * 1.2 - mxs * 26, cy = (narrow ? H * 0.3 : H * 0.5) + spy * 1.2 - mys * 18;
+    if (mx >= 0) { var pd = Math.hypot(mx - cx, my - cy); near += ((pd < R * 2 ? 1 - pd / (R * 2) : 0) - near) * 0.06; }
+    var LX = -0.62 + mxs * 0.5, LY = -0.5 + mys * 0.4;
+    ctx.globalCompositeOperation = 'lighter';
+    var sg = ctx.createRadialGradient(-W * 0.05, -H * 0.1, 0, -W * 0.05, -H * 0.1, Math.max(W, H) * 0.7); sg.addColorStop(0, 'rgba(255,214,160,.16)'); sg.addColorStop(1, 'rgba(255,214,160,0)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+    var gl = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * (1.8 + near * 0.4)); gl.addColorStop(0, hexA(C1, 0.22 + near * 0.12)); gl.addColorStop(1, hexA(C1, 0)); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, R * 2.3, 0, 6.283); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    var tilt = 0.28 + mys * 0.1;
+    if (KIND === 'ringed') { ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.35); ctx.strokeStyle = 'rgba(' + RING + ',.35)'; ctx.lineWidth = R * 0.22; ctx.beginPath(); ctx.ellipse(0, 0, R * 1.95, R * 1.95 * tilt, 0, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.strokeStyle = 'rgba(' + RING + ',.18)'; ctx.lineWidth = R * 0.08; ctx.beginPath(); ctx.ellipse(0, 0, R * 2.3, R * 2.3 * tilt, 0, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.restore(); }
+    var g = ctx.createRadialGradient(cx + LX * R * 0.6, cy + LY * R * 0.6, R * 0.05, cx, cy, R * 1.02); g.addColorStop(0, C1); g.addColorStop(0.5, C2); g.addColorStop(1, '#010206');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip();
+    var spin = reduce ? 0 : now / 26000;
+    if (KIND === 'gas' || KIND === 'dusty') { for (var k = -6; k <= 6; k++) { var yy = cy + k * R * 0.16 + Math.sin(spin * 3 + k) * R * 0.02; ctx.fillStyle = k % 2 ? 'rgba(255,246,230,.07)' : 'rgba(0,0,0,.13)'; ctx.fillRect(cx - R, yy - R * 0.05, R * 2, R * 0.1 + (k % 3 === 0 ? R * 0.04 : 0)); } }
+    if (KIND === 'rocky' || KIND === 'moon' || KIND === 'ice') { for (var q = 0; q < feats.length; q++) { var ft = feats[q], lon = ft.lon + spin, cl = Math.cos(lon); if (cl < -0.1) continue; var fx = cx + Math.sin(lon) * Math.cos(ft.lat) * R, fy = cy + Math.sin(ft.lat) * R; ctx.fillStyle = KIND === 'ice' ? 'rgba(255,255,255,' + (0.12 * cl).toFixed(3) + ')' : 'rgba(0,0,0,' + (0.22 * Math.max(0, cl)).toFixed(3) + ')'; ctx.beginPath(); ctx.ellipse(fx, fy, ft.r * R * Math.max(0.15, cl), ft.r * R, 0, 0, 6.283); ctx.fill(); } }
+    if (KIND === 'ice') { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(cx, cy - R * 0.9, R * 0.55, R * 0.18, 0, 0, 6.283); ctx.fill(); }
+    var sh = ctx.createRadialGradient(cx + LX * R * 0.9, cy + LY * R * 0.9, R * 0.3, cx, cy, R * 1.15); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.7, 'rgba(0,0,0,.25)'); sh.addColorStop(1, 'rgba(0,0,0,.75)'); ctx.fillStyle = sh; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+    ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = hexA(C1, 0.35 + near * 0.25); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.05 + LX * 0.3, Math.PI * 1.75 + LX * 0.3); ctx.stroke(); ctx.globalCompositeOperation = 'source-over';
+    if (KIND === 'ringed') { ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.35); ctx.strokeStyle = 'rgba(' + RING + ',.6)'; ctx.lineWidth = R * 0.22; ctx.beginPath(); ctx.ellipse(0, 0, R * 1.95, R * 1.95 * tilt, 0, 0, Math.PI); ctx.stroke(); ctx.strokeStyle = 'rgba(' + RING + ',.25)'; ctx.lineWidth = R * 0.08; ctx.beginPath(); ctx.ellipse(0, 0, R * 2.3, R * 2.3 * tilt, 0, 0, Math.PI); ctx.stroke(); ctx.restore(); }
+    if (KIND === 'moon') { var ma = reduce ? 1 : now / 4200, mxp = cx + Math.cos(ma) * R * 1.7, myp = cy + Math.sin(ma) * R * 0.45, mr = R * 0.16, front = Math.sin(ma) > 0; if (front || true) { var mg = ctx.createRadialGradient(mxp + LX * mr * 0.5, myp + LY * mr * 0.5, 0, mxp, myp, mr); mg.addColorStop(0, '#E6E8EE'); mg.addColorStop(0.6, '#4A4E5C'); mg.addColorStop(1, '#0A0C12'); ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mxp, myp, mr, 0, 6.283); ctx.fill(); } }
+    if (!reduce || !frame.once) { frame.once = true; requestAnimationFrame(frame); }
+  }
+  var host = cv.parentElement;
+  host.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(), nx = e.clientX - r.left, ny = e.clientY - r.top, t = performance.now(); if (mx >= 0 && lmt) { var dt = Math.max(8, t - lmt); cvx = cvx * 0.5 + Math.max(-3, Math.min(3, (nx - mx) / dt)) * 0.5; cvy = cvy * 0.5 + Math.max(-3, Math.min(3, (ny - my) / dt)) * 0.5; } lmt = t; mx = nx; my = ny; mxt = mx / r.width - 0.5; myt = my / r.height - 0.5; });
+  host.addEventListener('pointerleave', function () { mx = my = -1; mxt = myt = 0; });
+  if (window.ResizeObserver) new ResizeObserver(function () { field = null; }).observe(cv);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
