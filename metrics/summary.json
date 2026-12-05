@@ -1,0 +1,72 @@
+{
+  "updated": "2026-12-05",
+  "repos": {
+    "dhruva": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "tppgen": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "pvslm": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "rareaccess": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "protocollint": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "genedesk": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "SurvivalAudit": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "PlasmidQC-Studio": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "sphingomap": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "sphingomap-cns": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "rnaseq-de-benchmark": {
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    }
+  },
+  "pypi": {
+    "protocollint": {
+      "last_day": 7,
+      "last_month": 133,
+      "last_week": 133
+    }
+  },
+  "totals": {
+    "stars": 0,
+    "forks": 0,
+    "pypi_last_month": 133
+  }
+}
