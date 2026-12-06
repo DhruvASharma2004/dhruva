@@ -25,7 +25,7 @@ jobs:
       - name: Check for the Cloudflare token
         id: token
         env:
-          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN }}
         run: |
           if [ -z "$TOKEN" ]; then
             echo "::notice::CLOUDFLARE_API_TOKEN is not set, so nothing was deployed."
@@ -37,6 +37,6 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN }}
           accountId: af22dee5d0f74b88de6a0281324fa855
           command: pages deploy dist --project-name=fa-trial-planner --branch=main --commit-dirty=true
