@@ -1,6 +1,6 @@
 # Dhruva usage
 
-Updated 2026-12-13. Collected automatically by `scripts/metrics.py`.
+Updated 2026-12-15. Collected automatically by `scripts/metrics.py`.
 
 | Project | Stars | Forks |
 |---|---|---|
@@ -20,6 +20,6 @@ Updated 2026-12-13. Collected automatically by `scripts/metrics.py`.
 |---|---|
 | stars | 0 |
 | forks | 0 |
-| pypi_last_month | 152 |
+| pypi_last_month | 154 |
 
-PyPI `protocollint`: 1 downloads yesterday, 14 last week, 152 last month.
+PyPI `protocollint`: 2 downloads yesterday, 14 last week, 154 last month.
