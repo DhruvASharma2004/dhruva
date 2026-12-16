@@ -71,7 +71,7 @@ nav.top a,.x,.nx{display:inline-flex;align-items:center;min-height:44px}
 .b3{border:1px solid rgba(255,255,255,.3);color:#fff}.b3:hover{border-color:#fff;color:#fff}
 .sig{margin:28px 0 0;font-size:14px;color:#C4C9DA}.sig b{color:#fff;font-weight:500}
 .panel h3{margin:48px 0 10px;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--a)}
-.how,.rc{list-style:none;margin:0;padding:0}.how li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#C4C9DA}.how b{color:#fff;font-weight:500}
+.how,.rc{list-style:none;margin:0;padding:0}.how li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#C4C9DA}.how b{color:#fff;font-weight:500}.how a{color:#fff}
 .rc{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}.rc a{color:#D5D9E6}
 .fq{border-top:1px solid rgba(255,255,255,.12)}details{border-bottom:1px solid rgba(255,255,255,.12)}
 summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-family:'Instrument Serif',Georgia,serif;font-size:23px;color:#fff;position:relative}
@@ -160,8 +160,8 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   <h2 id="pv-slm-h">PV-SLM</h2>
   <img src="img/pvslm.jpg?v=3" width="800" height="600" alt="Screenshot of PV-SLM" loading="lazy" decoding="async">
   <p class="pd">Drug-safety teams turn free-text adverse event reports into coded, assessed cases. PV-SLM does the first pass with two small trained models and a transparent rule layer. It quotes the sentence behind every answer and routes the cases it is unsure about to a person.</p>
-  <div class="metric"><p class="mv">0.89</p><p>F1 finding adverse events in 4,183 unseen sentences. <a href="https://github.com/DhruvASharma2004/pvslm/blob/main/benchmark/REPORT.md">Read the benchmark report</a></p></div>
-  <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/pvslm/">Open PV-SLM</a><a class="b3" href="https://github.com/DhruvASharma2004/pvslm">Code</a></div>
+  <div class="metric"><p class="mv">1 of 500</p><p>real vaccine reactions wrongly closed in 750 VAERS 2025 reports it had never seen, a test whose pass rules were published before the data was downloaded. <a href="https://github.com/DhruvASharma2004/pvslm/blob/main/benchmark/REPORT.md">Read the benchmark report</a></p></div>
+  <div class="pl"><a class="b1" href="https://dhruvasharma2004.github.io/pvslm/">Open PV-SLM</a><a class="b3" href="https://github.com/DhruvASharma2004/pvslm">Code</a><a class="b3" href="https://huggingface.co/DhruvASharma/pvslm-classifier">Model</a></div>
 </section>
 <section class="panel" id="rareaccess" aria-labelledby="rareaccess-h">
   <div class="pbar"><a class="x" href="#top" aria-label="Close RareAccess">Close</a><a class="nx" href="#genedesk">Next: GeneDesk →</a></div>
@@ -182,6 +182,8 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
   <p class="sig"><b>Dhruv Sharma</b> · Founder · MS Biotechnology, Johns Hopkins University</p>
   <h3>How every tool is built</h3>
   <ul class="how"><li><b>Public data only.</b> No private or institutional data goes in. Ever.</li><li><b>Rubric before results.</b> Scoring rules are published before a benchmark runs.</li><li><b>Blank beats invented.</b> When public data can’t answer, the tool says so.</li><li><b>Free and open.</b> Free to use. Code public. No account wall.</li><li><b>One tool, one problem.</b> If it needs a manual, it isn’t done.</li><li><b>Built from the bench.</b> Problems come from the lab and the clinic.</li></ul>
+  <h3>Research</h3>
+  <ul class="how"><li><b>Writing style as a shortcut in adverse-event report triage.</b> A pre-registered evaluation of PV-SLM on spontaneous vaccine reports from three years. medRxiv, under screening.</li><li><b>PV-SLM v3.1.0.</b> The code tested in that paper, archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.25262224">doi:10.5281/zenodo.25262224</a>. Trained model on <a href="https://huggingface.co/DhruvASharma/pvslm-classifier">Hugging Face</a>.</li></ul>
   <h3>Research code</h3>
   <ul class="rc"><li><a href="https://github.com/DhruvASharma2004/SurvivalAudit">SurvivalAudit</a></li><li><a href="https://github.com/DhruvASharma2004/PlasmidQC-Studio">PlasmidQC Studio</a></li><li><a href="https://github.com/DhruvASharma2004/sphingomap">sphingomap</a></li><li><a href="https://github.com/DhruvASharma2004/sphingomap-cns">sphingomap-CNS</a></li><li><a href="https://github.com/DhruvASharma2004/rnaseq-de-benchmark">rnaseq-de-benchmark</a></li></ul>
 </section>
@@ -193,7 +195,7 @@ body:has(.panel:target) .base{opacity:0;visibility:hidden}.base{transition:opaci
 <details><summary>Who is behind Dhruva?</summary><p>Dhruv Sharma, a biotechnology graduate student and researcher. Dhruva is a one-person studio for now.</p></details>
 <details><summary>What do Live, Beta and Prototype mean?</summary><p>Live tools are stable and in use. Beta tools work but are still being tested against real data or hardware. Prototypes show the idea and are open for feedback.</p></details>
 <details><summary>What happens to data I put in?</summary><p>The tools are built to run on public data. Don’t upload anything confidential, patient-identifiable or owned by your employer.</p></details>
-<details><summary>How do I cite a tool?</summary><p>Each repository has a CITATION.cff file. On GitHub, use the “Cite this repository” button to get APA or BibTeX.</p></details>
+<details><summary>How do I cite a tool?</summary><p>Each repository has a CITATION.cff file. On GitHub, use the “Cite this repository” button to get APA or BibTeX. PV-SLM also has a DOI: 10.5281/zenodo.25262223 covers every version.</p></details>
 <details><summary>Is Dhruva part of Johns Hopkins?</summary><p>No. Dhruva is independent and is not affiliated with or endorsed by Johns Hopkins University.</p></details></div>
 </section>
 <section class="panel" id="contact" aria-labelledby="contact-h">
