@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "repos": {
     "dhruva": {
       "stars": 0,
@@ -59,14 +59,14 @@
   },
   "pypi": {
     "protocollint": {
-      "last_day": 0,
-      "last_month": 170,
-      "last_week": 10
+      "last_day": 1,
+      "last_month": 171,
+      "last_week": 9
     }
   },
   "totals": {
     "stars": 0,
     "forks": 0,
-    "pypi_last_month": 170
+    "pypi_last_month": 171
   }
 }
